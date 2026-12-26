@@ -46,11 +46,11 @@ In `harm_base` the largest median harm is at k = 0.5, r = 0.076. There the media
 
 - Every seed of every run finished; 307190 coalition problems, 0 missed the 1e-4 tolerance.
 - 0 violations of monotone W, 0 of monotone Q.
-- HiGHS, `base`: not finished.
-- HiGHS, `harm_base`: not finished.
-- HiGHS, `harm_h3`: not finished.
-- HiGHS, `harm_cv5`: not finished.
-- HiGHS, `harm_tbo`: not finished.
-- HiGHS, `harm_dmax8`: not finished.
-- HiGHS, `harm_n14`: not finished.
+- HiGHS, `base`: 240 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 5.2e-05.
+- HiGHS, `harm_base`: 200 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 1.0e-14.
+- HiGHS, `harm_h3`: 100 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 2.3e-14.
+- HiGHS, `harm_cv5`: 100 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 1.5e-15.
+- HiGHS, `harm_tbo`: 100 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 5.3e-15.
+- HiGHS, `harm_dmax8`: 100 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 8.0e-05.
+- HiGHS, `harm_n14`: 100 values re-solved, 0 inconsistent, 0 hit the time limit, largest relative difference 3.9e-15.
 - The cap-5 rerun of the protocol applies only when `harm_base` has a qualifying block.

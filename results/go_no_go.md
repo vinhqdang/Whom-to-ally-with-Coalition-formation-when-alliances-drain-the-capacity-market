@@ -90,6 +90,7 @@ lower total cost.
 ## Reliability
 
 - 33010 coalition problems in the fine run, 0 not solved to the 1e-4 gap; base run 38589, 0 not solved.
+- 240 random base values re-solved with HiGHS: 0 inconsistent, 0 hit the time limit, largest relative difference 5.2e-05.
 - Proposition 5 on the computed data: 0 violations of monotone W and 0 of monotone Q.
 - Fixed points are certified from F at grid points, up to the MIP tolerance; no interpolation is used for the verdict.
 
