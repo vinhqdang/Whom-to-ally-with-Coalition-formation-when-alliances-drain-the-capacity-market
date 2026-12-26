@@ -1,6 +1,6 @@
 # Protocol v3: do large lots break alliances that must be fixed, fair and free to leave?
 
-Pilot. Status: DRAFT until the line "Frozen" appears at the end of section 5. Seeds 0..4 are for tests and timing only.
+Pilot. Status: frozen, see the end of section 5. Seeds 0..4 are for tests and timing only.
 
 ## 1. Question
 
@@ -82,19 +82,22 @@ A pair counts if S_IR >= 0.5% of the sum of V at every kappa. The number of pair
 
 Seeds 200..229, 90 pairs. (60 pairs in the first draft; raised because about half of the test pairs have S_IR below the counting limit.)
 
-What the test seeds 0 and 1 showed before freezing (with a first code version that approximated V): S_IR rises strongly with kappa and STAY keeps nearly all of it at kappa = 4, so they point to
+What the test seeds 0 and 1 showed before freezing (first with code that approximated V, then again with exact V): S_IR rises strongly with kappa and STAY keeps nearly all of it at kappa = 4, so they point to
 REVERSE. The criteria were left as they were.
 
 - **C1 (lots matter)**: g*(4, STAY) > g*(0.25, STAY) in at least 60% of counted pairs and < in at most 15%.
 - **C2 (stock is the reason)**: at kappa = 4 there is one gamma where A(CAP) - A(STAY) >= 10 points in at least half of the counted pairs.
 - **C3 (every history matters)**: at kappa = 1 there is one gamma where AVG breaks by >= 1% in at least half of the counted pairs.
-- **C4 (fairness matters)**: at kappa = 1 there is one gamma where S_FAIR <= 0.95 S_STAY in at least 25% of the counted pairs with S_STAY > 0.
+- **C4 (fairness matters)**: at kappa = 1 there is one gamma where S_FAIR <= 0.95 S_STAY in at least 25% of the counted pairs with S_STAY > 1% of S_IR;
+  the loss must also exceed 1% of S_IR, because the solver gap is 0.5% of S_IR.
 
 **GO**: C1 and C2. **REVERSE**: C1 holds with the two setup levels exchanged; reported as such, the direction is then decided anew.
 **NO-GO**: anything else. C3 and C4 do not decide GO; a requirement whose test fails is reported as having no effect in tier 1.
-At least 30 counted pairs are needed, otherwise the pilot is inconclusive. No threshold or parameter changes after a decision seed is solved.
+At least 30 counted pairs with usable solves for C1 are needed, otherwise the pilot is inconclusive. No threshold or parameter changes after a decision seed is solved.
 Runs: all arms at kappa 0.25, 1, 4; IR and STAY at 0.5, 2; delta 0 and 1% for STAY at 0.25 and 4. If C1 gives a different verdict at delta = 0 or 1%,
 this is stated next to the verdict.
+
+Frozen 2026-12-26, before any seed >= 200 was solved.
 
 ## 6. Known limits
 
