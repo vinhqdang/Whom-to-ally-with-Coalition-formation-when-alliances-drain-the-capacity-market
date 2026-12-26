@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\dmax}{\delta_{\max}}
+\begin{document}
+\section*{When alliances raise total cost: working notes}
+
+\paragraph{Setting.} A regime $R$ is a set of admissible partitions: all partitions (alliances allowed, $A$)
+or only singletons (banned, $0$). A pair (partition, plan) has non-market cost $C$, which includes setup,
+production, inventory, backlog, the exogenous price term $\lambda Z$ and coordination cost, and expected traded
+volume $Q\ge 0$. Neither depends on $\delta$. Let
+$W_R(\delta)=\min\,(C+\delta Q)$ over regime $R$. The spread is $\delta=\min\{\dmax,\,c_0+\varphi/Q\}$ with
+$c_0,\varphi>0$. An equilibrium of regime $R$ is a spread $\delta_R$ and a minimiser $(C_R,Q_R)$ of
+$W_R(\delta_R)$ with $\delta_R=\min\{\dmax,c_0+\varphi/Q_R\}$. Its total cost is
+$T_R=C_R+\delta_RQ_R=W_R(\delta_R)$. It is \emph{interior} if $\delta_R=c_0+\varphi/Q_R$.
+
+Since singletons are admissible in regime $A$, $W_A(\delta)\le W_0(\delta)$ for every $\delta$.
+Both functions are concave and nondecreasing.
+
+\begin{proposition}[Cost identity]\label{p:id}
+At an interior equilibrium, $T_R=C_R+c_0Q_R+\varphi$. If both equilibria are interior,
+\[ T_A-T_0=(C_A-C_0)-c_0\,(Q_0-Q_A). \]
+\end{proposition}
+\begin{proof} $\delta_RQ_R=c_0Q_R+\varphi$. Subtract. \end{proof}
+
+\begin{proposition}[Private and social value of withdrawing volume]\label{p:wedge}
+Let both equilibria be interior with $Q_0>Q_A$, and let $\rho=(C_A-C_0)/(Q_0-Q_A)$ be the extra non-market cost per
+hour withdrawn from the market. Then $\rho\le\delta_A$ always, and $T_A>T_0$ if and only if $\rho>c_0$. Moreover
+\[ T_A-T_0\le(\delta_A-c_0)(Q_0-Q_A)=\varphi\,\frac{Q_0-Q_A}{Q_A}. \]
+\end{proposition}
+\begin{proof}
+$(C_0,Q_0)$ is admissible in regime $A$, so $C_A+\delta_AQ_A\le C_0+\delta_AQ_0$, which is $\rho\le\delta_A$.
+The equivalence is Proposition~\ref{p:id}. The bound combines both, with $\delta_A-c_0=\varphi/Q_A$.
+\end{proof}
+\begin{remark} An hour withdrawn saves the plants $\delta_A$ but saves real resources of only $c_0$. The difference
+$\varphi/Q_A$ is the share of the fixed cost that is shifted to the remaining traders. \end{remark}
+
+\begin{proposition}[Harm needs a wider spread]\label{p:need}
+If $T_A>T_0$ then $\delta_A>\delta_0$. This holds for interior and capped equilibria.
+\end{proposition}
+\begin{proof} If $\delta_A\le\delta_0$, then
+$T_A=W_A(\delta_A)\le W_0(\delta_A)\le W_0(\delta_0)=T_0$. \end{proof}
+
+\begin{proposition}[Benchmark]\label{p:bench}
+Let $T^*=W_A(c_0)+\varphi$, the least total cost over all partitions and plans when the market is kept open and its
+real cost is $c_0Q+\varphi$. Every interior equilibrium of either regime has $T_R\ge T^*$, and every interior
+equilibrium of regime $A$ has $Q_A\le Q$ for every minimiser $Q$ of $W_A(c_0)$.
+\end{proposition}
+\begin{proof}
+$T_R=C_R+c_0Q_R+\varphi\ge W_A(c_0)+\varphi$. As $\delta_A=c_0+\varphi/Q_A>c_0$, adding the two optimality
+inequalities at $c_0$ and $\delta_A$ gives $(\delta_A-c_0)(Q-Q_A)\ge0$.
+\end{proof}
+\begin{remark} Charging the marginal cost $c_0$ per hour and recovering $\varphi$ by a fee that does not depend on trade
+or on membership of an alliance attains $T^*$, if no plant leaves to avoid the fee. Participation is not modelled. \end{remark}
+
+\paragraph{Not proven.} (i) That $\delta_A\ge\delta_0$ for extreme equilibria; it would follow from
+$Q_A(\delta)\le Q_0(\delta)$ for all $\delta$, which is not true in general because alliances also change plans.
+(ii) Conditions on primitives for $\rho>c_0$. (iii) Stability of the partition: $W_A$ uses the cost-minimising
+partition, which can be supported by some division of gains only if the coalition-structure core is nonempty.
+(iv) Capped equilibria: at $\delta=\dmax$ the fixed cost may not be covered, and Propositions \ref{p:id},
+\ref{p:wedge} and \ref{p:bench} do not apply.
+\end{document}

@@ -1,11 +1,11 @@
-"""Synthetic instances (experiments/protocol.md, section 2).
+"""Synthetic instances (experiments/protocol_v1.md, section 2).
 
 Standard uniforms and normals are drawn first, in a fixed order, and only then
 scaled by config parameters, so that configs share random numbers (CRN).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass, replace
 import numpy as np
 
 GRID = (0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0)
@@ -62,6 +62,14 @@ CONFIGS = {
     "tbo": Config(name="tbo", tbo_lo=0.5, tbo_hi=1.5, grid=FINE),
     "dmax8": Config(name="dmax8", dmax=8.0, grid=FINE + tuple(5.25 + 0.25 * k for k in range(12))),
 }
+
+
+# Protocol v2: larger coordination costs, fresh seeds.
+HARM_K = (0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.4)
+for _n, _src in (("harm_base", "fine"), ("harm_h3", "h3"), ("harm_cv5", "cv5"),
+                 ("harm_tbo", "tbo"), ("harm_dmax8", "dmax8")):
+    CONFIGS[_n] = replace(CONFIGS[_src], name=_n, kappa_factors=HARM_K)
+CONFIGS["harm_n14"] = replace(CONFIGS["harm_base"], name="harm_n14", N=14)
 
 
 @dataclass
