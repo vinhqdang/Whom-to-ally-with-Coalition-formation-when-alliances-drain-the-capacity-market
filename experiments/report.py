@@ -122,6 +122,6 @@ p(f"""- Proposition 5 on the computed data: {fine['W_increase_violations']} viol
 - One synthetic generator, N = 10. Volumes are discrete, so F has jumps that would be smoother with more plants.
 - At some delta grid values (multiples of h/2) the volume is not unique. The bounds hold for any choice, but are looser there.
 - Partitions are cost-minimising for a given delta, not proven stable when the core is empty.
-- Nothing here is a claim of novelty; the papers in the reading list have not been read in full.
+- Nothing here is a claim of novelty; see `literature/novelty_check.md`.
 """)
 (R / "go_no_go.md").write_text("\n".join(L))
