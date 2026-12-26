@@ -109,3 +109,6 @@ If many coalitions sit at the size cap, part of the base case is rerun with a la
    base verdict stays on record. If `fine` disagrees, both are reported as such.
 3. More than half of the plants sit in size-4 coalitions at the two smallest kappas,
    so the larger-cap check of section 5 is triggered: base, seeds 0..3, cap 5.
+4. Before any secondary or cap-5 result existed: these runs also use the fine delta
+   grid (`dmax8` extends it to 8 in steps of 0.25), so that their cells are not
+   dominated by indeterminate outcomes.

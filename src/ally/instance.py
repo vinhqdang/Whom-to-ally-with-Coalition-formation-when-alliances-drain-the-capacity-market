@@ -57,10 +57,10 @@ FINE = tuple(sorted(set(GRID) | {round(0.56 + 0.06 * k, 2) for k in range(24)}
 CONFIGS = {
     "base": Config(),
     "fine": Config(name="fine", grid=FINE),
-    "h3": Config(name="h3", h=3.0),
-    "cv5": Config(name="cv5", noise_sd=0.5),
-    "tbo": Config(name="tbo", tbo_lo=0.5, tbo_hi=1.5),
-    "dmax8": Config(name="dmax8", dmax=8.0, grid=GRID + (6.5, 8.0)),
+    "h3": Config(name="h3", h=3.0, grid=FINE),
+    "cv5": Config(name="cv5", noise_sd=0.5, grid=FINE),
+    "tbo": Config(name="tbo", tbo_lo=0.5, tbo_hi=1.5, grid=FINE),
+    "dmax8": Config(name="dmax8", dmax=8.0, grid=FINE + tuple(5.25 + 0.25 * k for k in range(12))),
 }
 
 

@@ -73,9 +73,10 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
             raise RuntimeError(f"{partial} was written with another config")
         orc.load_state(saved["oracle"])
         state = saved["state"]
-    elif cfg.name == "fine" and cap == 4:
-        # Same instances as the base case: start from its solved values.
-        base = json.loads((out_dir.parent / f"base_cap{cap}" / final.name).read_text())
+    elif cfg.name == "fine":
+        # Same instances as an earlier run: start from its solved values.
+        prior = "base_cap4" if cap == 4 else f"fine_cap{cap - 1}"
+        base = json.loads((out_dir.parent / prior / final.name).read_text())
         for r in base["solves"]:
             r = dict(r, C=r["value"] - r["delta"] * r["Q"],
                      gap=(r["value"] - r["bound"]) / abs(r["value"]))
