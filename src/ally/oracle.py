@@ -14,6 +14,7 @@ from collections import defaultdict
 import numpy as np
 
 from .instance import Instance
+from .bnb import solve_bnb
 from .milp import CoalitionModel
 
 
@@ -45,7 +46,8 @@ class Oracle:
     def solve(self, S, d: float) -> dict:
         key = (tuple(sorted(S)), float(d))
         if key not in self.exact:
-            sol = self.model(S).solve(float(d))
+            starts = [self.exact[(key[0], x)]["y"] for x in sorted(self.solved_at[key[0]])]
+            sol = solve_bnb(self.inst, key[0], float(d), starts=starts)
             self.exact[key] = sol
             self.solved_at[key[0]].add(key[1])
             self.n_milp += 1

@@ -226,3 +226,4 @@ __marimo__/
 results/logs*
 *.partial.json
 *.partial.json.tmp
+src/ally/_bnb*.so

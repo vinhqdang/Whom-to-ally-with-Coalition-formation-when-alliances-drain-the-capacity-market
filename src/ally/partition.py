@@ -66,17 +66,14 @@ def partition_record(orc: Oracle, d: float, kappa: float, cap: int | None = None
             return sumV(S) - orc.exact[key]["value"] - kappa * pairs(len(S))
         return w_opt_cache[S]
 
-    # Initial optimistic weights; LP is only computed when the cheap bound is positive
+    # Optimistic weights from Prop. 3 and from bounds at neighbouring deltas
     w_opt = {}
     for S in all_coal:
         cheap_lb = orc.lb(S, d, use_lp=False)
         ub = min(sumV(S) - cheap_lb, sumU(S)) - kappa * pairs(len(S))
         if ub <= EXACT_TOL:
             continue
-        lpb = orc.lb(S, d, use_lp=True)
-        ub = min(sumV(S) - lpb, sumU(S)) - kappa * pairs(len(S))
-        if ub > EXACT_TOL:
-            w_opt[S] = ub
+        w_opt[S] = ub
     cols = list(w_opt.keys())
     singles = [(i,) for i in range(N)]
     allcols = singles + cols
@@ -118,7 +115,7 @@ def partition_record(orc: Oracle, d: float, kappa: float, cap: int | None = None
         if len(S) == 1:
             low_cost.append(Vi[S[0]])
         else:
-            low_cost.append(orc.lb(S, d, use_lp=True) + kappa * pairs(len(S)))
+            low_cost.append(max(orc.lb(S, d, use_lp=False), sumV(S) - sumU(S)) + kappa * pairs(len(S)))
     A = _incidence(allcols, N)
     res = scipy_milp(np.array(low_cost), constraints=LinearConstraint(A, 1, 1),
                      integrality=np.ones(len(allcols)), bounds=Bounds(0, 1),
