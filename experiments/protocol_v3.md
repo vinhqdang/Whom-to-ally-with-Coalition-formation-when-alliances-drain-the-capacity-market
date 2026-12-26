@@ -40,9 +40,11 @@ leave at any node after seeing demand and before lending. It keeps its stock and
 **Repetition.** The six-period plan is repeated. gamma >= 0 is the weight of future cycles (gamma = beta/(1-beta) for discount factor
 beta per cycle). A plant that leaves loses its future gains. Staying at node n is rational for i if
 
-    C_i(n) <= V_i(n, s_i(a(n))) + gamma (V_i(root, 0) - C_i(root))        for all i, n.
+    C_i(n) <= V_i(n, s_i(a(n))) + delta V_i(root, 0) + gamma (V_i(root, 0) - C_i(root))        for all i and all n other than the root.
 
-At the root this gives C_i(root) <= V_i(root, 0). The tree is the planning set: the constraint holds at every node, whatever its
+At the root, C_i(root) <= V_i(root, 0). delta is a small one-off cost of leaving, 0.1% of a cycle's stand-alone cost. It is needed because the
+exact optimum can jump: on a test pair S was 0 at delta = 0 and more than half of S_IR for a tolerance of about 0.02%. delta = 0 and 1% are
+reported beside the main value. The tree is the planning set: the constraint holds at every node, whatever its
 probability. Costs are expectations over the tree.
 
 **Fairness.** r_i = (V_i(root,0) - C_i(root)) / V_i(root,0). Fair at level phi in [0,1]: r_i >= phi r_j and r_j >= phi r_i.
@@ -53,7 +55,7 @@ The pair's surplus S is the sum over both plants of V_i(root,0) - C_i(root), max
 |---|---|
 | IR | root constraint only: full commitment, no money |
 | STAY | leaving constraint at every node |
-| CAP | as STAY, but a leaver keeps no more stock than its own stand-alone plan would hold at that node: V_i(n, min(s, s0_i(a(n)))) |
+| CAP | as STAY, but a leaver keeps no more stock than its own stand-alone plan would hold at that node: max{V_i(n, s), V_i(n, min(s, max(s0_i(a(n)), 0)))}, so CAP relaxes STAY |
 | AVG | leaving constraint only on average over the nodes of each period (weights p) |
 | FAIR | as STAY, plus fairness with phi = 0.8 |
 
@@ -70,13 +72,18 @@ Setup multiplier kappa in {0.25, 0.5, 1, 2, 4}, same random numbers for all kapp
 - kept share A(kappa, gamma, arm) = S_arm / S_IR.
 - durability threshold g*(kappa, arm): smallest gamma in the grid with A >= 50%; 16 if there is none. A lower value means more durable.
 - average lot size (production per setup) and largest hour debt of the plans.
-- breakage of AVG: largest gain from leaving at any node, as a share of V_i(root,0).
+- breakage of AVG: largest violation of the leaving constraint (including the delta and gamma terms) at any node, divided by the larger of the two
+  V_i(root,0).
+- S values are incumbents. If a solve stops at the time limit with a gap above 5% of S_IR, the pair is left out of the criterion that uses it.
 
 A pair counts if S_IR >= 0.5% of the sum of V at every kappa. The number of pairs left out is reported.
 
 ## 5. Decision rule
 
-Seeds 200..219, 60 pairs.
+Seeds 200..229, 90 pairs. (60 pairs in the first draft; raised because about half of the test pairs have S_IR below the counting limit.)
+
+What the test seeds 0 and 1 showed before freezing (with a first code version that approximated V): S_IR rises strongly with kappa and STAY keeps nearly all of it at kappa = 4, so they point to
+REVERSE. The criteria were left as they were.
 
 - **C1 (lots matter)**: g*(4, STAY) > g*(0.25, STAY) in at least 60% of counted pairs and < in at most 15%.
 - **C2 (stock is the reason)**: at kappa = 4 there is one gamma where A(CAP) - A(STAY) >= 10 points in at least half of the counted pairs.
@@ -86,6 +93,8 @@ Seeds 200..219, 60 pairs.
 **GO**: C1 and C2. **REVERSE**: C1 holds with the two setup levels exchanged; reported as such, the direction is then decided anew.
 **NO-GO**: anything else. C3 and C4 do not decide GO; a requirement whose test fails is reported as having no effect in tier 1.
 At least 30 counted pairs are needed, otherwise the pilot is inconclusive. No threshold or parameter changes after a decision seed is solved.
+Runs: all arms at kappa 0.25, 1, 4; IR and STAY at 0.5, 2; delta 0 and 1% for STAY at 0.25 and 4. If C1 gives a different verdict at delta = 0 or 1%,
+this is stated next to the verdict.
 
 ## 6. Known limits
 
