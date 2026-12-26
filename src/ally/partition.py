@@ -104,7 +104,7 @@ def partition_record(orc: Oracle, d: float, kappa: float, cap: int | None = None
             if not pending:
                 pi = None
                 if mode == "lp":
-                    pi = np.asarray(res.eqlin.marginals).tolist()
+                    pi = (-np.asarray(res.eqlin.marginals)).tolist()  # payoffs, max form
                 return float(val), chosen, pi
             for S in pending:
                 orc.solve(S, d)

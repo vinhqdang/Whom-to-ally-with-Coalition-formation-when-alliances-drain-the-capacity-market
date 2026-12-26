@@ -132,6 +132,8 @@ class CoalitionModel:
         h.setOptionValue("threads", 1)
         h.passModel(self._lp(delta, integer=False))
         h.run()
+        if h.getModelStatus() != STATUS_OPTIMAL:
+            return -np.inf  # no valid bound
         return float(h.getInfo().objective_function_value)
 
     def solve(self, delta: float) -> dict:
@@ -149,6 +151,8 @@ class CoalitionModel:
         dt = time.perf_counter() - t0
         info = h.getInfo()
         status = h.getModelStatus()
+        if not np.isfinite(info.objective_function_value) or info.primal_solution_status != 2:
+            raise RuntimeError(f"no feasible solution for {self.S} at {delta}: {status}")
         x = np.asarray(h.getSolution().col_value, dtype=float)
         T, W, p = self.T, self.W, self.p
         nP = T * W

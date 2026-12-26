@@ -28,6 +28,8 @@ def main() -> None:
     ap.add_argument("--seeds", default="0-19")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--cap", type=int, default=4)
+    ap.add_argument("--singles-only", action="store_true")
+    ap.add_argument("--large-kappa-only", action="store_true")
     args = ap.parse_args()
     logs = ROOT / "results" / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -38,7 +40,9 @@ def main() -> None:
         with open(log, "a") as fh:
             rc = subprocess.call(
                 [sys.executable, str(ROOT / "experiments" / "run_seed.py"),
-                 "--config", args.config, "--seed", str(seed), "--cap", str(args.cap)],
+                 "--config", args.config, "--seed", str(seed), "--cap", str(args.cap)]
+                + (["--singles-only"] if args.singles_only else [])
+                + (["--large-kappa-only"] if args.large_kappa_only else []),
                 stdout=fh, stderr=subprocess.STDOUT, env=env)
         return seed, rc
 

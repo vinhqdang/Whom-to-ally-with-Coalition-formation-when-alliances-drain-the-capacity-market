@@ -23,6 +23,7 @@ from ally.instance import CONFIGS, Config, generate  # noqa: E402
 from ally.oracle import Oracle  # noqa: E402
 from ally.partition import coalitions, partition_record  # noqa: E402
 
+SPLIT = 2  # kappa indices below this are run last
 TIMING_KEYS = ("wall_time_s",)
 
 
@@ -49,7 +50,8 @@ def bisect_order(grid: list) -> list:
     return [grid[i] for i in dict.fromkeys(order)]
 
 
-def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None = None) -> Path:
+def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None = None,
+        singles_only: bool = False, large_kappa_only: bool = False) -> Path:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     final = out_dir / f"seed_{seed:03d}.json"
@@ -67,13 +69,15 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
     if partial.exists():
         with open(partial) as fh:
             saved = json.load(fh)
+        if saved["config"] != json.loads(json.dumps(cfg.to_dict())):
+            raise RuntimeError(f"{partial} was written with another config")
         orc.load_state(saved["oracle"])
         state = saved["state"]
     t_prev = state.get("wall_prev", 0.0)
 
     def checkpoint():
         state["wall_prev"] = t_prev + time.perf_counter() - t_start
-        _atomic_write(partial, dict(oracle=orc.dump_state(), state=state))
+        _atomic_write(partial, dict(config=cfg.to_dict(), oracle=orc.dump_state(), state=state))
 
     # Stage A: singles on the grid, and the exact envelope for the control.
     if state["stage"] == "init":
@@ -84,6 +88,8 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
             orc.single_envelope_lines(i)
         state["stage"] = "singles"
         checkpoint()
+    if singles_only:
+        return partial
 
     V0 = np.array([orc.value((i,), 0.0) for i in range(inst.N)])
     Vmax = np.array([orc.value((i,), cfg.dmax) for i in range(inst.N)])
@@ -94,11 +100,16 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
     phi_scale = (cfg.dmax - cfg.c0) * Q_solo_c0
 
     # Stage B: partitions on the grid, one delta at a time, all kappas.
-    n_grid = len(grid)
-    order = bisect_order(grid)
-    while state["done"] < n_grid:
-        d = order[state["done"]]
-        for ki, kap in enumerate(kappas):
+    # Large kappas first (few coalitions matter), then the expensive small ones.
+    # The order only affects run time.
+    groups = [range(len(kappas) - 1, SPLIT - 1, -1), range(min(SPLIT, len(kappas)) - 1, -1, -1)]
+    tasks = [(d, g) for g in groups for d in bisect_order(grid) if len(g)]
+    while state["done"] < len(tasks):
+        d, group = tasks[state["done"]]
+        if large_kappa_only and group is groups[1]:
+            return partial
+        for ki in group:
+            kap = kappas[ki]
             rec = partition_record(orc, d, kap, cap=cap, all_coal=all_coal)
             rec["kappa_index"] = ki
             state["records"].append(rec)
@@ -144,12 +155,11 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
             n_milp_coal=counters["n_milp_coal"],
             n_nonoptimal=counters["n_nonoptimal"],
             max_gap=counters["max_gap"],
-            n_lp=counters["n_lp"],
             n_coalitions=len(all_coal),
             share_coalitions_size_cap_in_partitions=None,
         ),
         timing=dict(wall_time_s=t_prev + time.perf_counter() - t_start,
-                    milp_time_s=counters["milp_time"]),
+                    milp_time_s=counters["milp_time"], n_lp=counters["n_lp"]),
     )
     # Share of partition coalitions at the size cap (over all records).
     tot = sum(len(r["sizes"]) for r in state["records"])
@@ -167,9 +177,14 @@ def main() -> None:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--cap", type=int, default=4)
     ap.add_argument("--out", default=None, help="output directory (default results/raw/<config>_cap<cap>)")
+    ap.add_argument("--singles-only", action="store_true",
+                    help="only the control stage; the checkpoint is kept for a later full run")
+    ap.add_argument("--large-kappa-only", action="store_true",
+                    help="stop (keeping the checkpoint) before the small kappas")
     args = ap.parse_args()
     out = Path(args.out) if args.out else ROOT / "results" / "raw" / f"{args.config}_cap{args.cap}"
-    path = run(CONFIGS[args.config], args.seed, args.cap, out)
+    path = run(CONFIGS[args.config], args.seed, args.cap, out, singles_only=args.singles_only,
+               large_kappa_only=args.large_kappa_only)
     print(path)
 
 

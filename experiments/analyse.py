@@ -1,9 +1,10 @@
-"""Apply the go/no-go rule (protocol section 4) to raw seed files.
+"""Apply the go/no-go rule (protocol section 4) and draw the figures.
 
 Usage: python experiments/analyse.py --config base --cap 4
-Reads results/raw/<config>_cap<cap>/seed_*.json (final files only) and writes
-results/summary_<config>_cap<cap>.json and figures in results/figures/.
-Every number comes from the raw files.
+Reads results/raw/<config>_cap<cap>/, writes results/summary_<tag>.json and
+results/figures/*_<tag>.png. Checkpoint files are read only with --interim;
+kappas that are not finished for every seed are then dropped.
+A verdict is issued only for the base config with all 20 seeds and all kappas.
 """
 from __future__ import annotations
 
@@ -23,235 +24,228 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from ally.equilibrium import F, find_blocks, gap_bounds  # noqa: E402
+from ally.instance import CONFIGS, generate  # noqa: E402
+from ally.oracle import Oracle  # noqa: E402
 
 THR = 0.01
-NK, NPHI = 2, 4
+BLUE, ORANGE, GREY = "#2a78d6", "#d95926", "#6b6a63"
 
 
-def load(raw_dir: Path) -> list[dict]:
+def load(raw_dir: Path, cfg, interim: bool) -> list[dict]:
+    """One dict per seed: W, Q, records by [kappa][delta], and the control."""
     out = []
+    grid = np.asarray(cfg.grid)
     for p in sorted(raw_dir.glob("seed_*.json")):
-        out.append(json.loads(p.read_text()))
+        partial = p.name.endswith(".partial.json")
+        if partial and not interim:
+            continue
+        raw = json.loads(p.read_text())
+        seed = int(p.name[5:8])
+        if partial:
+            orc = Oracle(generate(cfg, seed))
+            orc.load_state(raw["oracle"])
+            cd = np.linspace(cfg.c0, cfg.dmax, cfg.n_ctrl)
+            V = [orc.single_envelope_eval(i, cd) for i in range(cfg.N)]
+            cW, cQ = sum(v for v, _ in V), sum(q for _, q in V)
+            recs = raw["state"]["records"]
+            qs = sum(orc.exact[((i,), cfg.c0)]["Q"] for i in range(cfg.N))
+            stats = raw["oracle"]["counters"]
+        else:
+            c = raw["control"]
+            cd, cW, cQ = (np.asarray(c[k]) for k in ("deltas", "W", "Q"))
+            recs, qs, stats = raw["records"], raw["Q_solo_c0"], raw["stats"]
+        tab = [[None] * len(grid) for _ in cfg.kappa_factors]
+        for r in recs:
+            tab[r["kappa_index"]][int(np.argmin(abs(grid - r["delta"])))] = r
+        out.append(dict(seed=seed, tab=tab, cd=cd, cW=cW, cQ=cQ, stats=stats,
+                        phi_scale=(cfg.dmax - cfg.c0) * qs))
     return out
-
-
-def seed_arrays(raw: dict):
-    cfg = raw["config"]
-    grid = np.asarray(raw["grid"], float)
-    nK = len(raw["kappas"])
-    W = np.zeros((nK, len(grid)))
-    Q = np.zeros((nK, len(grid)))
-    core_empty = np.zeros((nK, len(grid)), bool)
-    for rec in raw["records"]:
-        ki = rec["kappa_index"]
-        di = int(np.argmin(np.abs(grid - rec["delta"])))
-        W[ki, di] = rec["W"]
-        Q[ki, di] = rec["Q"]
-        core_empty[ki, di] = not rec["core_nonempty"]
-    ctrl_d = np.asarray(raw["control"]["deltas"], float)
-    ctrl_W = np.asarray(raw["control"]["W"], float)
-    ctrl_Q = np.asarray(raw["control"]["Q"], float)
-    return dict(grid=grid, W=W, Q=Q, core_empty=core_empty, ctrl_d=ctrl_d, ctrl_W=ctrl_W,
-                ctrl_Q=ctrl_Q, c0=cfg["c0"], dmax=cfg["dmax"], phi_scale=raw["phi_scale"],
-                kappas=np.asarray(raw["kappas"]), factors=raw["kappa_factors"],
-                sizes=[rec["sizes"] for rec in raw["records"]],
-                records=raw["records"], cap=raw["cap"], stats=raw["stats"],
-                timing=raw["timing"])
-
-
-def cell_classes(arr: dict, phis: np.ndarray):
-    """Per (kappa, phi) classification for one seed."""
-    nK, nP = len(arr["kappas"]), len(phis)
-    multiple = np.zeros((nK, nP), bool)
-    attrib = np.zeros((nK, nP), bool)
-    attrib_weak = np.zeros((nK, nP), bool)
-    indet = np.zeros((nK, nP), bool)
-    ctrl_mult = np.zeros((nK, nP), bool)
-    ctrl_lb = np.zeros((nK, nP))
-    ctrl_ub = np.zeros((nK, nP))
-    treat_lb = np.zeros((nK, nP))
-    treat_ub = np.zeros((nK, nP))
-    for pi, phi in enumerate(phis):
-        ctrl = gap_bounds(arr["ctrl_d"], arr["ctrl_W"], arr["ctrl_Q"], phi, arr["c0"], arr["dmax"])
-        ctrl_lb[:, pi] = ctrl["gapLB"]
-        ctrl_ub[:, pi] = ctrl["gapUB"]
-        ctrl_mult[:, pi] = ctrl["gapLB"] >= THR
-        for ki in range(nK):
-            tr = gap_bounds(arr["grid"], arr["W"][ki], arr["Q"][ki], phi, arr["c0"], arr["dmax"])
-            treat_lb[ki, pi], treat_ub[ki, pi] = tr["gapLB"], tr["gapUB"]
-            m = tr["gapLB"] >= THR
-            multiple[ki, pi] = m
-            attrib[ki, pi] = m and ctrl["gapUB"] < THR
-            attrib_weak[ki, pi] = m and ctrl["gapUB"] <= 0.5 * tr["gapLB"]
-            indet[ki, pi] = (tr["gapLB"] < THR <= tr["gapUB"])
-    return dict(multiple=multiple, attrib=attrib, attrib_weak=attrib_weak, indet=indet,
-                ctrl_mult=ctrl_mult, ctrl_lb=ctrl_lb, ctrl_ub=ctrl_ub,
-                treat_lb=treat_lb, treat_ub=treat_ub)
-
-
-def block_verdict(freq: np.ndarray):
-    found, best = find_blocks(freq, thr=0.5, nk=NK, nphi=NPHI)
-    return bool(found), (None if best is None else list(map(int, best)))
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="base")
     ap.add_argument("--cap", type=int, default=4)
-    ap.add_argument("--results", default=None, help="results directory (default ROOT/results)")
+    ap.add_argument("--interim", action="store_true")
     args = ap.parse_args()
-    tag = f"{args.config}_cap{args.cap}"
-    res_dir = Path(args.results) if args.results else ROOT / "results"
-    raw_dir = res_dir / "raw" / tag
-    fig_dir = res_dir / "figures"
+    cfg = CONFIGS[args.config]
+    tag = f"{args.config}_cap{args.cap}" + ("_interim" if args.interim else "")
+    res = ROOT / "results"
+    fig_dir = res / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
-    raws = load(raw_dir)
-    if not raws:
-        raise SystemExit(f"no final seed files in {raw_dir}")
-    arrs = [seed_arrays(r) for r in raws]
-    seeds = [r["seed"] for r in raws]
-    r_vals = np.geomspace(0.005, 1.0, 40)
-    nK = len(arrs[0]["kappas"])
-    nP = len(r_vals)
+    data = load(res / "raw" / f"{args.config}_cap{args.cap}", cfg, args.interim)
+    ks = [k for k in range(len(cfg.kappa_factors))
+          if data and all(None not in s["tab"][k] for s in data)]
+    if not ks:
+        raise SystemExit("no kappa is complete for every seed found")
+    seeds = [s["seed"] for s in data]
+    n, nK = len(data), len(ks)
+    grid = np.asarray(cfg.grid)
+    r = np.geomspace(cfg.phi_lo, cfg.phi_hi, cfg.n_phi)
+    fac = [cfg.kappa_factors[k] for k in ks]
 
-    freq = dict(attrib=np.zeros((nK, nP)), multiple=np.zeros((nK, nP)),
-                attrib_weak=np.zeros((nK, nP)), attrib_ind_as_mult=np.zeros((nK, nP)),
-                ctrl_mult=np.zeros((nK, nP)), indet=np.zeros((nK, nP)))
-    per_seed_F = {}
-    for s, arr in zip(seeds, arrs):
-        phis = r_vals * arr["phi_scale"]
-        cc = cell_classes(arr, phis)
-        freq["attrib"] += cc["attrib"]
-        freq["multiple"] += cc["multiple"]
-        freq["attrib_weak"] += cc["attrib_weak"]
-        freq["attrib_ind_as_mult"] += (cc["multiple"] | cc["indet"]) & (cc["ctrl_ub"] < THR)
-        freq["ctrl_mult"] += cc["ctrl_mult"]
-        freq["indet"] += cc["indet"]
-    n = len(arrs)
-    for k in freq:
-        freq[k] = freq[k] / n
+    get = lambda key: np.array([[[x[key] for x in s["tab"][k]] for k in ks] for s in data], float)
+    W, Q = get("W"), get("Q")                      # seed, kappa, delta
+    LB, UB = np.zeros((2, n, nK, len(r)))
+    cLB, cUB = np.zeros((2, n, 1, len(r)))
+    for a, s in enumerate(data):
+        for q, x in enumerate(r):
+            phi = x * s["phi_scale"]
+            b = gap_bounds(s["cd"], s["cW"], s["cQ"], phi, cfg.c0, cfg.dmax)
+            cLB[a, 0, q], cUB[a, 0, q] = b["gapLB"], b["gapUB"]
+            for k in range(nK):
+                b = gap_bounds(grid, W[a, k], Q[a, k], phi, cfg.c0, cfg.dmax)
+                LB[a, k, q], UB[a, k, q] = b["gapLB"], b["gapUB"]
 
-    ver_attrib, blk_attrib = block_verdict(freq["attrib"] > 0.5)
-    ver_mult, blk_mult = block_verdict(freq["multiple"] > 0.5)
-    ver_weak, blk_weak = block_verdict(freq["attrib_weak"] > 0.5)
-    ver_ind, blk_ind = block_verdict(freq["attrib_ind_as_mult"] > 0.5)
-    verdict = "GO" if ver_attrib else "NO-GO"
+    multiple, clear = LB >= THR, cUB < THR
+    tests = dict(
+        attributable=multiple & clear,
+        multiple_only=multiple,
+        weak_criterion2=multiple & (cUB <= 0.5 * LB),
+        indeterminate_as_multiple=(UB >= THR) & clear,
+    )
+    share = {k: v.mean(0) for k, v in tests.items()}
+    share["indeterminate"] = ((LB < THR) & (UB >= THR)).mean(0)
+    share["control_multiple"] = (cLB >= THR).mean(0)[0]
+    share["control_clear"] = clear.mean(0)[0]
+    blocks = {}
+    for k in tests:
+        found, best = find_blocks(share[k], thr=0.5, nk=2, nphi=4)
+        blocks[k] = dict(found=bool(found), cells=None if best is None else dict(
+            kappa_factor=[fac[best[0]], fac[best[1]]], r=[r[best[2]], r[best[3]]]))
+    full = seeds == list(range(20)) and nK == len(cfg.kappa_factors)
+    if args.config == "base" and args.cap == 4 and full:
+        verdict = "GO" if blocks["attributable"]["found"] else "NO-GO"
+    else:
+        verdict = "none (secondary or incomplete)"
 
-    # core emptiness and sizes, pooled over seeds
-    core_share = np.mean([a["core_empty"] for a in arrs], axis=0)       # (nK, nD)
-    sizes_hist = {}
-    cap_share = []
-    vol_seed = []
-    for arr in arrs:
-        for rec in arr["records"]:
-            key = (rec["kappa_index"], rec["delta"])
-            sizes_hist.setdefault(str(key), []).extend(rec["sizes"])
-            if rec["sizes"]:
-                cap_share.append(rec["n_cap"] / len(rec["sizes"]))
-        vol_seed.append(arr["Q"])
-    vol = np.array(vol_seed)  # (seeds, nK, nD)
+    # Post-hoc diagnostic, not part of the rule: does cooperation widen the
+    # range of phi with multiple equilibria, or only move it?
+    step = np.log10(r[1] / r[0])
+    width, cwidth = multiple.sum(2) * step, (cLB >= THR).sum(2) * step
+    centre = lambda m: np.array([[np.log10(r[row]).mean() if row.any() else np.nan
+                                  for row in sd] for sd in m])
+    ctr, cctr = centre(multiple), centre(cLB >= THR)
+    window = dict(
+        width_decades_mean=width.mean(0).tolist(), control_width_decades_mean=float(cwidth.mean()),
+        share_seeds_wider_than_control=(width > cwidth + 1e-12).mean(0).tolist(),
+        share_seeds_with_any=(width > 0).mean(0).tolist(),
+        control_share_seeds_with_any=float((cwidth > 0).mean()),
+        centre_r_median=(10 ** np.nanmedian(ctr, 0)).tolist(),
+        control_centre_r_median=float(10 ** np.nanmedian(cctr)),
+        max_gapLB_median=np.median(LB.max(2), 0).tolist(),
+        control_max_gapLB_median=float(np.median(cLB.max(2))),
+        share_seeds_larger_max_gap=(LB.max(2) > cLB.max(2)).mean(0).tolist())
+
+    gapc, empty = get("core_gap"), 1 - get("core_nonempty")
+    sizes = np.zeros((nK, len(grid), args.cap + 1))
+    for s in data:
+        for a, k in enumerate(ks):
+            for d, x in enumerate(s["tab"][k]):
+                for z in x["sizes"]:
+                    sizes[a, d, z] += z
+                sizes[a, d, 1] += cfg.N - sum(x["sizes"])
+    sizes /= n * cfg.N                             # share of plants by coalition size
 
     summary = dict(
-        config=args.config, cap=args.cap, n_seeds=n, seeds=seeds,
-        n_seeds_expected=20, verdict=verdict,
-        block_attributable=dict(found=ver_attrib, cells=blk_attrib),
-        secondary=dict(
-            block_multiple_only=dict(found=ver_mult, cells=blk_mult),
-            weak_criterion2=dict(found=ver_weak, cells=blk_weak),
-            indeterminate_as_multiple=dict(found=ver_ind, cells=blk_ind),
-        ),
-        kappas=arrs[0]["kappas"].tolist(), kappa_factors=arrs[0]["factors"],
-        phi=(r_vals).tolist(),
-        freq={k: v.tolist() for k, v in freq.items()},
-        core_empty_share_by_kappa_delta=core_share.tolist(),
-        grid=arrs[0]["grid"].tolist(),
-        coalition_size_counts={k: {str(s): v.count(s) for s in sorted(set(v))}
-                               for k, v in sizes_hist.items()},
-        share_coalitions_at_cap=(float(np.mean(cap_share)) if cap_share else None),
-        mean_Q_by_kappa_delta=vol.mean(axis=0).tolist(),
-        mean_control_Q=float(np.mean([a["ctrl_Q"] for a in arrs], axis=0).mean()),
-        milp_total=int(sum(a["stats"]["n_milp"] for a in arrs)),
-        nonoptimal_total=int(sum(a["stats"]["n_nonoptimal"] for a in arrs)),
-        max_gap=float(max(a["stats"]["max_gap"] for a in arrs)),
-        wall_time_s_mean=float(np.mean([a["timing"]["wall_time_s"] for a in arrs])),
-    )
-    out = res_dir / f"summary_{tag}.json"
-    out.write_text(json.dumps(summary, indent=1))
+        config=args.config, cap=args.cap, seeds=seeds, verdict=verdict, blocks=blocks,
+        kappa_factors=fac, r=r.tolist(), delta=grid.tolist(),
+        share={k: np.asarray(v).tolist() for k, v in share.items()}, window=window,
+        mean_W=W.mean(0).tolist(), mean_Q=Q.mean(0).tolist(),
+        core_empty_share=empty.mean(0).tolist(), core_gap_over_W_max=float((gapc / W).max()),
+        eps_max=float(get("eps").max()), LP_IP_gap_positive_share=float((gapc > 1e-6 * W).mean()),
+        plants_by_coalition_size=sizes.tolist(),
+        share_plants_in_cap_coalitions=sizes[..., -1].mean(1).tolist(),
+        prop3_screened_share=get("prop3_screened_share").mean(0).tolist(),
+        W_increase_violations=int((np.diff(W, axis=2) < -1e-4 * W[..., 1:]).sum()),
+        Q_increases=int((np.diff(Q, axis=2) > 1e-6).sum()),
+        Q_increase_max_rel=float((np.diff(Q, axis=2) / Q[..., :-1]).max()),
+        n_milp=int(sum(s["stats"]["n_milp"] for s in data)),
+        n_nonoptimal=int(sum(s["stats"]["n_nonoptimal"] for s in data)),
+        max_mip_gap=max(s["stats"]["max_gap"] for s in data))
+    (res / f"summary_{tag}.json").write_text(json.dumps(summary, indent=1))
 
-    # ----- figures -----------------------------------------------------
-    grid = arrs[0]["grid"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
-    for ax, key, title in ((axes[0], "attrib", "attributable share (GO rule)"),
-                           (axes[1], "multiple", "multiple share (treatment)")):
-        im = ax.imshow(freq[key], aspect="auto", origin="lower", vmin=0, vmax=1, cmap="viridis")
-        ax.set_xlabel("phi index (r log-spaced 0.005..1)")
-        ax.set_ylabel("kappa factor index")
-        ax.set_yticks(range(nK), [str(f) for f in arrs[0]["factors"]])
-        ax.set_title(f"{title}, n={n}")
-        fig.colorbar(im, ax=ax)
-    fig.tight_layout()
-    fig.savefig(fig_dir / f"heatmap_{tag}.png", dpi=120)
-    plt.close(fig)
+    # ---- figures ----
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+    fac_lab = [f"{x:g}" for x in fac]
 
-    fig, ax = plt.subplots(figsize=(5, 5))
-    ax.plot(grid, grid, "k--", lw=1, label="45 deg")
-    rep_phi = len(r_vals) // 2
-    for s, arr in list(zip(seeds, arrs))[:3]:
-        phi = r_vals[rep_phi] * arr["phi_scale"]
-        for ki in (0, nK // 2, nK - 1):
-            Fv = F(arr["Q"][ki], phi, arr["c0"], arr["dmax"])
-            ax.plot(grid, Fv, lw=1, label=f"seed {s} kappa {arr['factors'][ki]}")
-        Fc = F(np.interp(grid, arr["ctrl_d"], arr["ctrl_Q"]), phi, arr["c0"], arr["dmax"])
-        ax.plot(grid, Fc, ":", lw=1.5, label=f"seed {s} control")
-    ax.set_xlabel("delta")
-    ax.set_ylabel("F(delta)")
-    ax.legend(fontsize=6)
-    ax.set_title(f"F vs 45 deg, phi index {rep_phi}")
-    fig.tight_layout()
-    fig.savefig(fig_dir / f"F_curves_{tag}.png", dpi=120)
-    plt.close(fig)
+    def heat(ax, z, xt, xl, title):
+        im = ax.imshow(z, aspect="auto", origin="lower", vmin=0, vmax=1, cmap="Blues")
+        ax.set_xticks([p for p, _ in xt], [t for _, t in xt])
+        ax.set_xlabel(xl)
+        ax.set_title(title, loc="left")
+        return im
 
-    fig, ax = plt.subplots(figsize=(6, 4))
-    mq = vol.mean(axis=0)
-    for ki in range(nK):
-        ax.plot(grid, mq[ki], label=f"kappa {arrs[0]['factors'][ki]}")
-    ax.plot(arrs[0]["ctrl_d"], np.mean([a["ctrl_Q"] for a in arrs], axis=0), "k:", label="control")
-    ax.set_xlabel("delta")
-    ax.set_ylabel("mean Q (traded volume)")
-    ax.legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(fig_dir / f"Q_curves_{tag}.png", dpi=120)
-    plt.close(fig)
+    rt = [(int(np.argmin(abs(r - x))), f"{x:g}") for x in (.005, .01, .02, .05, .1, .2, .5, 1)]
+    fig, ax = plt.subplots(3, 1, figsize=(7, 6.2), sharex=True, constrained_layout=True,
+                           height_ratios=[nK, nK, 1])
+    im = heat(ax[0], share["multiple_only"], rt, "", "Alliances allowed: two equilibria, cost gap at least 1%")
+    heat(ax[1], share["attributable"], rt, "", "Same, and absent from the control (decision rule)")
+    heat(ax[2], share["control_multiple"][None], rt, "relative intermediary cost r", "Control without alliances")
+    for a in ax[:2]:
+        a.set_yticks(range(nK), fac_lab)
+        a.set_ylabel("coordination cost k")
+    ax[2].set_yticks([])
+    fig.colorbar(im, ax=ax, label="share of seeds", shrink=.6)
+    fig.savefig(fig_dir / f"map_{tag}.png", dpi=200)
 
-    fig, ax = plt.subplots(figsize=(6, 4))
-    im = ax.imshow(core_share, aspect="auto", origin="lower", vmin=0, vmax=1, cmap="magma")
-    ax.set_xlabel("delta index")
-    ax.set_ylabel("kappa factor index")
-    ax.set_title(f"share of seeds with empty core, n={n}")
-    fig.colorbar(im, ax=ax)
-    fig.tight_layout()
-    fig.savefig(fig_dir / f"core_empty_{tag}.png", dpi=120)
-    plt.close(fig)
+    ramp = plt.cm.Blues(np.linspace(.35, 1, nK))[::-1]
+    fig, ax = plt.subplots(1, 2, figsize=(9, 3.6), constrained_layout=True)
+    cd = data[0]["cd"]
+    cQ = np.mean([s["cQ"] for s in data], 0)
+    for a, f in ((ax[0], lambda d, q: q), (ax[1], lambda d, q: (d - cfg.c0) * q)):
+        a.plot(cd, f(cd, cQ), color=ORANGE, lw=2, label="no alliances")
+        for k in range(nK):
+            a.plot(grid, f(grid, Q.mean(0)[k]), color=ramp[k], lw=1.6, marker="o", ms=3,
+                   label=f"k = {fac_lab[k]}")
+        a.set_xlabel("half-spread δ")
+        a.set_ylim(0)
+    ax[0].set_ylabel("mean volume Q (hours)")
+    ax[1].set_ylabel("(δ − c0) Q")
+    ax[0].legend(frameon=False)
+    fig.savefig(fig_dir / f"volume_{tag}.png", dpi=200)
 
-    sizes_all = {}
-    for arr in arrs:
-        for rec in arr["records"]:
-            for s in rec["sizes"]:
-                sizes_all[s] = sizes_all.get(s, 0) + 1
-    fig, ax = plt.subplots(figsize=(5, 3.5))
-    ks = sorted(sizes_all)
-    ax.bar([str(k) for k in ks], [sizes_all[k] for k in ks])
-    ax.set_xlabel("coalition size")
-    ax.set_ylabel("count over partitions and grid points")
-    fig.tight_layout()
-    fig.savefig(fig_dir / f"sizes_{tag}.png", dpi=120)
-    plt.close(fig)
+    k = int(np.argmax(share["multiple_only"].max(1)))
+    q = int(np.argmax(share["multiple_only"][k]))
+    fig, ax = plt.subplots(1, 4, figsize=(11, 3), sharey=True, constrained_layout=True)
+    for a, s, w in zip(ax, data, Q[:, k]):
+        phi = r[q] * s["phi_scale"]
+        a.plot(grid, grid, color=GREY, lw=1, ls="--")
+        a.plot(s["cd"], F(s["cQ"], phi, cfg.c0, cfg.dmax), color=ORANGE, lw=1.8, label="no alliances")
+        a.plot(grid, F(w, phi, cfg.c0, cfg.dmax), color=BLUE, lw=1.8, marker="o", ms=3,
+               label=f"k = {fac_lab[k]}")
+        a.set_title(f"seed {s['seed']}", loc="left")
+        a.set_xlabel("δ")
+    ax[0].set_ylabel("F(δ)")
+    ax[0].legend(frameon=False)
+    fig.suptitle(f"F(δ) against the 45° line, r = {r[q]:.3f}", x=.01, ha="left")
+    fig.savefig(fig_dir / f"F_{tag}.png", dpi=200)
 
-    print(f"{tag}: n_seeds={n} seeds={seeds}")
-    print(f"verdict={verdict} block_attributable={blk_attrib}")
-    print(f"secondary: multiple-only={ver_mult} weak-criterion2={ver_weak} "
-          f"indeterminate-as-multiple={ver_ind}")
-    print(f"summary -> {out}")
+    fig, ax = plt.subplots(1, nK, figsize=(1.9 * nK + 1, 2.8), sharey=True, constrained_layout=True)
+    for k, a in enumerate(np.atleast_1d(ax)):
+        bot = np.zeros(len(grid))
+        for z in range(1, args.cap + 1):
+            a.bar(range(len(grid)), sizes[k, :, z], bottom=bot, width=.9, label=f"{z}",
+                  color=plt.cm.Blues(.15 + .8 * (z - 1) / (args.cap - 1)))
+            bot += sizes[k, :, z]
+        a.set_xticks(range(0, len(grid), 5), [f"{g:g}" for g in grid[::5]])
+        a.set_title(f"k = {fac_lab[k]}", loc="left")
+        a.set_xlabel("δ")
+    np.atleast_1d(ax)[0].set_ylabel("share of plants")
+    np.atleast_1d(ax)[-1].legend(title="size", frameon=False, bbox_to_anchor=(1, 1))
+    fig.savefig(fig_dir / f"sizes_{tag}.png", dpi=200)
+
+    fig, ax = plt.subplots(figsize=(5.5, 2.6), constrained_layout=True)
+    im = heat(ax, empty.mean(0), list(enumerate(f"{g:g}" for g in grid)), "half-spread δ", "Empty core")
+    ax.set_yticks(range(nK), fac_lab)
+    ax.set_ylabel("coordination cost k")
+    fig.colorbar(im, ax=ax, label="share of seeds")
+    fig.savefig(fig_dir / f"core_{tag}.png", dpi=200)
+
+    for key in ("seeds", "verdict", "blocks", "window", "n_milp", "n_nonoptimal", "max_mip_gap",
+                "W_increase_violations", "Q_increases", "Q_increase_max_rel", "core_gap_over_W_max",
+                "eps_max", "share_plants_in_cap_coalitions"):
+        print(key, summary[key])
 
 
 if __name__ == "__main__":
