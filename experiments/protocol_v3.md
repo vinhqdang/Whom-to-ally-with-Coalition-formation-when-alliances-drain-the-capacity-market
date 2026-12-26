@@ -1,11 +1,21 @@
-# Protocol v3: is the best partner on paper the partner who stays?
+# Protocol v3: do large lots break alliances that must be fixed, fair and free to leave?
 
 Pilot. Status: DRAFT until the line "Frozen" appears at the end of section 5. Seeds 0..4 are for tests and timing only.
 
 ## 1. Question
 
-Plants lend machine hours to each other and are repaid in hours, never in money. A plant that has received hours can
-turn them into stock and walk away. Does this change whom a plant should ally with?
+Plants lend machine hours to each other and are repaid in hours, never in money. The alliance is signed once. Three
+requirements:
+
+1. **Fixed**: the partner and the rules do not change when new demand appears; only the hours lent react to demand.
+2. **Durable**: for every demand history in the planning set, no plant gains by leaving, taking its stock with it.
+3. **Fair**: both plants save a similar share of their own stand-alone cost.
+
+A high setup cost leads to large lots. A plant that borrows hours for a large lot holds stock for several periods and can do
+without its partner. A high setup cost may also raise the gain from helping each other. Which effect is stronger is open.
+
+Tier 1 (this protocol): one pair, setup cost varied, everything else equal. Tier 2 (only after tier 1): several plants and
+products, partner choice, debt cap and repayment deadline, setups on the partner's machine, sunk preparation, storage limits.
 
 The market with an endogenous spread of protocols v1 and v2 is dropped. The outside option is ordinary overtime.
 
@@ -32,44 +42,54 @@ beta per cycle). A plant that leaves loses its future gains. Staying at node n i
 
     C_i(n) <= V_i(n, s_i(a(n))) + gamma (V_i(root, 0) - C_i(root))        for all i, n.
 
-At the root this gives C_i(root) <= V_i(root, 0). The pair's surplus S is the sum over both plants of V_i(root,0) - C_i(root).
+At the root this gives C_i(root) <= V_i(root, 0). The tree is the planning set: the constraint holds at every node, whatever its
+probability. Costs are expectations over the tree.
 
-| symbol | constraints |
+**Fairness.** r_i = (V_i(root,0) - C_i(root)) / V_i(root,0). Fair at level phi in [0,1]: r_i >= phi r_j and r_j >= phi r_i.
+
+The pair's surplus S is the sum over both plants of V_i(root,0) - C_i(root), maximised under:
+
+| arm | constraints |
 |---|---|
-| S_IR | only the root constraint: full commitment, no money ("on paper") |
-| S_gamma | all constraints |
-| naive plan | all constraints, but V_i is evaluated at the stock of i's own stand-alone plan, so the effect of the alliance on stock is ignored |
+| IR | root constraint only: full commitment, no money |
+| STAY | leaving constraint at every node |
+| CAP | as STAY, but a leaver keeps no more stock than its own stand-alone plan would hold at that node: V_i(n, min(s, s0_i(a(n)))) |
+| AVG | leaving constraint only on average over the nodes of each period (weights p) |
+| FAIR | as STAY, plus fairness with phi = 0.8 |
 
 ## 3. Data
 
-N = 6 plants, all 15 pairs. mu ~ U(50,150); season U(0.7,1.3) per plant and period; d = max(0, mu season (1 + cv eps)) with eps ~ N(0,1) per
-plant and node; tau = 0.1 mu; K = (mu + tau)/U(0.8,1.1); TBO ~ U(1,3), f = TBO^2 mu/2; v = 5, h = 1, b = 4, b_T = 50,
-c_o = 15, w = 5, cv = 0.3. gamma in {0.5, 1, 2, 4, 8}.
+N = 6 plants, pairs (1,2), (3,4), (5,6). mu ~ U(50,150); season U(0.7,1.3) per plant and period; d = max(0, mu season (1 + cv eps)) with
+eps ~ N(0,1) per plant and node; tau = 0.1 mu; K = (mu + tau)/U(0.8,1.1); TBO ~ U(1,3), f = kappa TBO^2 mu/2; v = 5, h = 1, b = 4, b_T = 50,
+c_o = 15, w = 5, cv = 0.3.
 
-Secondary runs, reported only: w = 1; w = 10; cv = 0.5.
+Setup multiplier kappa in {0.25, 0.5, 1, 2, 4}, same random numbers for all kappa. gamma in {0.5, 1, 2, 4, 8}.
 
-## 4. Measures
+## 4. Measures, per pair
 
-For a seed, M_paper is the perfect matching (15 candidates) with the largest total S_IR, M_gamma the one with the largest total S_gamma.
+- kept share A(kappa, gamma, arm) = S_arm / S_IR.
+- durability threshold g*(kappa, arm): smallest gamma in the grid with A >= 50%; 16 if there is none. A lower value means more durable.
+- average lot size (production per setup) and largest hour debt of the plans.
+- breakage of AVG: largest gain from leaving at any node, as a share of V_i(root,0).
 
-- Regret R = 1 - S_gamma(M_paper) / S_gamma(M_gamma): what is lost by choosing partners on paper.
-  Computed with solver bounds so that R is a lower bound (upper bound for M_paper, incumbent for M_gamma).
-- Kept share A = S_gamma(M_gamma) / S_IR(M_paper).
-- Inventory effect E for a pair: the largest violation of the true constraints by the naive plan, divided by S_IR.
+A pair counts if S_IR >= 0.5% of the sum of V at every kappa. The number of pairs left out is reported.
 
 ## 5. Decision rule
 
-Seeds 200..219.
+Seeds 200..219, 60 pairs.
 
-- **C1**: for at least two adjacent gamma, R >= 10% in at least half of the seeds and median A >= 20%.
-- **C2**: at the same gamma, E >= 5% in more than half of the pairs with S_IR > 0.
+- **C1 (lots matter)**: g*(4, STAY) > g*(0.25, STAY) in at least 60% of counted pairs and < in at most 15%.
+- **C2 (stock is the reason)**: at kappa = 4 there is one gamma where A(CAP) - A(STAY) >= 10 points in at least half of the counted pairs.
+- **C3 (every history matters)**: at kappa = 1 there is one gamma where AVG breaks by >= 1% in at least half of the counted pairs.
+- **C4 (fairness matters)**: at kappa = 1 there is one gamma where S_FAIR <= 0.95 S_STAY in at least 25% of the counted pairs with S_STAY > 0.
 
-**GO**: C1 and C2. **NARROW**: C1 only; the result then is generic limited commitment and production adds little.
-**NO-GO**: C1 fails. No threshold or parameter changes after a decision seed is solved.
+**GO**: C1 and C2. **REVERSE**: C1 holds with the two setup levels exchanged; reported as such, the direction is then decided anew.
+**NO-GO**: anything else. C3 and C4 do not decide GO; a requirement whose test fails is reported as having no effect in tier 1.
+At least 30 counted pairs are needed, otherwise the pilot is inconclusive. No threshold or parameter changes after a decision seed is solved.
 
 ## 6. Known limits
 
-Pairs only; one generator; repetition with the same data in each cycle; a plant that leaves is alone for ever; the plan maximises joint
+Pairs only; one generator; the planning set is a small tree, so nothing is claimed for demand outside it; repetition with the same data in each cycle; a plant that leaves is alone for ever; the plan maximises joint
 surplus, so the split between the two is an outcome. Dynamic stability with stock and money is known
 (Toriello and Uhan 2014, 10.1016/j.orl.2013.12.005, full text read); barter of capacity between two service firms is known (Hu and
 Caldentey 2023, 10.1287/msom.2023.1203, abstract only).
