@@ -51,8 +51,12 @@ class Config:
         return d
 
 
+FINE = tuple(sorted(set(GRID) | {round(0.56 + 0.06 * k, 2) for k in range(24)}
+                    | {round(2.12 + 0.12 * k, 2) for k in range(24)}))
+
 CONFIGS = {
     "base": Config(),
+    "fine": Config(name="fine", grid=FINE),
     "h3": Config(name="h3", h=3.0),
     "cv5": Config(name="cv5", noise_sd=0.5),
     "tbo": Config(name="tbo", tbo_lo=0.5, tbo_hi=1.5),

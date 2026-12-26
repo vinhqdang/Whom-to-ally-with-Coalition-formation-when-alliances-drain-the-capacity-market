@@ -101,3 +101,11 @@ If many coalitions sit at the size cap, part of the base case is rerun with a la
    the neighbouring grid points [d_{k-1}, d_k] and [d_j, d_{j+1}]. That is wrong,
    since F may cross the diagonal twice between grid points. gapUB now uses the
    valid exclusion rule in section 3. gapLB, thresholds and parameters are unchanged.
+2. After the base run (verdict NO-GO under section 4), before any finer run: the
+   11-point delta grid leaves most seeds indeterminate for small phi, while the
+   control has 200 points. Config `fine` repeats the base case with the same seeds,
+   kappas and phi on about 60 delta values (the 11 base points plus steps of 0.06
+   on [0.5, 2] and 0.12 on [2, 5]). It applies the rule of section 4 unchanged. The
+   base verdict stays on record. If `fine` disagrees, both are reported as such.
+3. More than half of the plants sit in size-4 coalitions at the two smallest kappas,
+   so the larger-cap check of section 5 is triggered: base, seeds 0..3, cap 5.

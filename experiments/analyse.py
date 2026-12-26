@@ -114,7 +114,7 @@ def main() -> None:
         blocks[k] = dict(found=bool(found), cells=None if best is None else dict(
             kappa_factor=[fac[best[0]], fac[best[1]]], r=[r[best[2]], r[best[3]]]))
     full = seeds == list(range(20)) and nK == len(cfg.kappa_factors)
-    if args.config == "base" and args.cap == 4 and full:
+    if args.config in ("base", "fine") and args.cap == 4 and full:
         verdict = "GO" if blocks["attributable"]["found"] else "NO-GO"
     else:
         verdict = "none (secondary or incomplete)"

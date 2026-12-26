@@ -73,6 +73,14 @@ def run(cfg: Config, seed: int, cap: int, out_dir: Path, stop_after: int | None 
             raise RuntimeError(f"{partial} was written with another config")
         orc.load_state(saved["oracle"])
         state = saved["state"]
+    elif cfg.name == "fine" and cap == 4:
+        # Same instances as the base case: start from its solved values.
+        base = json.loads((out_dir.parent / f"base_cap{cap}" / final.name).read_text())
+        for r in base["solves"]:
+            r = dict(r, C=r["value"] - r["delta"] * r["Q"],
+                     gap=(r["value"] - r["bound"]) / abs(r["value"]))
+            orc.exact[(tuple(r["S"]), r["delta"])] = r
+            orc.solved_at[tuple(r["S"])].add(r["delta"])
     t_prev = state.get("wall_prev", 0.0)
 
     def checkpoint():
