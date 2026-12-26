@@ -23,6 +23,7 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from ally.control import exact_control  # noqa: E402
 from ally.equilibrium import F, find_blocks, gap_bounds  # noqa: E402
 from ally.instance import CONFIGS, generate  # noqa: E402
 from ally.oracle import Oracle  # noqa: E402
@@ -47,17 +48,22 @@ def load(raw_dir: Path, cfg, interim: bool) -> list[dict]:
             cd = np.linspace(cfg.c0, cfg.dmax, cfg.n_ctrl)
             V = [orc.single_envelope_eval(i, cd) for i in range(cfg.N)]
             cW, cQ = sum(v for v, _ in V), sum(q for _, q in V)
+            cQhi = cQ
             recs = raw["state"]["records"]
             qs = sum(orc.exact[((i,), cfg.c0)]["Q"] for i in range(cfg.N))
             stats = raw["oracle"]["counters"]
         else:
             c = raw["control"]
-            cd, cW, cQ = (np.asarray(c[k]) for k in ("deltas", "W", "Q"))
+            cd = np.asarray(c["deltas"])
+            cW, cQ, cQhi = exact_control(generate(cfg, seed), cd)
+            stored = json.loads(json.dumps(cfg.to_dict()))
+            if raw["config"] != stored or abs(np.asarray(c["W"]) / cW - 1).max() > 5e-4:
+                raise SystemExit(f"{p} does not belong to this configuration")
             recs, qs, stats = raw["records"], raw["Q_solo_c0"], raw["stats"]
         tab = [[None] * len(grid) for _ in cfg.kappa_factors]
         for r in recs:
             tab[r["kappa_index"]][int(np.argmin(abs(grid - r["delta"])))] = r
-        out.append(dict(seed=seed, tab=tab, cd=cd, cW=cW, cQ=cQ, stats=stats,
+        out.append(dict(seed=seed, tab=tab, cd=cd, cW=cW, cQ=cQ, cQhi=cQhi, stats=stats,
                         phi_scale=(cfg.dmax - cfg.c0) * qs))
     return out
 

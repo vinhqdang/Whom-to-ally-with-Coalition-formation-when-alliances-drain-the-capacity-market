@@ -74,5 +74,21 @@ A verdict needs all seeds and all k values.
 
 Synthetic data from one generator; lambda is exogenous; one spread for all periods; one kappa for all pairs; alliances
 take the spread as given; at delta_max the intermediary may not cover its fixed cost, and that loss is not
-counted. **Novelty is not established**: uneconomic bypass and average-cost pricing of a fixed cost in
+counted. **Novelty is not established** (see `literature/novelty_check.md`): uneconomic bypass and average-cost pricing of a fixed cost in
 economics, and internalisation of trades in finance, may contain the same mechanism. This is checked by reading before any novelty claim.
+
+## 7. Amendments made before any seed of section 3 was generated or solved
+
+An independent check of the scripts on v1 data found the following. No threshold, grid, seed or parameter changes.
+
+1. **Exact benchmark without alliances.** The stored no-alliance curve used a tolerance of 2e-4, which can miss a plan
+   with a different volume. Then e_hi could be too low and h too high (up to 0.5 points on v1 data). W_0 and Q_0 are now
+   computed exactly in the analysis (`src/ally/control.py`), with the smallest volume used for e_hi and the largest
+   for e_lo where plans tie.
+2. **Solver tolerance.** h uses W_A(d_lo) (1 - 1e-4), a lower bound given the solver gap. This also stops rounding noise from
+   counting as h > 0. "Alliances lower cost" needs more than 1e-4.
+3. **Cap-5 trigger.** The share of plants in size-4 alliances is averaged over the block's cells and seeds and, in each, over
+   the grid points in [d_lo, d_hi].
+4. **No early look.** The script evaluates nothing until all runs are complete, and stops if any solve missed its tolerance.
+5. **Remaining approximation, reported.** Alliance volumes come from plans optimal to 1e-4. Without effect on the verdict,
+   C1 is also reported with all alliance volumes raised by 3%, which lowers d_lo.
