@@ -52,12 +52,13 @@ c0 + phi/Q(d)) is nondecreasing. On the grid, without any interpolation:
 - F(d_j) >= d_j implies a fixed point in [d_j, delta_max].
 
 Let k be the first grid index with F(d_k) <= d_k and j the last with
-F(d_j) >= d_j. Lowest fixed point lies in [d_{k-1}, d_k], highest in
-[d_j, d_{j+1}]. The relative cost gap between the two extreme equilibria then
+F(d_j) >= d_j. No fixed point lies in [d_l, d_{l+1}) if F(d_l) >= d_{l+1}, nor
+in (d_{l-1}, d_l] if F(d_l) <= d_{l-1}. Let lo be the first index with
+F(d_lo) < d_{lo+1} and hi the last with F(d_hi) > d_{hi-1}. The relative cost gap between the two extreme equilibria then
 satisfies
 
     gapLB = max(0, W(d_j) - W(d_k)) / W(d_k)          (0 if j <= k)
-    gapUB = (W(d_{j+1}) - W(d_{k-1})) / W(d_{k-1})     (indices clipped)
+    gapUB = (W(d_hi) - W(d_lo)) / W(d_lo)
 
 An interior fixed point satisfies (d - c0) Q(d) = phi, so more than one exists
 only where R(d) = (d - c0) Q(d) is not increasing.
@@ -93,3 +94,10 @@ Seeds 0..7, one change each, reported in full, cannot turn NO-GO into GO:
 `h3` (h = 3, f unchanged), `cv5` (demand CV 0.5), `tbo` (TBO ~ U(0.5,1.5)),
 `dmax8` (delta_max = 8, grid extended by 6.5 and 8).
 If many coalitions sit at the size cap, part of the base case is rerun with a larger cap.
+
+## 6. Amendments
+
+1. Before any seed was run: the first version bounded the extreme fixed points by
+   the neighbouring grid points [d_{k-1}, d_k] and [d_j, d_{j+1}]. That is wrong,
+   since F may cross the diagonal twice between grid points. gapUB now uses the
+   valid exclusion rule in section 3. gapLB, thresholds and parameters are unchanged.

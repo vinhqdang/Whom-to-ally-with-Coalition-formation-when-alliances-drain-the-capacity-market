@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Experiment outputs (go/no-go run)
+results/logs/
+*.partial.json
+*.partial.json.tmp
