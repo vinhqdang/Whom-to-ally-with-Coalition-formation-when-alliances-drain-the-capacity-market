@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\pos}[1]{(#1)^+}
+\begin{document}
+\section*{Durable pairs in lot-sizing: complexity and the effect of setups (working notes)}
+
+\paragraph{Model.} Rooted scenario tree with nodes $n$, parent $a(n)$, period $t(n)\le T$ (one more than at $a(n)$), probability $p(n)>0$, where $p(\mathrm{root})=1$ and $p(n)$ is the sum over the children of $n$; demands $d_i(n)\ge0$. Write
+$p(m|n)=p(m)/p(n)$. Plant $i\in\{1,2\}$ chooses at each node a setup $y\in\{0,1\}$, production $x\ge0$, overtime $o\ge0$ and hours lent $g\ge 0$. Net
+stock is $s_i(n)=s_i(a(n))+x_i(n)-d_i(n)$, with stock $0$ before the root. Capacity is
+$x_i+\tau_iy_i+g_i\le K_i+o_i+g_{3-i}$, and $x_i>0$ requires $y_i=1$. The stage cost is
+$f y+vx+c_oo+h\pos{s}+b\pos{-s}+wg$. All cost rates are nonnegative and may depend on plant and node; $h+v>0$, and $\kappa_i=K_i-\tau_i>0$ does not depend on the node.
+$C_i(n)$ is the expected cost from $n$ on given $n$. $V_i(n,s)$ is the least such cost for plant $i$ alone entering $n$ with stock $s$, and
+$V_i^0=V_i(\mathrm{root},0)$. A joint plan is \emph{durable} for $\delta,\gamma\ge0$ if $C_i(\mathrm{root})\le V_i^0$ and, at every other node,
+\begin{equation}\label{e:leave}
+C_i(n)\le V_i(n,s_i(a(n)))+\delta V_i^0+\gamma\,(V_i^0-C_i(\mathrm{root})).
+\end{equation}
+Constraints of this type come from the literature on self-enforcing risk sharing (see the note \texttt{novelty\_check\_v4.md} in the folder \texttt{literature}). $S(\delta)$ is the largest total saving
+$\sum_i(V_i^0-C_i(\mathrm{root}))$ of a durable plan, for fixed $\gamma$; $S_{IR}$ is the largest saving with the root constraints only. Stand-alone plans are durable, so $S(\delta)\ge0$. The relative saving is $r_i=(V_i^0-C_i(\mathrm{root}))/V_i^0$. A plant may lend overtime hours. All data are rational.
+
+\section{The value of leaving}
+
+The structure below is known for capacity without overtime or setup time: Guan (10.1007/s10898-010-9555-3; preprint read) shows that the convex breakpoints of the value function on a scenario tree with backlogging are demand sums minus capacities, and gives an $O(N^2T\log N)$ algorithm for constant capacity and $N$ nodes. Lemma \ref{l:kink} adds overtime. It is stated for completeness, not as a contribution.
+
+For $m$ in the subtree of $n$, let $D(n,m)$ be the total demand on the path from $n$ to $m$, both included. Let
+\[ \begin{aligned}P(n)&=\{D(n,m)-k\kappa:\ m \text{ in the subtree of } n,\ 0\le k\le t(m)-t(n)+1\},\\
+E(n)&=\{0\}\cup\bigcup_{c\text{ child of }n}P(c).\end{aligned} \]
+Call a \emph{convex kink} of a piecewise-linear function a point where its slope increases.
+
+\begin{lemma}\label{l:kink}
+$V(n,\cdot)$ is continuous and piecewise linear, and all its convex kinks lie in $P(n)$. With
+$H_n(t)=h\pos t+b\pos{-t}+\sum_c p(c|n)V(c,t)$, $\varphi(q)=vq+c_o\pos{q-\kappa}$ and $u=s-d(n)$,
+\begin{equation}\label{e:rec}
+V(n,s)=\min\Big\{H_n(u),\ f+\min_{t\in\{u+\kappa\}\cup\{e\in E(n):e>u\}}\big[\varphi(t-u)+H_n(t)\big]\Big\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induction from the leaves, where $H_n$ has the single convex kink $0$. By definition
+$V(n,s)=\min\{H_n(u),f+\inf_{t\ge u}[\varphi(t-u)+H_n(t)]\}$. By induction the convex kinks of $H_n$ lie in $E(n)$. For fixed $u$ the function
+of $t$ in brackets is continuous and piecewise linear, its convex kinks lie in $E(n)\cup\{u+\kappa\}$, and it does not decrease for large $t$. So its infimum over $t\ge u$ is attained at
+a convex kink or at $t=u$; a stretch on which it is constant ends at a convex kink or at $u$, or extends to infinity, which $h+v>0$ excludes. The point $t=u$ gives $f+H_n(u)\ge H_n(u)$ and
+can be dropped. This is \eqref{e:rec}.
+
+As functions of $u$, the terms are $H_n(u)$, with convex kinks in $E(n)$; $f+v\kappa+H_n(u+\kappa)$, with convex kinks in $E(n)-\kappa$; and, for each $e$,
+$f+\varphi(e-u)+H_n(e)$ on $u<e$, whose only kink is $e-\kappa$. The last term reaches a value of at least $H_n(e)$ as $u\to e$, so extending
+$V$ by the minimum past the end of its domain creates no jump, and a convex kink only at $e\in E(n)$. A minimum of piecewise-linear functions has concave kinks where the active function changes, and otherwise the kinks of its active members. Hence the convex kinks of
+$V(n,\cdot)$ lie in $d(n)+(E(n)\cup(E(n)-\kappa))\subseteq P(n)$.
+\end{proof}
+
+\begin{theorem}[Checking is easy]\label{t:check}
+For given $n$ and $s$, $V_i(n,s)$ can be computed in time polynomial in the input size. Hence it can be checked in polynomial time whether a given joint plan is durable, and the problem
+``is there a durable plan with total saving at least $\theta$?'' is in NP.
+\end{theorem}
+\begin{proof}
+Apply \eqref{e:rec} with memory. From $(n,s)$ the recursion asks for $V(c,t)$ with $t=s-d(n)$, $t=s-d(n)+\kappa$ or $t\in E(n)$. So the stocks reached at a node $m$ are
+of the form $s-D+k\kappa$ or $e-D+k\kappa$, where $D$ is the demand on a part of the path to $m$, $0\le k\le T$, and $e$ belongs to $E(n')$ for an ancestor $n'$ of $m$. Their number is polynomial, and so is the work
+at each of them. The numbers involved are sums of polynomially many data, so their size is polynomial.
+
+For membership in NP, take a durable plan with saving at least $\theta$. Fix its setups, the sign of each stock, and for each constraint \eqref{e:leave} an interval between two consecutive points of $P_i(n)$, or one of the two outer rays, containing
+$s_i(a(n))$. On that interval $V_i(n,\cdot)$ is concave, i.e.\ a minimum of affine functions. Each has coefficients of polynomial size: $V_i(n,\cdot)$ is the minimum over setup patterns of value functions of linear programmes, whose affine pieces come from basic dual solutions. So the plans that satisfy all these choices, the durability constraints and the bound $\theta$ form a
+polyhedron whose inequalities have polynomial size, although there may be many of them. It is nonempty and lies in the nonnegative orthant after splitting stock by sign, so it has a vertex, and a vertex has polynomial size.
+That vertex is the certificate; it is checked with the first part.
+\end{proof}
+
+\begin{corollary}\label{c:milp}
+The best durable plan is the optimum of one mixed-integer linear programme, with the setups and, per constraint \eqref{e:leave}, at most $|P_i(n)|+1$ binaries that select the interval. The linear
+inequalities of each concave part can be separated in polynomial time by evaluating $V_i$ and a slope (at an end of the interval, the slope from inside).
+\end{corollary}
+\begin{proof}
+The variables can be bounded, so that binaries can switch constraints. First, $C_i(n)\le V_i^0/p(n)$, and $h+v>0$ then bounds production and stock. Removing overtime that is not used and netting hours that both plants lend at the same node does not raise any cost and leaves stocks unchanged, so it keeps durability and bounds $o$ and $g$.
+\end{proof}
+
+\begin{remark}
+In the rejection-proof kidney exchange problem of Blom, Smeulders and Spieksma (10.1016/j.geb.2023.10.015) the best rejection is itself NP-hard to compute (cycle length at least $3$), and the whole problem is $\Sigma_2^p$-complete. Here
+the bilevel problem stays in NP, so it is not $\Sigma_2^p$-hard unless NP $=\Sigma_2^p$. Two features are used: a leaver's value depends on the joint plan only through its own stock, and single-plant lot-sizing with constant capacity is easy. Both can fail when a group of two or
+more plants leaves together, because its value depends on several stocks and is again a joint problem; that case is open here. What may be new is not the value function but its use: it keeps the joint problem in NP and in one MILP.
+\end{remark}
+
+\section{Finding a durable plan is hard}
+
+\begin{theorem}\label{t:hard}
+Deciding whether a durable plan with total saving at least $\theta$ exists is NP-complete, already on a path (deterministic demand), with $\tau=v=0$, $\delta=\gamma=0$ and equal constant capacities, when $f,h,b,c_o,w$ may depend
+on plant and period.
+\end{theorem}
+\begin{proof}
+Membership is Theorem \ref{t:check}. Reduce from PARTITION: positive integers $a_1,\dots,a_m$ with even sum $2A$. Let $K_1=K_2=3$ and $\Lambda=12A^2$. Every cost rate not named below is $\Lambda$ if it is
+$h,b,c_o$ or $w$, and $0$ if it is $f$. Demands not named are $0$.
+
+\emph{Item block $j$}, periods $2j-1,2j$. Plant 2 has demand $4$ in the first period, its backlog there is free, and its setup in period $2j$ costs $2a_j$. Plant 1 pays $w=a_j$ per hour lent in period $2j-1$.
+\emph{Favour block}, the last two periods. Plant 1 has demand $4$ in the first, backlog there is free, and its setup in the second costs $A$. Plant 2 lends in the first of these periods at $w=0$.
+
+Alone, a plant produces $3$, carries one unit of free backlog and pays the second setup, as anything else costs at least $\Lambda$ per unit moved. So $V_2^0=4A$ and $V_1^0=A$.
+
+\emph{Partition gives saving $2A$.} Let $\sum_{j\in J}a_j=A$. Plant 1 lends one hour in the first period of each block $j\in J$, and plant 2 one hour in the favour block. Costs are $C_1=A$ and $C_2=2A$, so the saving is $2A$. Stocks at the starts of blocks are zero. From
+any node on, plant 1 pays at most the rest of $\sum_Ja_j\le A$, and alone it would pay $A$ until its favour has been received; afterwards both sides are $0$. Plant 2 pays only for setups that it would also pay alone from the same stock. So \eqref{e:leave} holds.
+
+\emph{Any plan saves at most $A+\max\{\sum_Ja_j:\sum_Ja_j\le A\}$.} Take a plan that satisfies the root constraints. Let $q$ be the total number of units that are paid at rate $\Lambda$ (overtime, holding, backlog not declared free, hours at the high rate). Let $J$ be the blocks in which plant 2 has no setup in period $2j$. Its missing unit there is covered by an hour lent in period $2j-1$ or by units counted in $q$, so $g_1(2j-1)\ge1-q_j$ with $\sum_jq_j\le q$. Plant 1 pays at least
+$\sum_Ja_j(1-q_j)$, and its root constraint gives $\sum_Ja_j\le A+2Aq$. Plant 1's favour saves at most $A$ and plant 2 saves at most $2\sum_Ja_j$, so
+\[ S\le A+2\sum_Ja_j-\sum_Ja_j(1-q_j)-\Lambda q\le A+\sum_Ja_j+(2A-\Lambda)q . \]
+If $\sum_Ja_j\le A$ this is at most $A+\sum_Ja_j$, as $\Lambda\geq 2A$. Otherwise $\sum_Ja_j\ge A+1$, so $q\ge1/(2A)$ and $S\le 3A+1-6A<A$ for $A\ge1$. Hence $S\ge2A$ requires $J$ with $\sum_Ja_j=A$.
+\end{proof}
+
+\begin{remark}
+The reduction uses only the root constraints for the upper bound. So hardness comes from \emph{trading favours without money}, not from the right to leave; the right to leave does not raise the complexity class.
+PARTITION gives weak NP-hardness with time-dependent costs. Strong hardness, and stationary costs as in the experiments, are open.
+\end{remark}
+
+\section{What setups change}
+
+\begin{theorem}[Without setups any leaving cost helps]\label{t:conv}
+Let $f=0$ and $\tau=0$. If $S_{IR}>0$ there is a finite $\delta_0$ with
+\[ S(\delta)\ \ge\ \min\{1,\delta/\delta_0\}\,S_{IR}\qquad\text{for all }\delta>0 . \]
+($S=S_{IR}$ for all $\delta$ if $\delta_0=0$.) So $S(\delta)>0$ for every $\delta>0$. This stays true with the fairness constraint $r_i\ge\phi r_{3-i}$, if $S_{IR}$ is defined with it.
+\end{theorem}
+\begin{proof}
+All costs are now convex in the plan and $V_i(n,\cdot)$ is convex. Let $\bar\pi$ attain $S_{IR}$, with stocks $\bar s$ and costs $\bar C$, and let $\pi^0$ consist of optimal stand-alone plans, with stocks $s^0$; then $C^0_i(n)=V_i(n,s^0_i(a(n)))$ at every node. Let
+$V'_i(n)$ be a subgradient of $V_i(n,\cdot)$ at $s^0_i(a(n))$, and
+\[ \delta_0=\max_{i,n}\ \frac{\big(\bar C_i(n)-V_i(n,s^0)-V_i'(n)(\bar s-s^0)-\gamma(V_i^0-\bar C_i(\mathrm{root}))\big)^+}{V_i^0},\]
+with stocks taken at $a(n)$ and the maximum over plants with $V_i^0>0$ (a plant with $V_i^0=0$ has no cost in either plan, and its constraints hold). For $\lambda\in[0,1]$ the plan $\lambda\bar\pi+(1-\lambda)\pi^0$ is feasible, its costs are at most the mixed costs, and its saving is at least $\lambda S_{IR}$. By convexity
+$V_i(n,s^0+\lambda(\bar s-s^0))\ge V_i(n,s^0)+\lambda V'_i(n)(\bar s-s^0)$. Subtracting, the excess of the left side of \eqref{e:leave} over $V_i+\gamma(\cdot)$ is at most $\lambda\delta_0V_i^0$. So the plan is durable for
+$\delta\ge\lambda\delta_0$. Take $\lambda=\min\{1,\delta/\delta_0\}$. 
+
+With fairness, note that the constraint holds at $\pi^0$ and is linear in the $r_i$, so it holds if the saving is exactly $\lambda\bar r_i$. The mixed plan may cost less than that, by at most $\lambda D_i$ with
+$D_i=\sum_np(n)(h+b)|\bar s_i(n)-s^0_i(n)|$. Raise plant $i$'s cost to the exact value by producing more at one leaf; since $h+v>0$ the cost of that leaf grows continuously without bound, and no later stock changes. This adds at most $\lambda D_i/p(n)$ to $C_i(n)$, so the claim
+holds with $\delta_0$ increased by $\max_{i,n}D_i/(p(n)V_i^0)$.
+\end{proof}
+
+\begin{theorem}[With setups there can be a dead zone]\label{t:dead}
+Let $\gamma=0$. For every $\delta^*\in(0,1)$ and $\eta\in(0,1)$ there is a four-period deterministic instance with $S(\delta)=0$ for all $\delta<(1-\eta)\delta^*$ and $S(\delta)=S_{IR}>0$ for all $\delta\ge\delta^*$.
+\end{theorem}
+\begin{proof}
+Let $\sigma>0$, $w=\delta^*\sigma$, $\Lambda=2\sigma/\eta>2\sigma$, $K_i=3$, $\tau=v=0$. Plant 2 has demand $4$ in period 1, plant 1 has demand $4$ in period 3, nothing else. The setup of plant 2 in period 2 and of plant 1 in period 4 costs $\sigma$; other setups are free. Backlog of plant 2 in period 1 and of plant 1 in period 3 is free; all other stock, backlog and overtime cost $\Lambda$ per unit. Lending
+costs $w$ per hour for plant 1 in period 1 and plant 2 in period 3, and $\Lambda$ otherwise. Then $V_i^0=\sigma$.
+
+If each plant lends one hour at rate $w$, each pays $w$ and $S=2(\sigma-w)$, which is $S_{IR}$: replacing an hour lent costs $\Lambda>w$ per unit, and if only one plant avoids its costly setup the saving is at most $\sigma-w$. The only binding constraint \eqref{e:leave} is plant 2's in periods 2 and 3: $w\le\delta\sigma$. So $S(\delta)=S_{IR}$ for
+$\delta\ge\delta^*$.
+
+Now let $S>0$ in a durable plan, and let $q$ be the number of units paid at rate $\Lambda$. By the root constraints $\Lambda q\le2\sigma$, so $q\le\eta<1$. Some plant avoids its costly setup, else the total cost is at least $2\sigma$. That plant's missing unit is covered by hours lent at rate $w$ except for at most $q$ units, so the other plant pays at least $w(1-q)>0$ and, by its root constraint, must
+avoid its own costly setup. So plant 2 lends at least $1-q$ hours in period 3. Consider it entering period 3 with stock $s$. It has no more demand, and $s\ge-q>-K_2$ because backlog at the end of period 2 is paid at rate $\Lambda$. Alone, it would pay nothing if $s\le0$ (free setup in period 3), and only the holding of $s$ if $s>0$; the latter it also pays in the plan, since stock
+cannot be thrown away. So $C_2(3)-V_2(3,s)\ge w(1-q)$, and durability gives $\delta\sigma\ge w(1-q)\geq w(1-2\sigma/\Lambda)\ge w(1-\eta)$.
+\end{proof}
+
+\begin{remark}
+So for every $\eta>0$ there is an instance in which a leaving cost of $\delta^*$ gives the whole surplus and any cost below $(1-\eta)\delta^*$ gives nothing, although part of the gain could be had for a proportionally smaller cost if the plan could be scaled down. An avoided setup cannot be scaled down. Theorem \ref{t:conv} shows that this
+cannot happen without setups. It does \emph{not} say that $S(\delta)$ is continuous without setups: $V_i$ is convex, constraint \eqref{e:leave} is then reverse convex, and jumps at some $\delta>0$ from one positive level to another are not excluded.
+\end{remark}
+\end{document}
