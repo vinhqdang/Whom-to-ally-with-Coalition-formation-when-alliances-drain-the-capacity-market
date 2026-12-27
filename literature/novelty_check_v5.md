@@ -52,7 +52,7 @@ This turns "whom to ally with" into an optimisation problem: **split the plants 
 What would have to be ours:
 
 1. **Leaver with stock.** The value of leaving depends on the leaver's own stock and so on the production plan. The published condition does not cover this as stated. Its extension is the first theorem to try. Not proven.
-2. **Setups.** Do setups make fewer or more groups satisfy the condition? Not known to us; they raise savings and the effect of private information.
+2. **Setups.** Yenmez (2026, Corollary S.2) already shows, for one producer with known costs, at least as many buyers as units and a budget that must hold at every profile, that efficient production pays for itself if and only if average cost does not fall with output. A setup makes average cost fall, so it can only fail there. Do setups make fewer or more groups satisfy the condition? Not known to us; they raise savings and the effect of private information.
 3. **Group size.** Adding a member raises the saving but adds one term on the left. Whether there is a best size is open.
 4. **Algorithm.** Choice of groups with this condition in the pricing problem, using the exact value function already coded.
 
