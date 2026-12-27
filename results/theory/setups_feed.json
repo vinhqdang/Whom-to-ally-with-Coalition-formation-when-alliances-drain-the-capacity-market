@@ -1,0 +1,109 @@
+{
+ "examples": {
+  "setups_two_periods": {
+   "0.5": [
+    44.0,
+    44.0
+   ],
+   "1.0": [
+    44.0,
+    4.0
+   ],
+   "1.3": [
+    44.0,
+    4.0
+   ],
+   "1.4": [
+    0.0,
+    4.0
+   ],
+   "2.0": [
+    0.0,
+    4.0
+   ],
+   "4.0": [
+    0.0,
+    4.0
+   ],
+   "7.0": [
+    0.0,
+    4.0
+   ]
+  },
+  "chain_three_periods": {
+   "1.0": [
+    4.0,
+    2.0
+   ],
+   "1.9": [
+    4.0,
+    2.0
+   ],
+   "2.1": [
+    0.0,
+    2.0
+   ],
+   "3.0": [
+    0.0,
+    2.0
+   ],
+   "3.9": [
+    0.0,
+    2.0
+   ],
+   "4.1": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "random_no_setups_cases_with_feeding": {
+  "T=2": "0 / 240",
+  "T=3": "3 / 240",
+  "T=5": "3 / 240"
+ },
+ "base": {
+  "pairs": 60,
+  "pairs_that_feed_somewhere": 47,
+  "intervals": 600,
+  "certified_feeding_intervals": 148,
+  "setups_changed": 147,
+  "fewer_setups_together": 147,
+  "more_setups_together": 0,
+  "also_with_members_setups_fixed": 0,
+  "by_interval": {
+   "0.5-0.75": 0,
+   "0.75-1.0": 7,
+   "1.0-1.25": 15,
+   "1.25-1.5": 21,
+   "1.5-2.0": 14,
+   "2.0-2.5": 17,
+   "2.5-3.0": 25,
+   "3.0-3.5": 17,
+   "3.5-4.0": 15,
+   "4.0-5.0": 17
+  }
+ },
+ "none": {
+  "pairs": 60,
+  "pairs_that_feed_somewhere": 0,
+  "intervals": 600,
+  "certified_feeding_intervals": 0,
+  "setups_changed": 0,
+  "fewer_setups_together": 0,
+  "more_setups_together": 0,
+  "also_with_members_setups_fixed": 0,
+  "by_interval": {
+   "0.5-0.75": 0,
+   "0.75-1.0": 0,
+   "1.0-1.25": 0,
+   "1.25-1.5": 0,
+   "1.5-2.0": 0,
+   "2.0-2.5": 0,
+   "2.5-3.0": 0,
+   "3.0-3.5": 0,
+   "3.5-4.0": 0,
+   "4.0-5.0": 0
+  }
+ }
+}

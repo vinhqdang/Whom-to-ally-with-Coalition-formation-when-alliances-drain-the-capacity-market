@@ -25,3 +25,10 @@ Reading: the dead zone of Theorem "dead" exists by construction but large jumps 
 `python experiments/two_forces_checks.py` (about one minute) writes `two_forces.json`: random fixed volumes for the single-peak theorem, menus of plans
 from the lot-sizing oracle (test seeds 0 to 3, six plants) for the pair identity and bounds, and how often merging does not add traded volume.
 Relative volumes at high spreads are sensitive because traded volume is small there.
+
+## Alliances that feed the market (`theory/setups_feed.tex`)
+
+`python experiments/setups_feed_checks.py` (about 20 seconds) writes `setups_feed.json`: the two examples, random small cases without setups, and,
+for all 60 pairs of the four test instances, the spread intervals on which the gross gain of an alliance falls by more than the solver's bounds allow.
+With setups this happens in 148 of 600 intervals (47 of 60 pairs), with fewer setups than the members alone in 147 of them, and in none if the members'
+setups are kept. Without setups it happens in none. The chain example and a few random small cases show that feeding without setups is possible in principle.

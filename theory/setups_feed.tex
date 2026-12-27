@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\begin{document}
+\section*{Do alliances drain the market or feed it? The role of setups (working notes)}
+
+\paragraph{Model} (the one solved in \texttt{src/ally}). Firm $i$ chooses setups $y_i\in\{0,1\}^T$ before demand is known, at cost $f_i$ and $\tau_i$ hours each. In scenario
+$\omega$ (probability $p_\omega$, finitely many) it sees all demands $d_{it}^\omega\ge0$ and chooses production in periods with a setup, one hour per unit. A unit made in period $s$ for demand of
+period $t$ costs $v+h(t-s)$ if $s\le t$ and $v+b(s-t)$ if $s>t$; a unit never made costs $\bar c_t$. Capacity is $K_i$ hours per period. $z_{it}^\omega\in\mathbb R$ is the net purchase of hours, and hours may
+be left idle. An alliance $S$ pools hours without cost and trades $z_t=\sum_{i\in S}z_{it}$ outside, paying $\lambda z_t+\delta|z_t|$, $0\le\delta<\lambda$. $V_S(\delta)$ is the least expected cost of $S$ (without
+coordination cost), $u_i=V_{\{i\}}$, and $q_S(\delta)$, $a_i(\delta)$ are the expected traded volumes $E\sum_t|z_t|$ in optimal plans, the largest ones if there are ties. Write
+$g_S(\delta)=\sum_{i\in S}u_i(\delta)-V_S(\delta)$ for the gross gain at a common spread. The alliance \emph{drains} the market at $\delta$ if $q_S<\sum a_i$ and \emph{feeds} it if $q_S>\sum a_i$.
+
+\section{The gain is the volume drained so far}
+\begin{theorem}\label{t:int}
+With or without setups, $V_S(0)=\sum_iu_i(0)$ and
+\[ g_S(\delta)=\int_0^{\delta}\Bigl(\sum_{i\in S}a_i(x)-q_S(x)\Bigr)dx\ \ge0 . \]
+\end{theorem}
+\begin{proof}
+At $\delta=0$ the cost $\lambda\sum_iz_i$ is separable over firms, so pooling is worth nothing. For fixed setups the plans form a polyhedron and the problem is a linear programme with finite value, so $V_S$ and
+$u_i$ are minima of finitely many lines $C+\delta Q$: concave, with left derivative the largest optimal $Q$. Integrate. $g_S\ge0$ because stand-alone plans are open to $S$ and
+$|\sum_iz_{it}|\le\sum_i|z_{it}|$.
+\end{proof}
+\begin{corollary}\label{c:avg}
+Averaged over spreads from $0$ to any $\delta$, an alliance never trades more than its members alone. It can feed the market at $\delta>0$ only if it drains it at some lower spread. If it
+feeds at $\delta$, $g_S$ is falling just below $\delta$.
+\end{corollary}
+\begin{proof} The first claim is $g_S\ge0$. $q_S$ and $a_i$ are left-continuous, so feeding at $\delta$ means feeding on an interval $(\delta-\epsilon,\delta]$; without draining anywhere below, the integral would be negative. \end{proof}
+
+\section{What feeding does to stability}
+Add outsiders with cost $U(\delta)$ and volume $R(\delta)$ and the spread rule of \texttt{two\_forces.tex}: $\delta_0,\delta_S$ are the least solutions of $\delta=c_0+\varphi/Q(\delta)$ without and with the
+pair, assumed to exist and to be below $\lambda$. Hours are supplied from and sold to an external source at $\lambda$, the outsiders keep their structure, and $\kappa_S$ does not affect the spread. $G_S=\sum_iu_i(\delta_0)-V_S(\delta_S)-\kappa_S$ is the condition for the pair to hold, and $W$ the total real cost it saves.
+\begin{theorem}\label{t:feed}
+Let a pair $S$ feed the market at $\delta_0$. Then $\delta_S<\delta_0$, outsiders do not lose (they gain if $R(\delta_0)>0$), and
+\[ G_S=W-\bigl(U(\delta_0)-U(\delta_S)\bigr)\le W . \]
+If moreover $R(\delta_0)>0$, there are coordination costs $\kappa_S>0$ for which the pair saves real cost ($W>0$) and does not hold ($G_S<0$). A price-taking member understates the hold: $\sum_iu_i(\delta_S)-V_S(\delta_S)-\kappa_S\le G_S$.
+\end{theorem}
+\begin{proof}
+At $\delta_0$ total volume is larger with the pair, so $M(\delta)=c_0+\varphi/Q(\delta)$ with the pair has $M(\delta_0)<\delta_0$. $M$ is nondecreasing, hence maps $[c_0,\delta_0]$ into itself, and its least fixed point $\delta_S\le\delta_0$ satisfies
+$\delta_S=M(\delta_S)\le M(\delta_0)<\delta_0$. The identity $G_S=W+U(\delta_S)-U(\delta_0)$ is Theorem 1 of \texttt{two\_forces.tex}; its proof does not use the sign of $\delta_S-\delta_0$. As $U$ is concave with slope at least $R(\delta_0)$ to the left of
+$\delta_0$, $U(\delta_0)-U(\delta_S)>0$ if $R(\delta_0)>0$. With $\kappa_S=0$, $G_S\ge\sum_iu_i(\delta_0)-V_S(\delta_0)=g_S(\delta_0)\ge0$. So $\kappa_S$ slightly above this value of $G_S$ gives $G_S<0<W$. The last claim holds because $u_i$ is nondecreasing.
+\end{proof}
+\begin{remark} A higher and a lower spread give opposite failures. A pair that raises the spread is held partly by a loss moved to outsiders, so wasteful pairs can hold. A pair that lowers it gives part of its saving to outsiders, so useful pairs can fail. Feeding at $\delta_0$ lowers the spread; draining at $\delta_0$ alone does not prove that it rises, since the pair might feed at lower spreads. \end{remark}
+
+\section{When can an alliance feed the market?}
+Say that a problem is \emph{tight} if in every scenario every optimal plan meets all demand and leaves no hour idle, for each firm and for $S$. As $\delta<\lambda$, idle hours are always sold; and demand is met if each firm has a setup and
+$\bar c_t>v+\lambda+\delta+(T-1)\max(h,b)$. (A firm without any setup is not covered.) For given setups, tightness fixes the sum over periods $\sum_tz_{it}^\omega=E_i^\omega$.
+
+\begin{theorem}[Two periods]\label{t:two}
+Let $T=2$, and let the setups of each firm be fixed, the same alone and in $S$ (for instance no setup costs or times, with a setup everywhere). If the problem is tight for every spread in $(0,\bar\delta)$, then $q_S(\delta)\le\sum_ia_i(\delta)$ on $(0,\bar\delta)$, for any firms.
+\end{theorem}
+\begin{proof}
+Scenarios separate, so take one. Let $C_i(s)$ be the least cost of $i$, without payments for hours, when $z_{i1}=s$ and $z_{i2}=E_i-s$ ($+\infty$ if infeasible). It is convex. Payments are $\lambda E_i+\delta(|s|+|E_i-s|)$, and
+$|s|+|E_i-s|=\max(|E_i|,|2s-E_i|)$. By linear programming duality, with $r$ the price difference between the two periods and $k_i(r)=\min_s\{C_i(s)+r(s-E_i/2)\}$, a concave function,
+\[ u_i(\delta)=\lambda E_i+\delta|E_i|+\max_{|r|\le2\delta}\{k_i(r)-|E_i||r|/2\}. \]
+The set $|r|\le2\delta$ grows with $\delta$ and the maximand is concave, so for almost every $\delta$
+\[ a_i(\delta)=u_i'(\delta)=\max\{|E_i|,\,2k_i'(2\delta),\,-2k_i'(-2\delta)\}. \]
+For $S$ the same formulas hold with $E_S=\sum_iE_i$ and $k_S=\sum_ik_i$, since a pooled plan is any split $s=\sum_is_i$. Hence
+$q_S=\max\{|\sum_iE_i|,2\sum_ik_i'(2\delta),-2\sum_ik_i'(-2\delta)\}\le\sum_ia_i$ almost everywhere. Both sides are left-continuous, so it holds everywhere.
+\end{proof}
+So if the problem is tight, then with two periods an alliance that feeds the market must have changed its members' setups. Tightness matters: with lost demand, feeding is possible without setups. Take $T=2$, $K=1$ each,
+$v=0$, $h=b=1$, $\lambda=1$, $\delta=3/4$, demands $(1,2)$ and $(2,0)$, and $\bar c=(5,1)$ and $(5,2)$; then $a_1=a_2=0$ and $q_S=1$. Under tightness setups do create feeding:
+
+\begin{proposition}[Setups make identical firms feed the market]\label{p:feed}
+(i) Identical firms with the same demands in every scenario and no setup costs or times have $q_S=\sum_ia_i$ at every spread, for any $T$: the alliance neither drains nor feeds.
+(ii) Let $S$ be two identical firms with $T=2$, demand $d>0$ in each period and no uncertainty, $K=d+\tau$, $\tau>0$, $0<h\le b$, $\delta<\lambda$, and $\bar c_t$ large. If
+\[ \tfrac{(h+b)d}2-(\lambda-\delta)\tau<f<hd-\lambda\tau+\delta(2d+\tau), \]
+then $a_1=a_2=0$ and $q_S>0$. This interval is nonempty if and only if $\delta>(b-h)/4$, and contains some $f>0$ if moreover $hd+2\delta d>(\lambda-\delta)\tau$.
+\end{proposition}
+\begin{proof}
+(i) Averaging the members' plans gives $V_S=\sum_iu_i$, as in \texttt{two\_forces.tex}; left derivatives agree.
+(ii) Omit $2dv$ per firm, which is paid in every plan that meets demand. \emph{Alone.} With two setups and no trade the cost is $2f$. With two setups any trade moves production between periods, which costs at least $\min(h,b)+2\delta>0$ per unit moved. With one setup, in period 1, the firm buys $d$ hours and sells $K$:
+$f+hd+(\lambda+\delta)d-(\lambda-\delta)(d+\tau)=f+hd-\lambda\tau+\delta(2d+\tau)>2f$; in period 2, $b\ge h$ replaces $h$. Leaving demand unmet is excluded by $\bar c_t$. So the unique optimum has no trade.
+\emph{Together.} If firm 1 makes both its lots in period 1 and firm 2 both in period 2, each period needs $2d+\tau$ of the $2d+2\tau$ hours and $\tau$ hours are sold: cost $2f+(h+b)d-2(\lambda-\delta)\tau<4f$. With four setups the cost is at
+least $4f$, since total hours are then just enough. So every optimal plan has at most three setups. It meets all demand and needs at most $4d+3\tau$ hours of $4d+4\tau$; idle hours are sold because $\delta<\lambda$; so $q_S\ge\tau$.
+Finally, the upper bound minus the lower bound on $f$ is $2\delta d-(b-h)d/2$.
+\end{proof}
+\begin{remark} Alone, a firm must trade $2d+\tau$ hours outside to save one setup, and this is too dear. Together, the firms swap lots at no outside cost, save two setups, and sell the setup hours they no longer need. At some lower spreads the same firms trade
+heavily alone and the alliance drains the market, as Corollary \ref{c:avg} requires. \end{remark}
+
+\begin{proposition}[Setups are not the only source]\label{p:chain}
+With three periods a tight problem can have an alliance that feeds the market without setups. Let $T=3$, $K=1$, no setups, demands $(2,0,1)$ for firm 1 and $(1,2,0)$ for firm 2, $h>0$, $\bar c_t$ large, and $b/2<\delta<\min(b,\lambda)$. Then $a_1=a_2=0$ and $q_S=2$.
+\end{proposition}
+\begin{proof}
+Tightness gives $\sum_tz_t=0$ in all three problems, so any trade of one hour bought comes with one hour sold and costs $2\delta$. Alone, firm 1 backlogs one unit from period 1 to 2 and firm 2 one unit from period 2 to 3, at cost $b$ each. This is the only delay either firm has, and
+trade can save at most $b$ per hour bought, while $2\delta>b$; hence no trade. Together, demand is $(3,2,1)$ against capacity 2: without trade one unit waits in each of periods 1 and 2, cost $2b$. Buying one hour in period 1 and selling one in
+period 3 removes both delays at cost $2\delta<2b$; further trade saves nothing.
+\end{proof}
+\begin{remark} In the chain example each firm's delay is too short to justify trade, but pooling joins them into one long delay that does. \end{remark}
+
+\paragraph{Not proven.} (a) How often alliances feed the market; \texttt{results/theory/setups\_feed.json} gives frequencies on test instances only. (b) Conditions for $T\ge3$ under which feeding needs a change of setups. (c) Theorem \ref{t:feed} for alliances of three or
+more, where the comparison is with the leaver's spread. (d) Novelty.
+\end{document}
