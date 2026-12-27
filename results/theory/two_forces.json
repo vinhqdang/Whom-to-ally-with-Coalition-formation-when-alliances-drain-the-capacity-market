@@ -1,0 +1,158 @@
+{
+ "fixed_volumes": {
+  "trials": 20000,
+  "case1": 17266,
+  "pairs": 4021,
+  "failures": 0
+ },
+ "merging_and_volume": {
+  "base, size 2": {
+   "condition_holds": 0.7378787878787879,
+   "violated_by_over_5pct_of_solo_volume": 0.22272727272727272,
+   "alliance_trades_over_5pct_more_than_members_alone": 0.22272727272727272
+  },
+  "base, size 3": {
+   "condition_holds": 0.4056818181818182,
+   "violated_by_over_5pct_of_solo_volume": 0.46704545454545454,
+   "alliance_trades_over_5pct_more_than_members_alone": 0.08181818181818182
+  },
+  "none, size 2": {
+   "condition_holds": 1.0,
+   "violated_by_over_5pct_of_solo_volume": 0.0,
+   "alliance_trades_over_5pct_more_than_members_alone": 0.0
+  },
+  "none, size 3": {
+   "condition_holds": 1.0,
+   "violated_by_over_5pct_of_solo_volume": 0.0,
+   "alliance_trades_over_5pct_more_than_members_alone": 0.0
+  }
+ },
+ "largest_relative_solver_gap": 9.999983568193724e-05,
+ "menus": {
+  "pairs": 60,
+  "points": 840,
+  "no_market": 0,
+  "identity_or_bound_failures": 0,
+  "spread_falls": 135.0
+ },
+ "by_outside_scale": [
+  {
+   "m": 0.0,
+   "n": 60,
+   "median_loss_moved": 0.0,
+   "median_G": 748.8961730417946,
+   "median_price_taking": 1077.8481378805686,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.01,
+   "n": 60,
+   "median_loss_moved": 6.58274903355472,
+   "median_G": 756.4512588461039,
+   "median_price_taking": 1056.647924545362,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.03,
+   "n": 60,
+   "median_loss_moved": 18.361774368616437,
+   "median_G": 767.7899101742605,
+   "median_price_taking": 1030.337434613462,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.1,
+   "n": 60,
+   "median_loss_moved": 45.96938164813696,
+   "median_G": 788.4919607201064,
+   "median_price_taking": 936.1412743596857,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.2,
+   "n": 60,
+   "median_loss_moved": 75.1408181454774,
+   "median_G": 764.7756492777171,
+   "median_price_taking": 872.8007116177023,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.35,
+   "n": 60,
+   "median_loss_moved": 99.35703498945213,
+   "median_G": 628.9844623256149,
+   "median_price_taking": 870.5575759244039,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 0.6,
+   "n": 60,
+   "median_loss_moved": 167.45338358789377,
+   "median_G": 416.5394028898554,
+   "median_price_taking": 801.025602200627,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 1.0,
+   "n": 60,
+   "median_loss_moved": 359.29099885522646,
+   "median_G": 475.92794906294785,
+   "median_price_taking": 637.3454318526337,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 1.7,
+   "n": 60,
+   "median_loss_moved": 246.64628089874168,
+   "median_G": 410.3674588894787,
+   "median_price_taking": 507.4494199902788,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 3.0,
+   "n": 60,
+   "median_loss_moved": 130.64051029897746,
+   "median_G": 370.67777607083644,
+   "median_price_taking": 389.0724933911529,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 6.0,
+   "n": 60,
+   "median_loss_moved": 55.58661261515226,
+   "median_G": 326.0502438992294,
+   "median_price_taking": 330.6906271723715,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 12.0,
+   "n": 60,
+   "median_loss_moved": 29.376775480617653,
+   "median_G": 295.6606082993144,
+   "median_price_taking": 296.38328360716787,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 30.0,
+   "n": 60,
+   "median_loss_moved": 12.06936782496632,
+   "median_G": 285.08110199037355,
+   "median_price_taking": 285.1726561308901,
+   "median_gain_at_c0": 276.5667458987
+  },
+  {
+   "m": 100.0,
+   "n": 60,
+   "median_loss_moved": 3.6809704592451453,
+   "median_G": 279.46315159282585,
+   "median_price_taking": 279.47400287718256,
+   "median_gain_at_c0": 276.5667458987
+  }
+ ],
+ "interior_peak_over_all_scales": {
+  "pairs": 60,
+  "loss_moved": 60,
+  "G": 42,
+  "price_taking": 18
+ }
+}

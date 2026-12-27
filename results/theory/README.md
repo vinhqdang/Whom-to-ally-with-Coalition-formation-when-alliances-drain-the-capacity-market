@@ -19,3 +19,9 @@ Jumps in randomly generated pairs. S is evaluated on a grid of 10% steps of S_IR
 | kappa 4 | 15 | 0 / 0 / 1 (30%, not proven: time limit) | 238 of 450 |
 
 Reading: the dead zone of Theorem "dead" exists by construction but large jumps are rare in the generated data. Steps shorter than 10% of S_IR are not seen on this grid. The comparison with no setup rests on 5 pairs.
+
+## Two forces on an alliance (`theory/two_forces.tex`)
+
+`python experiments/two_forces_checks.py` (about one minute) writes `two_forces.json`: random fixed volumes for the single-peak theorem, menus of plans
+from the lot-sizing oracle (test seeds 0 to 3, six plants) for the pair identity and bounds, and how often merging does not add traded volume.
+Relative volumes at high spreads are sensitive because traded volume is small there.

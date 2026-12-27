@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\begin{document}
+\section*{Does a drained market hold an alliance together? (working notes)}
+
+\paragraph{Setting.} A firm or alliance $X$ chooses from a finite menu of plans $(C,Q)$: $C$ is the non-market cost and
+$Q\ge0$ the traded volume. Its cost at half-spread $\delta$ is $V_X(\delta)=\min(C+\delta Q)$, which is concave and
+nondecreasing. $q_X(\delta)$ is the volume of an optimal plan, the largest one if there are ties; it is nonincreasing in
+$\delta$. Write $u_i=V_{\{i\}}$ and $a_i=q_{\{i\}}$. An alliance $S$ also pays a coordination cost $\kappa_S\ge0$, not
+included in $V_S$. Side payments inside an alliance are allowed. The outsiders have a fixed structure, joint cost
+$U(\delta)$ and joint volume $R(\delta)\ge0$, defined in the same way.
+
+With total volume $Q(\delta)$, the spread is the least solution of $\delta=c_0+\varphi/Q(\delta)$, $c_0,\varphi>0$. The
+right side is nondecreasing in $\delta$, so by Tarski's fixed-point theorem a least solution exists whenever some $\delta$ satisfies
+$c_0+\varphi/Q(\delta)\le\delta$. We assume that it exists in every structure considered (the market stays open, and no
+cap on the spread binds).
+
+\paragraph{Leaving.} When $i\in S$ leaves, the others of $S$ stay together, the outsiders keep their structure, and the
+spread settles at its new value $\delta^{-i}$. Firm $i$ then pays $u_i(\delta^{-i})$. The alliance \emph{holds} if its
+cost $V_S(\delta_S)+\kappa_S$ can be divided (shares may be negative) so that no member gains by leaving alone. This is possible if and only if
+\[ G_S:=\sum_{i\in S}u_i(\delta^{-i})-V_S(\delta_S)-\kappa_S\ \ge0 . \]
+For a pair, $\delta^{-1}=\delta^{-2}=\delta_0$, the spread when both are alone. A \emph{price-taking} member believes
+that the spread stays at $\delta_S$; the condition is then $\hat G_S:=\sum_iu_i(\delta_S)-V_S(\delta_S)-\kappa_S\ge0$.
+
+\section{Pairs, any menus}
+Let $S=\{1,2\}$, and let $Q_0,Q_S$ be total volumes without and with the pair. Let $W$ be the change in the total real cost $C+c_0Q+\varphi$ (summed over all
+firms, with $\kappa_S$) saved by the pair.
+
+\begin{theorem}[What the drained market adds]\label{t:id}
+Let $\delta_S\ge\delta_0$. Then
+\[ G_S=W+L,\qquad L=U(\delta_S)-U(\delta_0),\qquad
+ 0\le L\le R(\delta_0)(\delta_S-\delta_0)=\varphi\,\frac{R(\delta_0)}{Q_0}\,\frac{Q_0-Q_S}{Q_S}. \]
+The error of a price-taking member is
+\[ \hat G_S-G_S=\sum_{i=1,2}\bigl(u_i(\delta_S)-u_i(\delta_0)\bigr)\in\Bigl[(a_1+a_2)(\delta_S)\,(\delta_S-\delta_0),\ (a_1+a_2)(\delta_0)\,(\delta_S-\delta_0)\Bigr]. \]
+\end{theorem}
+\begin{proof}
+At an equilibrium $\delta Q=c_0Q+\varphi$, so total payments equal total real cost. Hence
+$W=[u_1(\delta_0)+u_2(\delta_0)+U(\delta_0)]-[V_S(\delta_S)+\kappa_S+U(\delta_S)]=G_S-L$. $U$ is nondecreasing and
+concave with slope $R(\delta_0)$ available as a supergradient at $\delta_0$, which gives the bounds; and
+$\delta_S-\delta_0=\varphi/Q_S-\varphi/Q_0$. The second claim follows from the definitions and the supergradients of
+$u_i$ at $\delta_0$ and $\delta_S$.
+\end{proof}
+\begin{remark} (i) The market holds a pair together only by the loss $L$ it moves to outsiders. Since $L\le\varphi R(\delta_0)/Q_S$, this
+is small when outside volume is small relative to the volume $Q_S$ \emph{left after draining}. A small share of the market before the alliance is not
+enough: with fixed plans, $a_1+a_2=1$, $R=0.01$ and pair volume $10^{-6}$, $L\approx0.99\,\varphi$. (ii) If $\delta_S\ge\delta_0$, a price-taking member never
+understates the hold. (iii) A sufficient condition for $\delta_S\ge\delta_0$ is $q_S(\delta)\le(a_1+a_2)(\delta)$ for all $\delta$. It can
+fail, since an alliance can also change plans so as to trade more. \end{remark}
+
+\section{Alliances of any size, fixed plans}
+Suppose the optimal plans do not change on $[c_0,\bar\delta]$, where $\bar\delta$ is the largest spread considered. Write $a_i>0$ for the volume of $i$ alone, $b$ for
+that of $S$, $b_{-i}$ for that of $S\setminus\{i\}$ (for a pair, $b_{-1}=a_2$), $R>0$ for the outsiders,
+$A_i=a_i+b_{-i}$, and $c=C_S-\sum_{i\in S} C_i$. Assume
+\begin{equation}\label{e:net}
+0<b\le A_i\le\sum_{j\in S}a_j\quad(i\in S),\qquad b<\sum_{j\in S}a_j ,
+\end{equation}
+that is, merging never adds to volume.
+
+\begin{theorem}[Two forces]\label{t:hump}
+Under \eqref{e:net}, $G_S=w_S+\varphi\,f(R)$ with
+\[ w_S=c_0\Bigl(\sum_ia_i-b\Bigr)-c-\kappa_S,\qquad f(R)=\sum_{i\in S}\frac{a_i}{R+A_i}-\frac{b}{R+b}. \]
+Here $w_S$ is the real cost saved by $S$ against all its members alone. Moreover $f>0$ on $R>0$, $f(R)\to0$ as
+$R\to\infty$, and:
+\begin{enumerate}
+\item if $\sum_ia_i/A_i^2<1/b$, then $f$ increases up to some $R^*>0$ and decreases afterwards;
+\item if $\sum_ia_i/A_i^2\ge1/b$, then $f$ decreases on $R>0$.
+\end{enumerate}
+Every pair is in case 1, with $f(0)=0$ and $R^*=\sqrt{(a_1+a_2)\,b}$. For price-taking members $f$ is replaced by
+$\hat f(R)=(\sum_ia_i-b)/(R+b)$, which always decreases, and $\hat f\ge f$.
+\end{theorem}
+\begin{proof}
+Insert $\delta_S=c_0+\varphi/(R+b)$ and $\delta^{-i}=c_0+\varphi/(R+A_i)$ into $G_S$. Next, $f'(R)>0$ if and only if
+\[ \sum_ia_i\Bigl(\frac{R+b}{R+A_i}\Bigr)^2<b . \]
+As $b\le A_i$, the left side is nondecreasing in $R$, and it tends to $\sum_ia_i>b$. So $f'$ changes sign at most
+once, from positive to negative, and is positive near $0$ exactly in case 1. (If the left side equals $b$ on an interval then every $A_i=b$ (as $a_i>0$) and
+the left side is $\sum_i a_i>b$, a contradiction; so $R^*$ is unique.) By \eqref{e:net}, $f\ge\sigma/(R+\sigma)-b/(R+b)>0$ with $\sigma=\sum_ia_i>b$. For a
+pair $A_1=A_2=a:=a_1+a_2$, so $f=R(a-b)/((R+a)(R+b))$, whose maximiser is $\sqrt{ab}$. The price-taking case is direct, and
+$\hat f\ge f$ because $A_i\ge b$.
+\end{proof}
+
+\begin{corollary}[Which alliances hold]\label{c:int}
+Under \eqref{e:net} an alliance that saves real cost ($w_S\ge0$) holds for every $R$. One that wastes real cost ($w_S<0$)
+holds exactly for $R$ in an interval, possibly empty and always bounded. For a pair this interval is also bounded away
+from $0$. For price-taking members it always reaches down to every small $R$ if it is nonempty.
+\end{corollary}
+\begin{proof} $\{R>0:f(R)\ge -w_S/\varphi\}$ is an interval since $f$ is quasiconcave, and is bounded since $f\to0$; for a pair $f(0)=0$ and $f$ is continuous.
+$\hat f$ is decreasing. \end{proof}
+
+\begin{corollary}[Few against many firms]\label{c:few}
+For a pair, $\varphi f=\varphi(a-b)/R+O(R^{-2})$ and $\varphi(\hat f-f)=\varphi a(a-b)/((R+a)(R+b))=O(R^{-2})$. Taking the
+spread as given is harmless to first order in a thick market. At $R=0$ the market term it predicts, $\varphi(a-b)/b$, is entirely an error.
+\end{corollary}
+\begin{remark} With general menus and constant outside volume $R$, the plans optimal just above $c_0$ stay optimal on an interval
+$(c_0,c_0+\epsilon)$. If they satisfy \eqref{e:net}, Theorem \ref{t:hump} is exact for all large $R$. For smaller $R$ plans may change, and only Theorem \ref{t:id} (pairs) is proven. \end{remark}
+\begin{remark}[Cap] If the spread is capped at $\delta_{\max}$, the cap binds with the alliance when
+$R+b\le\varphi/(\delta_{\max}-c_0)$. Below that point Theorem \ref{t:hump} does not apply: $G_S$ is then nonincreasing in $R$. Every spread is at the cap only if $R\le\varphi/(\delta_{\max}-c_0)-\max_iA_i$, and there $\varphi f$ is
+replaced by $(\delta_{\max}-c_0)(\sum_ia_i-b)$. Payments do not cover the fixed cost when the cap binds strictly. \end{remark}
+
+\section{Setups as a source of gain for identical firms}
+Production model as in \texttt{pair\_theory.tex}, for $n$ plants, with lending charge $w=0$ and hours pooled inside $S$. At each node $m$ the alliance has a net position
+$z(m)\in\mathbb R$ (hours bought minus sold): $\sum_{i\in S}(x_i+\tau_iy_i-K_i-o_i)\le z$, at cost $\pi(m)z+\delta|z|$. The mid price satisfies $0\le\pi(m)\le c_o$, so overtime is not
+resold at a profit. For each setup pattern this is a linear programme, so finitely many vertices give the finite menu.
+\begin{proposition}\label{p:setup}
+(i) Without setup costs and setup hours, $n$ identical firms (same costs, capacity, and demand at every node) have $V_S(\delta)=\sum_iu_i(\delta)$ for
+all $\delta\ge0$: they never gain from an alliance.
+(ii) With setups, identical firms can gain strictly.
+\end{proposition}
+\begin{proof}
+(i) Without setups the feasible plans form a convex set and cost is convex. Give every firm the average of the $n$ production plans and $1/n$ of the net position
+of the alliance. The plan is feasible for one firm alone, and by convexity and identical data its cost is at most
+$V_S(\delta)/n$. So $nu_1(\delta)\le V_S(\delta)$; the reverse inequality always holds.
+(ii) Two firms, two periods, demand $d$ in each period, capacity $K=d+\tau$ hours, one hour per unit, setup cost $f$, setup time $\tau\geq 0$, holding cost $h$,
+backlog cost $b_0>h$ (also charged at the end), no overtime, $\delta$ so large that nobody trades outside, and $(h+b_0)d/2<f<b_0d$. Alone, a firm makes at most $d$ per
+period; two, one or no setups cost at least $2f$, $f+b_0d$, $3b_0d$, all at least $2f$. Together, firm 1 makes $2d$ in period 1 and firm 2 makes $2d$ in
+period 2, which needs $2d+\tau\le2K$ hours. The cost is $2f+(h+b_0)d<4f$.
+\end{proof}
+\begin{remark} Part (ii) needs cheap lending: with a charge $w$ per hour lent it holds for this example only if $w<(2f-(h+b_0)d)/(2d)$. Firms that are not identical can gain without setups.\end{remark}
+
+\paragraph{Not proven.} (a) Any monotone effect of the size of setup costs; the exploratory runs do not suggest one.
+(b) A single peak when plans change with the spread. (c) Deviations by several members at once, or reactions of outsiders in their
+alliances. (d) Uniqueness of the spread: we select the least one. (e) That \eqref{e:net} holds in the lot-sizing model; \texttt{results/theory/two\_forces.json} reports how often it does on test
+instances. It held in all cases without setups, but with setups only in 74\% (pairs) and 41\% (triples) of cases; a pair traded over 5\% more than its members alone
+in 22\%. Plans are optimal within a relative gap of $10^{-4}$, so some of these may be near-ties. An alliance can thus feed the market instead of draining it. (f) Novelty of Theorems \ref{t:id} and \ref{t:hump} has not been checked.
+\end{document}
