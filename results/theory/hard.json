@@ -1,0 +1,778 @@
+{
+ "part": "B",
+ "n_run": 30,
+ "matches": 30,
+ "n_target": 30,
+ "max_err_all": 4.554578936222242e-12,
+ "max_err_root": 1.3642420526593924e-12,
+ "runtime_total_s": 3.195894241333008,
+ "failed": null,
+ "rows": [
+  {
+   "idx": 0,
+   "a": [
+    4,
+    5,
+    6,
+    1
+   ],
+   "A": 8,
+   "best_subset": 7,
+   "partition": false,
+   "claim": 15,
+   "S_all": 15.0,
+   "S_root": 15.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    8.0,
+    32.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.1230618953704834,
+   "time_root": 0.03151965141296387
+  },
+  {
+   "idx": 1,
+   "a": [
+    6,
+    3,
+    2,
+    5
+   ],
+   "A": 8,
+   "best_subset": 8,
+   "partition": true,
+   "claim": 16,
+   "S_all": 16.0,
+   "S_root": 16.000000000001364,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    8.0,
+    32.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.04978227615356445,
+   "time_root": 0.027472972869873047
+  },
+  {
+   "idx": 2,
+   "a": [
+    3,
+    4,
+    4,
+    1
+   ],
+   "A": 6,
+   "best_subset": 5,
+   "partition": false,
+   "claim": 11,
+   "S_all": 11.000000000000068,
+   "S_root": 11.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    6.0,
+    24.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.08022665977478027,
+   "time_root": 0.02933502197265625
+  },
+  {
+   "idx": 3,
+   "a": [
+    5,
+    2,
+    3,
+    5,
+    1
+   ],
+   "A": 8,
+   "best_subset": 8,
+   "partition": true,
+   "claim": 16,
+   "S_all": 16.0,
+   "S_root": 16.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    8.0,
+    32.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05329608917236328,
+   "time_root": 0.03411722183227539
+  },
+  {
+   "idx": 4,
+   "a": [
+    1,
+    5,
+    2,
+    4,
+    6,
+    2
+   ],
+   "A": 10,
+   "best_subset": 10,
+   "partition": true,
+   "claim": 20,
+   "S_all": 20.0,
+   "S_root": 20.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    10.0,
+    40.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.06713294982910156,
+   "time_root": 0.05711245536804199
+  },
+  {
+   "idx": 5,
+   "a": [
+    1,
+    2,
+    6,
+    3,
+    4
+   ],
+   "A": 8,
+   "best_subset": 8,
+   "partition": true,
+   "claim": 16,
+   "S_all": 16.0,
+   "S_root": 16.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    8.0,
+    32.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05244326591491699,
+   "time_root": 0.04647517204284668
+  },
+  {
+   "idx": 6,
+   "a": [
+    3,
+    4,
+    5,
+    6,
+    3,
+    1
+   ],
+   "A": 11,
+   "best_subset": 11,
+   "partition": true,
+   "claim": 22,
+   "S_all": 22.0,
+   "S_root": 22.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    11.0,
+    44.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.0640254020690918,
+   "time_root": 0.06624007225036621
+  },
+  {
+   "idx": 7,
+   "a": [
+    5,
+    2,
+    3,
+    6,
+    4
+   ],
+   "A": 10,
+   "best_subset": 10,
+   "partition": true,
+   "claim": 20,
+   "S_all": 20.0,
+   "S_root": 20.000000000000284,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    10.0,
+    40.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.06831741333007812,
+   "time_root": 0.04866647720336914
+  },
+  {
+   "idx": 8,
+   "a": [
+    4,
+    5,
+    1
+   ],
+   "A": 5,
+   "best_subset": 5,
+   "partition": true,
+   "claim": 10,
+   "S_all": 10.000000000000002,
+   "S_root": 10.000000000000002,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    5.0,
+    20.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.04303789138793945,
+   "time_root": 0.02243208885192871
+  },
+  {
+   "idx": 9,
+   "a": [
+    5,
+    5,
+    6,
+    2,
+    4
+   ],
+   "A": 11,
+   "best_subset": 11,
+   "partition": true,
+   "claim": 22,
+   "S_all": 22.0,
+   "S_root": 22.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    11.0,
+    44.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05172467231750488,
+   "time_root": 0.044666290283203125
+  },
+  {
+   "idx": 10,
+   "a": [
+    5,
+    3,
+    6,
+    6
+   ],
+   "A": 10,
+   "best_subset": 9,
+   "partition": false,
+   "claim": 19,
+   "S_all": 19.000000000000217,
+   "S_root": 19.000000000000004,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    10.0,
+    40.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.07157659530639648,
+   "time_root": 0.03489804267883301
+  },
+  {
+   "idx": 11,
+   "a": [
+    3,
+    2,
+    5,
+    4
+   ],
+   "A": 7,
+   "best_subset": 7,
+   "partition": true,
+   "claim": 14,
+   "S_all": 14.0,
+   "S_root": 14.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    7.0,
+    28.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.07062125205993652,
+   "time_root": 0.02817821502685547
+  },
+  {
+   "idx": 12,
+   "a": [
+    6,
+    6,
+    5,
+    3
+   ],
+   "A": 10,
+   "best_subset": 9,
+   "partition": false,
+   "claim": 19,
+   "S_all": 19.0,
+   "S_root": 19.000000000000256,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    10.0,
+    40.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05995750427246094,
+   "time_root": 0.036896705627441406
+  },
+  {
+   "idx": 13,
+   "a": [
+    5,
+    5,
+    2
+   ],
+   "A": 6,
+   "best_subset": 5,
+   "partition": false,
+   "claim": 11,
+   "S_all": 11.000000000000004,
+   "S_root": 11.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    6.0,
+    24.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.053528785705566406,
+   "time_root": 0.02312755584716797
+  },
+  {
+   "idx": 14,
+   "a": [
+    3,
+    4,
+    1,
+    4,
+    2
+   ],
+   "A": 7,
+   "best_subset": 7,
+   "partition": true,
+   "claim": 14,
+   "S_all": 14.0,
+   "S_root": 14.000000000000227,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    7.0,
+    28.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.04467582702636719,
+   "time_root": 0.04424238204956055
+  },
+  {
+   "idx": 15,
+   "a": [
+    3,
+    1,
+    5,
+    4,
+    4,
+    1
+   ],
+   "A": 9,
+   "best_subset": 9,
+   "partition": true,
+   "claim": 18,
+   "S_all": 18.0,
+   "S_root": 18.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    9.0,
+    36.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.06589460372924805,
+   "time_root": 0.049671173095703125
+  },
+  {
+   "idx": 16,
+   "a": [
+    6,
+    6,
+    2,
+    4
+   ],
+   "A": 9,
+   "best_subset": 8,
+   "partition": false,
+   "claim": 17,
+   "S_all": 17.000000000000007,
+   "S_root": 17.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    9.0,
+    36.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.09307312965393066,
+   "time_root": 0.02973484992980957
+  },
+  {
+   "idx": 17,
+   "a": [
+    5,
+    2,
+    3
+   ],
+   "A": 5,
+   "best_subset": 5,
+   "partition": true,
+   "claim": 10,
+   "S_all": 10.0,
+   "S_root": 10.000000000000007,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    5.0,
+    20.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.06057310104370117,
+   "time_root": 0.024539470672607422
+  },
+  {
+   "idx": 18,
+   "a": [
+    4,
+    6,
+    2,
+    5,
+    6,
+    1
+   ],
+   "A": 12,
+   "best_subset": 12,
+   "partition": true,
+   "claim": 24,
+   "S_all": 23.999999999999986,
+   "S_root": 24.000000000000007,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    12.0,
+    48.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.10297608375549316,
+   "time_root": 0.05179309844970703
+  },
+  {
+   "idx": 19,
+   "a": [
+    6,
+    2,
+    6
+   ],
+   "A": 7,
+   "best_subset": 6,
+   "partition": false,
+   "claim": 13,
+   "S_all": 13.0,
+   "S_root": 13.000000000000057,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    7.0,
+    28.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.044405221939086914,
+   "time_root": 0.023825645446777344
+  },
+  {
+   "idx": 20,
+   "a": [
+    3,
+    3,
+    4
+   ],
+   "A": 5,
+   "best_subset": 4,
+   "partition": false,
+   "claim": 9,
+   "S_all": 9.0,
+   "S_root": 9.00000000000004,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    5.0,
+    20.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.045330047607421875,
+   "time_root": 0.023995161056518555
+  },
+  {
+   "idx": 21,
+   "a": [
+    3,
+    2,
+    4,
+    3,
+    6
+   ],
+   "A": 9,
+   "best_subset": 9,
+   "partition": true,
+   "claim": 18,
+   "S_all": 18.0,
+   "S_root": 18.000000000000444,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    9.0,
+    36.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05284857749938965,
+   "time_root": 0.045195579528808594
+  },
+  {
+   "idx": 22,
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    2
+   ],
+   "A": 4,
+   "best_subset": 4,
+   "partition": true,
+   "claim": 8,
+   "S_all": 8.0,
+   "S_root": 8.000000000000057,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    4.0,
+    16.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.049704551696777344,
+   "time_root": 0.04422497749328613
+  },
+  {
+   "idx": 23,
+   "a": [
+    5,
+    1,
+    5,
+    5,
+    5,
+    5
+   ],
+   "A": 13,
+   "best_subset": 11,
+   "partition": false,
+   "claim": 24,
+   "S_all": 24.000000000004555,
+   "S_root": 24.000000000000114,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    13.0,
+    52.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.1837930679321289,
+   "time_root": 0.07540750503540039
+  },
+  {
+   "idx": 24,
+   "a": [
+    3,
+    5,
+    2,
+    4
+   ],
+   "A": 7,
+   "best_subset": 7,
+   "partition": true,
+   "claim": 14,
+   "S_all": 14.0,
+   "S_root": 14.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    7.0,
+    28.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05255722999572754,
+   "time_root": 0.03390192985534668
+  },
+  {
+   "idx": 25,
+   "a": [
+    5,
+    1,
+    6,
+    5,
+    5,
+    2
+   ],
+   "A": 12,
+   "best_subset": 12,
+   "partition": true,
+   "claim": 24,
+   "S_all": 24.0,
+   "S_root": 24.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    12.0,
+    48.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.0594027042388916,
+   "time_root": 0.051221609115600586
+  },
+  {
+   "idx": 26,
+   "a": [
+    3,
+    6,
+    2,
+    1,
+    6,
+    4
+   ],
+   "A": 11,
+   "best_subset": 11,
+   "partition": true,
+   "claim": 22,
+   "S_all": 22.0,
+   "S_root": 22.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    11.0,
+    44.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05762529373168945,
+   "time_root": 0.0635983943939209
+  },
+  {
+   "idx": 27,
+   "a": [
+    5,
+    4,
+    4,
+    4,
+    2,
+    1
+   ],
+   "A": 10,
+   "best_subset": 10,
+   "partition": true,
+   "claim": 20,
+   "S_all": 20.00000000000171,
+   "S_root": 20.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    10.0,
+    40.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.0738673210144043,
+   "time_root": 0.04937458038330078
+  },
+  {
+   "idx": 28,
+   "a": [
+    6,
+    5,
+    5
+   ],
+   "A": 8,
+   "best_subset": 6,
+   "partition": false,
+   "claim": 14,
+   "S_all": 14.0,
+   "S_root": 14.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    8.0,
+    32.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.04134106636047363,
+   "time_root": 0.02560567855834961
+  },
+  {
+   "idx": 29,
+   "a": [
+    3,
+    6,
+    3
+   ],
+   "A": 6,
+   "best_subset": 6,
+   "partition": true,
+   "claim": 12,
+   "S_all": 12.0,
+   "S_root": 12.0,
+   "status_all": "Optimal",
+   "status_root": "Optimal",
+   "K0": [
+    6.0,
+    24.0
+   ],
+   "ok_all": true,
+   "ok_root": true,
+   "time_all": 0.05975937843322754,
+   "time_root": 0.02771592140197754
+  }
+ ]
+}

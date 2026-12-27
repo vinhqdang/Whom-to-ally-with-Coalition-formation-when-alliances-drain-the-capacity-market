@@ -1,0 +1,315 @@
+{
+ "part": "D",
+ "claim_S_IR": 12.0,
+ "cases": [
+  {
+   "H": 100.0,
+   "delta": 0.0,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.05,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.1,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.15,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.2,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.25,
+   "S": 7.105427357601002e-15,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.3,
+   "S": 2.1316282072803006e-14,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.31999900000000003,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.320001,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": null,
+   "kind": "unclaimed",
+   "ok": null
+  },
+  {
+   "H": 100.0,
+   "delta": 0.35,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": null,
+   "kind": "unclaimed",
+   "ok": null
+  },
+  {
+   "H": 100.0,
+   "delta": 0.39999900000000005,
+   "S": 11.999760000000014,
+   "status": "Optimal",
+   "claim": null,
+   "kind": "unclaimed",
+   "ok": null
+  },
+  {
+   "H": 100.0,
+   "delta": 0.4,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.400001,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.45,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.5,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.55,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 100.0,
+   "delta": 0.6,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.0,
+   "S": 5.684341886080802e-14,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.05,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.1,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.15,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.2,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.25,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.3,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.35,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.39199900000000004,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": 0.0,
+   "kind": "S=0",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.392001,
+   "S": 0.0,
+   "status": "Optimal",
+   "claim": null,
+   "kind": "unclaimed",
+   "ok": null
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.39999900000000005,
+   "S": 11.997510000000364,
+   "status": "Optimal",
+   "claim": null,
+   "kind": "unclaimed",
+   "ok": null
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.4,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.400001,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.45,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.5,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.55,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  },
+  {
+   "H": 1000.0,
+   "delta": 0.6,
+   "S": 12.0,
+   "status": "Optimal",
+   "claim": 12.0,
+   "kind": "S=S_IR",
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "runtime_s": 0.6191732883453369,
+ "n_failures": 0
+}
