@@ -23,6 +23,10 @@ Share of the block problems with two or more firms that had to be solved (nine c
 | 6 | 4 | 196 | 19.0% | 24.0% | 20.8% | 10.7 to 35.6% |
 | 10 | 2 | 99,146 | 20.5% | 25.8% | 22.6% | 12.5 to 38.0% |
 
+One instance with 12 firms (3,305,017 partitions, k = .2 only, `summary_N12_s0.json`): cheapest / dearest / both need 20.7 / 25.3 / 20.7% at r = .05, 26.5 / 40.0 / 36.6% at r = .1 and 18.3 / 22.6 / 19.4% at r = .15.
+The mean for "both" is 25.6%, against 23.6% in the same cells with 10 firms. These values were not compared with full enumeration: "mismatches 0" in that file only says that separate and joint runs agree. The dearest stable partition costs 3.2, 7.0 and 4.7% more than the cheapest.
+One search takes 60 to 105 s, mostly for going through the partitions, and is not included in the shares.
+
 Measured in solver time instead of number of problems, "both" is 22.9% on average with 10 firms (6.9 to 45.6%): the problems it needs are sometimes the slow ones.
 "Both" can be below "dearest alone", since the first search helps the second. Not counted: the single firms (110 small problems at the ticks and 10 at zero spread with 10 firms).
 
@@ -35,6 +39,6 @@ So the saving comes from deciding with ranges, not from the order. These are two
 - That review also found an error in the first version: the volume range used the solver's value where it must use the solver's lower bound. It gave a wrong answer in 16 of about 930,000 searches on artificial games built to provoke it, and none on the lot-sizing data. After the correction, 450,720 searches on the same kind of games gave no wrong answer and no violated range.
 
 ## Limits
-- Two instances with 10 firms only. The runs replay stored solves, so the reported time is the sum of stored solver times, without warm starts.
-- The share does not fall from 6 to 10 firms, so the saving looks like a constant factor of about 4 to 5, not a better growth rate.
+- Two instances with 10 firms and one with 12 only. The runs replay stored solves, so the reported time is the sum of stored solver times, without warm starts.
+- The share does not fall from 6 to 12 firms, so the saving looks like a constant factor of about 4 to 5, not a better growth rate.
 - All partitions are listed. This limits the number of firms.
