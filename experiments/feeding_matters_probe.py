@@ -1,7 +1,8 @@
 """Exploration on already used seeds: how much do alliances that feed or drain the market matter with six firms?
-Usage: feeding_matters_probe.py solve SEED | analyse
+Usage: feeding_matters_probe.py solve SEED [high|none] | analyse
+Variants: high = setup cost x4 (setup hours unchanged); none = no setup cost or hours, capacity reduced by one setup.
 Real cost of a partition: non-market cost + c0*volume + phi (if the market is used) + coordination cost."""
-import itertools, json, sys
+import dataclasses, itertools, json, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,14 +13,17 @@ CFG = CONFIGS["base"]; N = 6; CAP = 4; SEEDS = range(12); C0, DM = CFG.c0, CFG.d
 KS, RS = (.1, .2, .4), (.05, .1, .15, .2)
 
 
-def solve(seed):
+def solve(seed, var=""):
     from ally.oracle import Oracle
-    o = Oracle(generate(CFG, seed), cap=CAP); L = []; gap = 0
+    inst = generate(CFG, seed)
+    if var == "high": inst = dataclasses.replace(inst, f=inst.f * 4)
+    if var == "none": inst = dataclasses.replace(inst, f=inst.f * 0, tau=inst.tau * 0, K=inst.K - (inst.tau[:, None] if inst.K.ndim > 1 else inst.tau))
+    o = Oracle(inst, cap=CAP); L = []; gap = 0
     for n in range(1, CAP + 1):
         for S in itertools.combinations(range(N), n):
             z = [o.solve(S, d) for d in CFG.grid]; gap = max(gap, *(x["gap"] for x in z))
             L.append([list(S), [(x["value"] - d * x["Q"], x["Q"]) for d, x in zip(CFG.grid, z)]])
-    OUT.mkdir(exist_ok=True); (OUT / f"menus_{seed}.json").write_text(json.dumps(dict(max_gap=float(gap), menus=L)))
+    OUT.mkdir(exist_ok=True); (OUT / f"menus_{var}{seed}.json").write_text(json.dumps(dict(max_gap=float(gap), menus=L)))
 
 
 def partitions(x):
@@ -110,5 +114,37 @@ def analyse():
                 f("potential_pct"), s("opt_solo"), s("opt_holds"), s("opt_stable"), sum(x["n_stable"] == 0 for x in R), f("loss_best"), f("loss_worst"), f("loss_solo"), f("loss_greedy"), f("solo_spread"), f("opt_spread"), f("greedy_spread")))
 
 
+def decompose():
+    """Pooled over cells. Stable: no profitable merger of two blocks, no block that its members would leave one by one,
+    and in the strict version also no block that gains by splitting in two."""
+    P = [tuple(sorted(p)) for p in partitions(list(range(N)))]; solo = tuple((i,) for i in range(N)); out = {}
+    for name, var, seeds in (("base", "", SEEDS), ("base, seeds 0-3", "", range(4)), ("high", "high", range(4)), ("none", "none", range(4))):
+        a = {x: 0 for x in "merges falls useful missed lost wasteful made waste cells opt_stable opt_strict none_strict more_merged less_merged".split()}; L = {x: [] for x in "best worst sbest sworst solo".split()}
+        for seed in seeds:
+            menus = {tuple(S): np.array(x) for S, x in json.loads((OUT / f"menus_{var}{seed}.json").read_text())["menus"]}
+            for r in RS:
+                for k in KS:
+                    m = Market(menus, r, k); real = {p: m.real(p) for p in P}; opt = min(P, key=real.get); tol = 1e-6 * real[solo]; join = {p: False for p in P}; split = {p: False for p in P}
+                    for p in P:
+                        d = m.spread(p)
+                        for A, B in itertools.combinations(p, 2):
+                            if len(A) + len(B) > CAP: continue
+                            S = tuple(sorted(A + B)); q = tuple(sorted([T for T in p if T not in (A, B)] + [S])); e = m.spread(q)
+                            g = m.pays(A, d) + m.pays(B, d) - m.pays(S, e); W = real[p] - real[q]
+                            join[p] |= g > tol; split[q] |= g < -tol; a["merges"] += 1; a["falls"] += e < d - 1e-9
+                            if W > tol: a["useful"] += 1; a["missed"] += g < -tol; a["lost"] += (g < -tol) * W / real[solo]
+                            if W < -tol: a["wasteful"] += 1; a["made"] += g > tol; a["waste"] -= (g > tol) * W / real[solo]
+                    st = [p for p in P if not join[p] and all(m.holds(p, S) for S in p)]; ss = [p for p in st if not split[p]]
+                    a["cells"] += 1; a["opt_stable"] += opt in st; a["opt_strict"] += opt in ss; a["none_strict"] += not ss; L["solo"].append(real[solo] / real[opt] - 1)
+                    for z, b, w in ((st, "best", "worst"), (ss, "sbest", "sworst")):
+                        if z: L[b].append(real[min(z, key=real.get)] / real[opt] - 1); L[w].append(real[max(z, key=real.get)] / real[opt] - 1)
+                    if ss: w = max(ss, key=real.get); a["more_merged"] += len(w) < len(opt); a["less_merged"] += len(w) > len(opt)
+        res = dict(cells=a["cells"], spread_falls_pct=100 * a["falls"] / a["merges"], useful_missed_pct=100 * a["missed"] / a["useful"], mean_loss_if_missed_pct=100 * a["lost"] / max(1, a["missed"]),
+            wasteful_made_pct=100 * a["made"] / a["wasteful"], mean_waste_if_made_pct=100 * a["waste"] / max(1, a["made"]), **{x: a[x] for x in ("opt_stable", "opt_strict", "none_strict", "more_merged", "less_merged")},
+            **{f"{x}_mean_loss_pct": 100 * float(np.mean(y)) for x, y in L.items()})
+        out[name] = {x: float(y) for x, y in res.items()}; print(name, {x: round(float(y), 2) for x, y in res.items()})
+    (OUT / "decomposition.json").write_text(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    solve(int(sys.argv[2])) if sys.argv[1] == "solve" else analyse()
+    solve(int(sys.argv[2]), *sys.argv[3:]) if sys.argv[1] == "solve" else (analyse(), decompose())
