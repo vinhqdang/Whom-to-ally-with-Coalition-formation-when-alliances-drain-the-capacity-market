@@ -21,14 +21,14 @@ Checked claims (`theory/two_forces.tex`, `theory/setups_feed.tex`):
 | Work | What it has | What we did not find in it | Read |
 |---|---|---|---|
 | Farrell, Shapiro (1990), Horizontal mergers: an equilibrium analysis, *American Economic Review* 80(1), 107-126, DOI: TODO | Welfare change minus private gain equals the net external effect (eq. 16). Prop. 4: firms have excessive incentives to transfer capital iff their joint share exceeds a weighted sum of the others' shares; a footnote says the comparisons reverse when a merger lowers price. Prop. 6: one merger makes others more profitable (linear demand, quadratic costs). | A market used to trade inputs both ways, leaving an alliance, setups (fixed costs appear only as an unobserved term) | 1988 working paper, scanned, by OCR: introduction, sections 4 (part), 7, 8, 9; not the published version |
-| Yi (1997), Stable coalition structures with externalities, 10.1006/game.1997.0567 | "The sign of external effects of coalition formation provides a useful organizing principle"; negative and positive cases compared under three formation rules | Here the sign is given by the application; in our model production plans decide it | abstract |
+| Yi (1997), Stable coalition structures with externalities, 10.1006/game.1997.0567 | "The sign of external effects of coalition formation provides a useful organizing principle". Conditions N.1 (every merger hurts outsiders) and P.1 (every merger helps them); stable structures compared under three formation rules. Examples: research coalitions, customs unions; output cartels, public goods. | Each model has one sign for all mergers: no switching within a model. Firms are identical, no side payments, no production planning or setups. The paper leaves different firms as future work. | main text (sections 1 to 6, appendix A) |
 | McLaren (2000), "Globalization" and vertical structure, 10.1257/aer.90.5.1239 | Integration thins the input market, hurts others, and integration decisions reinforce each other | Cases where integration adds volume (abstract does not mention any) | abstract |
 | Almeida, Wolfenzon (2006), Should business groups be dismantled?, 10.1016/j.jfineco.2005.02.001 | Efficient internal markets can make external finance harder for other firms | Setups; stability of groups (abstract does not mention them) | abstract, from search results |
 | Abada, Ehrenmann, Lambin (2020), The snowball effect of energy communities, 10.1016/j.enpol.2020.111597 | Communities raise the grid tariff through fixed-cost recovery, and this makes more communities form | Lower tariffs caused by communities; setups | working paper: section 2 and parts of 3 |
 | Dong, Rudi (2004), Who benefits from transshipment?, 10.1287/mnsc.1040.0203 | Pooling changes orders and the wholesale price set by the manufacturer; retailers are often worse off | Coalitions among some of the firms, setups | abstract |
 | Anupindi, Bassok (1999), Centralization of stocks, 10.1287/mnsc.45.2.178 | Centralised stocks can raise or lower the manufacturer's profit; threshold in market search | Same | abstract |
 | Lee, Whang (2002), Impact of the secondary market, 10.1287/mnsc.48.6.719.189 | A resale market can raise or lower the manufacturer's total sales | Same | abstract |
-| Yang, Schrage (2009), Conditions that cause risk pooling to increase inventory, 10.1016/j.ejor.2007.10.064 | Pooling can increase inventory | not known | title only |
+| Yang, Schrage (2009), Conditions that cause risk pooling to increase inventory, 10.1016/j.ejor.2007.10.064 | Pooling can raise optimal total inventory, because demand is right skewed or substitution is partial. In one lost-sales example a fixed order cost makes this rarer, and they conclude that setup costs make it less likely. | No price reaction, no coalitions, no outsiders. The cause is the shape of demand; setups work in the opposite direction to our result, but on a different quantity (stock held, not volume traded). | full text |
 | Kwon et al. (2026), 10.2139/ssrn.6923014 | Partition function game with integer programmes; capacity changes the coalition | See v6 | see v6 |
 
 Lot-sizing games found so far (see v4 to v6; Razghandi et al. 2026, 10.1007/s12063-026-00616-w, abstract only) do not mention an outside market whose price reacts to the coalition.
@@ -45,7 +45,7 @@ difference: the saving in setups alone does not decide the sign. The same pair d
 
 - Theorems on pairs and two periods are short. The paper needs a result for larger alliances or an algorithm, and evidence that the sign matters in equilibrium: so far the spread fell in 135 of 840 pair cases (16%),
   over scales of the outside market chosen for exploration.
-- Dong and Rudi, Anupindi and Bassok, and Yang and Schrage are the likeliest to contain a similar mechanism and have not been read in full.
+- Dong and Rudi, and Anupindi and Bassok, are the likeliest to contain a similar mechanism and have not been read in full.
 
 ## Limits of this check
 
