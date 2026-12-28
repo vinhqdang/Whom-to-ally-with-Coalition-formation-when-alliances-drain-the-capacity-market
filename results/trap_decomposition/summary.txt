@@ -1,0 +1,16 @@
+base  react_ms   cells 108 none stable 0 | mean gap best 0.46% worst 3.74% (max 8.35%) | dearest of all 11.03%
+base  react_re   cells 108 none stable 1 | mean gap best 0.79% worst 1.57% (max 6.34%) | dearest of all 11.01%
+base  frozen_ms  cells 108 none stable 0 | mean gap best 0.00% worst 1.94% (max 4.53%) | dearest of all 10.18%
+base  frozen_re  cells 108 none stable 0 | mean gap best 0.00% worst 0.19% (max 1.20%) | dearest of all 10.18%
+high  react_ms   cells 36 none stable 0 | mean gap best 0.87% worst 3.77% (max 14.94%) | dearest of all 19.92%
+high  react_re   cells 36 none stable 0 | mean gap best 1.27% worst 2.83% (max 12.10%) | dearest of all 19.92%
+high  frozen_ms  cells 36 none stable 0 | mean gap best 0.00% worst 0.74% (max 2.38%) | dearest of all 11.70%
+high  frozen_re  cells 36 none stable 0 | mean gap best 0.00% worst 0.08% (max 0.59%) | dearest of all 11.70%
+none  react_ms   cells 36 none stable 0 | mean gap best 0.04% worst 0.38% (max 1.04%) | dearest of all 3.84%
+none  react_re   cells 36 none stable 0 | mean gap best 0.05% worst 0.23% (max 0.81%) | dearest of all 3.84%
+none  frozen_ms  cells 36 none stable 0 | mean gap best 0.00% worst 0.21% (max 0.62%) | dearest of all 3.30%
+none  frozen_re  cells 36 none stable 0 | mean gap best 0.00% worst 0.01% (max 0.18%) | dearest of all 3.30%
+ten   react_ms   cells 18 none stable 0 | mean gap best 0.45% worst 4.82% (max 9.46%) | dearest of all 12.47%
+ten   react_re   cells 18 none stable 0 | mean gap best 0.80% worst 2.69% (max 7.52%) | dearest of all 12.47%
+ten   frozen_ms  cells 18 none stable 0 | mean gap best 0.00% worst 2.55% (max 4.77%) | dearest of all 10.40%
+ten   frozen_re  cells 18 none stable 0 | mean gap best 0.00% worst 0.29% (max 0.92%) | dearest of all 10.40%
