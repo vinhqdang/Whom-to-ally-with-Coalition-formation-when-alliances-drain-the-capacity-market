@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\begin{document}
+\section*{How the size of setup costs decides whether a pair holds (working notes)}
+
+\paragraph{Setting.} Two plants on a finite scenario tree lend each other hours, without money, as in \texttt{pair\_theory.tex}, with two changes: all demand must be met by the leaves, and overtime is bounded. (Without them a plant facing very large setup costs would never set up, or set up once and do the rest in overtime,
+and the results on large setup costs below would be empty. Results in \texttt{pair\_theory.tex} on complexity are not claimed for this version.) Infeasible states have value $+\infty$. Setup costs are $\kappa f_i(n)$ with weights $f_i(n)\ge0$ and a scale $\kappa\ge0$; all other data are fixed. In a joint plan $\pi$ the expected cost of plant $i$ from node $n$
+on is $C_i^\kappa(n)=\kappa N_i(n)+R_i(n)$, where $N_i(n)$ is the expected weight of the setups from $n$ on. $V_i^\kappa(n,s)$ is the least such cost of $i$ alone entering $n$ with stock $s$; it is nondecreasing in $\kappa$. $V_i^\kappa=V_i^\kappa(\mathrm{root},0)$.
+
+Leaving costs an amount $D\ge0$ and the gains of later cycles, with weight $\gamma\ge0$. A plan is \emph{durable} if $C^\kappa_i(\mathrm{root})\le V^\kappa_i$ and, at every other node, with $s=s_i(a(n))$,
+\begin{equation}\label{e:l}
+C_i^\kappa(n)\le V_i^\kappa(n,s)+D+\gamma\,(V_i^\kappa-C_i^\kappa(\mathrm{root})).
+\end{equation}
+$D_c(\kappa)$ is the infimum of the $D$ for which a durable plan with positive total saving exists ($\infty$ if there is none). For $D<D_c$ the leaving cost is useless: a dead zone. $D$ is an amount, not a share of $V_i^\kappa$, because a share would grow with $\kappa$ by itself.
+
+\begin{theorem}[Small setup costs]\label{t:small}
+Let setup times be zero, and let some plan save $\rho_i>0$ for both plants at $\kappa=0$. Then $D_c(\kappa)\le K\kappa$ for a constant $K$ and all small $\kappa\ge0$.
+\end{theorem}
+\begin{proof}
+At $\kappa=0$ setups are free, so take a setup everywhere; the problem is convex. Mix this plan (weight $\lambda$) with optimal stand-alone plans. By the proof of the theorem ``Without setups any leaving cost helps'' in \texttt{pair\_theory.tex}, which only uses convexity, there is $D_0$ such that plant $i$ saves at least $\lambda\rho_i$ and
+$C_i^0(n)\le V_i^0(n,s)+\lambda D_0$ at the stock $s$ of the mixed plan, for all $\lambda\in[0,1]$. Let $\Phi$ be the largest expected weight of all setups in a subtree. If $\Phi=0$ setups cost nothing at any scale, and letting $\lambda\to0$ gives $D_c=0$. Otherwise use the mixed plan at scale $\kappa>0$: costs rise by at most $\kappa\Phi$ and $V_i^\kappa\ge V_i^0$. So plant $i$ saves at least $\lambda\rho_i-\kappa\Phi$, and \eqref{e:l}
+holds if $D\ge\lambda D_0+\kappa\Phi$. Take $\lambda=2\kappa\Phi/\min_i\rho_i\le1$. Then $K=2D_0\Phi/\min_i\rho_i+\Phi$. For $\kappa=0$ let $\lambda\to0$.
+\end{proof}
+
+Let $m_i(n,s)$ be the least expected setup weight with which plant $i$ alone can finish from $n$ with stock $s$ ($\infty$ if it cannot), and $m_i=m_i(\mathrm{root},0)$.
+
+\begin{theorem}[Large setup costs]\label{t:large}
+Let a joint plan satisfy, for both plants,
+\begin{equation}\label{e:count}
+N_i(\mathrm{root})<m_i\quad\text{and}\quad N_i(n)\le m_i\bigl(n,s_i(a(n))\bigr)\ \text{ at all other nodes }n .
+\end{equation}
+Let $\Delta=\min_i(m_i-N_i(\mathrm{root}))$ and $R=\max_{i,n}R_i(n)$. If $\kappa>R/\Delta$ then $D_c(\kappa)\le R$. If $\gamma>0$ and $\kappa>(1+1/\gamma)R/\Delta$ then $D_c(\kappa)=0$, and the pair saves at least $2(\kappa\Delta-R)$ without any leaving cost.
+\end{theorem}
+\begin{proof}
+$V_i^\kappa(n,s)\ge\kappa m_i(n,s)$. By \eqref{e:count} staying costs at most $R$ more than leaving at every node after the root, and plant $i$ saves at least $\kappa\Delta-R$ at the root. If $\kappa>(1+1/\gamma)R/\Delta$ then $\gamma(\kappa\Delta-R)>R$.
+\end{proof}
+
+So under the assumptions of both theorems and $\gamma>0$, $D_c\to0$ as $\kappa\to0$ and $D_c=0$ for large $\kappa$. If a dead zone exists at all, it is at intermediate setup costs. (One hump, or a maximum, is not claimed.) The second part of \eqref{e:count} says that a plant returning a favour pays in hours and not in additional setups.
+The two instances below show that a dead zone does occur, and that the second part of \eqref{e:count} matters.
+
+\begin{proposition}[Two instances]\label{p:two}
+Four periods, $K_i=3$, no overtime, no setup times, stock prohibitively expensive, hours lent cost $w>0$ to plant 1 in period 1 and to plant 2 in period 3 and are prohibitively expensive otherwise. Plant 2 has demand $4$ in period 1, plant 1 has demand $4$ in period 3; backlog is free in these periods.
+
+\emph{A.} No other demand. Weight 1 for plant 2 in periods 2 to 4 and for plant 1 in period 4, weight 0 otherwise. No other backlog. Then $D_c(\kappa)=\infty$ for $\kappa\le w$ and $D_c(\kappa)=(w-\gamma(\kappa-w))^+$ for $\kappa>w$.
+
+\emph{N.} Plant 2 also has demand $3$ in period 3, and backlog of it is free. Weight 2 for plant 2 in period 2 and plant 1 in period 4, weight 1 for plant 2 in period 4, weight 0 otherwise. No other backlog. Then $D_c(\kappa)=\infty$ for $\kappa<w$ and $D_c(\kappa)=(\kappa+w-\gamma(\kappa-w))^+$ for $\kappa\ge w$.
+\end{proposition}
+\begin{proof}
+``Prohibitive'' means excluded. A plant can serve its peak of $4$ without its costly setup only if it borrows a whole hour; borrowing less saves nothing. If only one plant borrows, the other loses.
+
+\emph{A.} Hence a plan with positive saving lends one hour each way, and each plant saves $\kappa-w$, which needs $\kappa>w$. (If $\kappa=w$ nothing is saved.) In period 2 and 3 plant 2 has no demand left and would pay nothing alone, but still has to pay $w$. So \eqref{e:l} is $w\le D+\gamma(\kappa-w)$. Plant 1 has nothing left to return after period 1.
+
+\emph{N.} Again one hour goes each way, since a plant that only lends loses. Without help plant 2 pays $2\kappa$. With it, it uses all three hours of period 3 for its own demand unless it lends; lending any amount moves production to period 4 and costs $\kappa$. So it pays $\kappa+w$ and saves $\kappa-w$; plant 1 saves $2\kappa-w$.
+In period 3 plant 2 would pay nothing alone, so \eqref{e:l} is $\kappa+w\le D+\gamma(\kappa-w)$.
+\end{proof}
+Both formulas were compared with brute force on a grid (\texttt{experiments/setup\_scale\_examples.py}, $w=1$, $\gamma\in\{0,0.5\}$, six values of $\kappa$).
+
+In A a larger setup cost closes the dead zone as soon as $\gamma>0$. In N, where returning the favour costs a setup, the dead zone grows without bound in $\kappa$ if $\gamma<1$. In both, $N_i(\mathrm{root})<m_i$. So a large setup cost does not bind a pair by itself.
+
+\begin{theorem}[What survives large setup costs, $\gamma=0$]\label{t:count}
+Let the leaving cost be $D=\delta\kappa$ with $\delta\ge0$, and let $S_\kappa$ be the largest total saving of a durable plan. Let $\sigma(\delta)$ be the largest $\sum_i(m_i-N_i(\mathrm{root}))$ over joint plans with $N_i(\mathrm{root})\le m_i$ and $N_i(n)\le m_i(n,s_i(a(n)))+\delta$ at all other nodes. Then $\limsup_{\kappa\to\infty}S_\kappa/\kappa\le\sigma(\delta)$.
+\end{theorem}
+\begin{proof}
+There are finitely many setup patterns, so $N_i(n)$ and the finite values of $m_i(n,s)$ lie in a finite set. Stocks are bounded because production is, so $V_i^\kappa(n,s)\le\kappa m_i(n,s)+\bar R$ with one constant $\bar R$. A durable plan has $\kappa N_i(n)\le\kappa(m_i(n,s)+\delta)+\bar R$ and $\kappa N_i(\mathrm{root})\le\kappa m_i+\bar R$. Values of $N_i(n)-m_i(n,s)$ above
+$\delta$ exceed it by a fixed amount, so they are excluded for large $\kappa$, and likewise at the root. The plan is then admitted in $\sigma(\delta)$ and saves at most $\kappa\sigma(\delta)+2\bar R$.
+\end{proof}
+
+\begin{remark}
+That larger gains make cooperation easier to sustain is standard in the literature on limited commitment and is not claimed; Theorem \ref{t:large} is that argument once \eqref{e:count} holds. What needs setups is the dead zone, its place at intermediate costs, and the difference between favours that cost hours and favours that cost setups.
+The proofs are short. Whether these effects are visible in instances that were not built for them is a separate question.
+\end{remark}
+\end{document}
