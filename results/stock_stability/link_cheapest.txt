@@ -1,0 +1,7 @@
+detector on the example: best margin -0.0833 (negative: found)
+example, integer splits: least cost 3.7500 at [(0, 4, 4), (1, 3, 4), (2, 2, 4), (3, 1, 4), (4, 0, 4)] core gaps [0.0417, 0.0417, 0.0417, 0.0417, 0.0417] | least cost of a stable split 3.8333
+3 scenarios: 7499 cases, no cheapest split stable in 0 (0.00%)
+5 scenarios: 7500 cases, no cheapest split stable in 0 (0.00%)
+10 scenarios: 7500 cases, no cheapest split stable in 0 (0.00%)
+30 scenarios: 7500 cases, no cheapest split stable in 0 (0.00%)
+100 scenarios: 7500 cases, no cheapest split stable in 0 (0.00%)

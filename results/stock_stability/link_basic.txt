@@ -1,0 +1,7 @@
+C1 empty at (10,10,10) exactly for 0<f<2/3: True
+C2 nonempty at (9,11,10) for all f: True | joint gain unchanged: True
+C3 no shift in ANY direction smaller than x* works (400 random shifts): True
+   shift A->B by x* works: True
+C4 n=3 max |gap-formula| 1.5e-16
+C4 n=4 max |gap-formula| 0.0e+00
+C4 n=5 max |gap-formula| 2.1e-16

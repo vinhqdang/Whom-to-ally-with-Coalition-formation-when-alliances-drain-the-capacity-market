@@ -1,0 +1,3 @@
+three unequal plants, 200 instances: some efficient position stable 1.000; some efficient position unstable 0.000
+  extra cost of the best stable position: max 0.000, cases >0: 0 first None
+  ownership core: instances with no stable split of ownership 0; mean share of unstable splits 0.003; worst gap when one plant owns all 0.0e+00

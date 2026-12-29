@@ -1,0 +1,7 @@
+range formula against the LP: 518 checks, 0 mismatches
+cyclic        one partner only, unstable at f=0: 0.190 | no limit, unstable at some f: 0.0067 | share of the unstable range [0,U) that survives: 0.033
+narrow        one partner only, unstable at f=0: 0.413 | no limit, unstable at some f: 0.0402 | share of the unstable range [0,U) that survives: 0.061
+wide          one partner only, unstable at f=0: 0.440 | no limit, unstable at some f: 0.0480 | share of the unstable range [0,U) that survives: 0.051
+many          one partner only, unstable at f=0: 0.999 | no limit, unstable at some f: 0.7322 | share of the unstable range [0,U) that survives: 0.236
+random stock  one partner only, unstable at f=0: 0.368 | no limit, unstable at some f: 0.0284 | share of the unstable range [0,U) that survives: 0.048
+coalitions may re-place their own stock: owning (10,10,10) unstable: True | owning (9,11,10) stable: True

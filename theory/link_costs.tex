@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\title{Stock positions and the core when sharing links are costly}
+\author{Quang-Vinh Dang\\British University Vietnam, Hung Yen, Vietnam}
+\date{Working note}
+\begin{document}\maketitle
+
+\section{Model}
+Plants $N=\{1,\dots,n\}$ hold stock $J_i\ge0$, total $T$. A missing unit costs $1$. Before demand $D\ge0$ (finite mean) is known, a group may build links at cost $f\ge0$ each.
+After demand is known, goods are shipped free of charge, directly over links. There is no limit on the number of partners, and money can be transferred.
+For $S\subseteq N$ and links $E$ on $S$ let $G_E(J)$ be the expected amount shipped, and
+\[v_J(S)=\max_E\{G_E(J)-f|E|\},\qquad c_J(S)=\sum_{i\in S}\E(D_i-J_i)^+-v_J(S).\]
+Let $C_S(t)=\E(\sum_{i\in S}D_i-t)^+$, convex and nonincreasing. A split $J$ is \emph{stable} if the core of $v_J$ (equivalently, of $c_J$) is nonempty.
+
+\section{Three plants: exactly when is the core empty?}
+Let $v_1\ge v_2\ge v_3$ be the gross gains of the three pairs, $P=v_1+v_2+v_3$, and let $G_2,G_3$ be the largest gross gains with two and three links.
+\begin{theorem}\label{t:int}
+The core is empty iff $L<f<U$, where
+\[U=v_2+v_3-v_1,\qquad L=\max\{2G_2-P,\ \tfrac13(2G_3-P)\}\ge0 .\]
+\end{theorem}
+\begin{proof}
+Singles are worth $0$ and $v(N)\ge v(ij)\ge0$, so the core is nonempty iff $\sum v(ij)\le2v(N)$. If some $v(ij)=0$, the other two sum to at most $2v(N)$, and the core is nonempty.
+Otherwise $\sum v(ij)=P-3f$ and the core is empty iff $P-3f$ exceeds $2(v_1-f)$, $2(G_2-2f)$ and $2(G_3-3f)$, that is, $f<U$ and $f>L$. Conversely $f<U\le v_3$ implies that all three pairs are worth more than $0$.
+$L\ge0$: use half of each pair's shipping plan at the same time. This is feasible with three links, so $G_3\ge P/2$.
+\end{proof}
+If each plant may have only one partner, the same argument without the second and third options gives instability iff $f<U$. Removing the limit removes exactly the range $f\le L$.
+
+\begin{corollary}
+If all pairs gain $v>0$, the core is empty for some $f$ iff $G_2<2v$, i.e.\ iff two links compete for the same goods.
+\end{corollary}
+\begin{proof}$U=v$, and $L<v$ means $G_2<2v$ and $G_3<3v$. Dropping the link that ships least from the best three-link plan gives $G_2\ge\frac23G_3$, so the first condition implies the second.\end{proof}
+
+\section{The symmetric example}
+Each of $n\ge2$ equally likely scenarios has one plant with one spare unit and $n-1$ plants each lacking one unit ($n=3$: demands $(9,11,11)$, $(11,9,11)$, $(11,11,9)$, stock $10$).
+A plant ships its spare unit iff it has a link, so $v(S)=\max_E\{|\{i\in S:\deg_E(i)>0\}|/n-f|E|\}$.
+\begin{proposition}\label{p:parity}
+For $0<f<2/n$ the core is nonempty if $n$ is even and empty if $n\ge3$ is odd. For odd $n$ the least extra money that makes the core conditions satisfiable is $\min\{f/2,\ 1/n-f/2\}$.
+\end{proposition}
+\begin{proof}
+Let $h=1/n-f/2>0$. A cheapest set of links covering $m$ plants is a star forest with at least $\lceil m/2\rceil$ links, so $v(S)=|S|h$ for even $|S|$, and $v(S)=(|S|-1)h+\max\{0,1/n-f\}\le|S|h$ for odd $|S|\ge3$. The payoff $h$ for each plant satisfies all core conditions.
+Averaging the pair conditions shows that at least $nh$ in total is needed. For even $n$, $v(N)=nh$. For odd $n$, $nh-v(N)=h-\max\{0,1/n-f\}=\min\{h,f/2\}>0$.
+\end{proof}
+The shortfall is at most $1/(2n)$ while $v(N)\ge(n-1)h$, so in this example the relative shortfall at $f=1/n$ is $1/(n-1)$: a small-group effect. The coalition problem is an edge cover problem in which a plant may stay uncovered at cost $1/n$, so the parity result is an instance of the known rule that the core of an edge cover game is nonempty iff the linear relaxation has no gap (see \texttt{literature/novelty\_check\_v13.md}). We do not claim it.
+
+\begin{proposition}\label{p:shift}
+Let $n=3$ and $0<f<2/3$. Among all splits of the $30$ units, the least amount that must be moved from $(10,10,10)$ to reach a stable split is $x^*(f)=\min\{\frac32f,\,1-\frac32f\}$. Moving $x^*$ from one plant to another is enough and leaves $v(N)$ unchanged. $(9,11,10)$ is stable for all $f\ge0$.
+\end{proposition}
+\begin{proof}
+Let $J_i=10+a_i$, $\sum a_i=0$, $|a_i|\le1$. Then the pair $\{i,j\}$ with third plant $k$ has gross gain $\frac13(2-|a_i+a_j|)=\frac13(2-|a_k|)$.
+So the pairs sum to at least $2-\frac23m-3f$ with $m=\frac12\sum|a_i|$ the amount moved. Any links ship at most the total spare amount $\frac13\sum(1+a_i)=1$ in expectation, and one link ships at most $\frac23$, so $v(N)\le\max\{0,\frac23-f,1-2f\}$.
+Stability therefore needs $2-\frac23m-3f\le2\max\{\frac23-f,1-2f\}$, i.e.\ $m\ge x^*(f)$. Since $x^*\le\frac12$ and $m<\frac12$ forces $|a_i|\le m<1$, larger shifts are not relevant.
+For $a=(-x,x,0)$, $0\le x\le1$, the pairs gain $\frac23,\frac{2-x}3,\frac{2-x}3$. One link $\{1,2\}$ gives $\frac23-f$, and links $\{1,2\},\{1,3\}$ ship everything: plant 1's spare $1-x$ fits plant 2's need $1-x$, plant 2's spare $1+x$ equals plant 1's need, and plant 3's spare $1$ fits plant 1's need $1+x$. So $v(N)$ is unchanged and, while all pairs are worth more than $0$, the condition is $x\ge x^*(f)$; if one pair is worth $0$ the core is nonempty.
+For $(9,11,10)$, $x=1\ge x^*(f)$ covers $0<f<\frac23$; at $f=0$ the core is nonempty because $L\ge0$, and for $f\ge\frac23$ no pair is worth more than $0$.
+\end{proof}
+\begin{remark}
+For $n=5$, an exact search (mixed-integer programming, eight values of $f$, joint gain not allowed to fall) gives $\frac n2f$ for $f\le\frac1n$ and $\frac{n-1}2(1-\frac n2f)$ for $\frac1n<f<\frac2n$. For $n=3$ the two branches meet at $f=1/n$; for $n=5$ the least shift \emph{jumps} there from about $\frac12$ to about $1$. The jump is caused by the condition on the joint gain: at $f=0.21$ a shift of about $0.53$ is enough if the joint gain may fall slightly. For general odd $n$ this is a conjecture.
+\end{remark}
+
+\section{Who chooses the split? The timing question}
+\begin{theorem}[Groups that place their own stock]\label{t:neutral}
+Let plants own $I$ and let every group, when it signs, be able to re-place the stock it owns free of charge before demand is known, with the same total stock and no outside money; let $\hat c_I(S)$ be its least cost. Consider plans of all plants consisting of a new ownership $J$ and transfers such that (a) no group gains by leaving at signing, and (b) after placing, $\hat c_J$ has a nonempty core that contains the remaining costs.
+Such a plan exists iff $\hat c_I$ has a nonempty core, and then $J=I$ works.
+\end{theorem}
+\begin{proof}
+By (a), the final costs $y$ satisfy $y(N)=\hat c_I(N)$ and $y(S)\le\hat c_I(S)$, so $y$ is in the core of $\hat c_I$. (If the plan costs more than $\hat c_I(N)$, group $N$ gains by leaving it.) Conversely, with $J=I$, a core vector of $\hat c_I$ satisfies (a) and (b).
+\end{proof}
+So, if every group can re-place its own stock at signing, stock placed \emph{by the alliance itself} is useless when the alliance is unstable at signing, and unnecessary when it is stable. In the symmetric example it is useless: for a pair owning $20$ units, re-placing brings nothing, and $\hat c_I$ has an empty core for all $0<f<\frac23$.
+
+The effect survives if the split is set by someone outside the groups before they bargain, for instance a manufacturer that allocates goods to independent dealers. From here on a supplier chooses $J$ with $\sum J_i=T$, and stock then stays in place until demand is known. Call $J$ \emph{cheapest} if it minimises $c_J(N)$.
+
+\begin{theorem}[Linked groups]\label{t:hub}
+If for total $T$ some cheapest plan links all $n$ plants (directly or through others), then giving all stock to one plant is cheapest and stable.
+\end{theorem}
+\begin{proof}
+A plan that links all plants costs at least $C_N(T)+(n-1)f$. With all stock at plant $1$ and links from $1$ to all others, this is attained. Let $y_i=\E D_i$ for $i\ne1$ and $y_1=c_J(N)-\sum_{i\ne1}\E D_i$. A group without $1$ has no stock, so $c_J(S)=y(S)$. A group with $1$ satisfies $c_J(N)\le c_J(S)+\sum_{i\notin S}\E D_i$, which is $y(S)\le c_J(S)$.
+\end{proof}
+Stability of the one-hub split is the usual veto-player argument and holds for every $f$; the condition on links is needed only for its cost. The other plants then get nothing from cooperating.
+
+\begin{proposition}[Low cost and stability can conflict]\label{p:conflict}
+There are three-plant instances in which no cheapest split is stable.
+\end{proposition}
+\begin{proof}
+Six equally likely demands $(3,1,7),(0,3,0),(8,7,3),(4,0,0),(2,2,7),(0,4,8)$, $T=8$, $f=\frac14$. The least cost is $\frac{15}4$, reached only with one link $\{1,2\}$ and stock $(x,4-x,4)$, $0\le x\le4$; one hub costs $\frac{23}6$.
+The pair $\{1,2\}$ costs the same for all $x$, and $C_{13}(x+4)+C_{23}(8-x)$ is convex in $x$, so the sum of the three pair costs with links is largest at $x=0$ or $x=4$. There it is $\frac{89}{12}<\frac{90}{12}=2c_J(N)$, and pair costs without a link requirement are not larger. So the core is empty for every $x$.
+\end{proof}
+The conflict exists even with free shipping. It is rare: none in $37{,}500$ random instances with $3$ to $100$ scenarios (\texttt{link\_cheapest.txt}); the detector does find the example above. In the example stability costs at most $\frac1{12}$, about $2\%$.
+If a cheapest plan has no links, it is stable ($y_i=C_i(J_i)$); if it links everybody, Theorem~\ref{t:hub} applies; so a conflict needs one linked pair and one plant alone.
+Not every cheapest split is stable even when some are: $(10,10,10)$ in the symmetric example is cheapest and unstable.
+
+\begin{theorem}[The equal split is the most fragile among splits that cost no more]\label{t:equal}
+Let $n=3$ and let the total demand of each pair have the same distribution. If the equal split is stable, then so is every split $J$ with $c_J(N)\le c_{\rm eq}(N)$.
+\end{theorem}
+\begin{proof}
+If some pair is worth $0$ at $J$, $J$ is stable (proof of Theorem~\ref{t:int}). Otherwise the pair without $k$ costs $F(T-J_k)+f$ with $F$ the common convex function $C_{ij}$. By Jensen, $\sum_kF(T-J_k)\ge3F(\frac23T)$, and at the equal split each pair costs at most $F(\frac23T)+f$. So
+$\sum c_J(ij)\ge\sum c_{\rm eq}(ij)\ge2c_{\rm eq}(N)\ge2c_J(N)$, which is the condition for a nonempty core.
+\end{proof}
+A split that costs more than the equal one can be unstable while the equal one is stable, so the cost condition is needed.
+
+
+\section{Size of the effect}
+\begin{itemize}
+\item Three identical plants, independent normal demand with mean $10$, stock $10$ each: the core is empty for $f$ between $45\%$ and $100\%$ of the pair gain; with correlation $0.5$ from $37\%$ (\texttt{link\_iid.txt}, simulated).
+\item There, among three tested directions, the smallest shift that gives stability is $0.15$ to $0.50$ standard deviations. For $f$ up to $70\%$ of the pair gain, making one plant a hub also lowers the total cost; above that, the cheapest of the tested shifts raises it by $0.2\%$ (\texttt{link\_placing.txt}).
+\item Three \emph{unequal} plants with 60 scenarios: an equal split is unstable in $1$--$15\%$ of cases depending on $f$, and the cheapest split was never unstable in this sample. Instability at an equal split is thus far less common than for identical plants.
+\end{itemize}
+
+\section{Limits}
+Shipping is free, which is why holding everything in one place is never worse in Theorem~\ref{t:hub}; with shipping costs or local service requirements this fails, and the conflict of Proposition~\ref{p:conflict} may become common. The supplier's own goal and price are not modelled; we assume that it wants low total shortage and link cost. Theorems~\ref{t:int}--\ref{t:equal} are elementary. Instability is not shown to cause a loss: no outcome is predicted when the core is empty.
+\end{document}

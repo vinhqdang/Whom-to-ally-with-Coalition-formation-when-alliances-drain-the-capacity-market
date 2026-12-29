@@ -1,0 +1,8 @@
+least shift n=5 f=0.20/n: 0.1000 a= [-0.1   0.05  0.05 -0.   -0.  ] links ((0, 1), (0, 2), (3, 4)) undecided link sets 0
+least shift n=5 f=0.60/n: 0.3000 a= [-0.3   0.15  0.15 -0.   -0.  ] links ((0, 1), (0, 2), (3, 4)) undecided link sets 0
+least shift n=5 f=1.00/n: 0.5000 a= [-0.5   0.25  0.25 -0.   -0.  ] links ((0, 1), (0, 2), (3, 4)) undecided link sets 0
+least shift n=5 f=1.05/n: 0.9500 a= [ 0.475 -0.475 -0.475  0.475 -0.   ] links ((0, 1), (2, 3)) undecided link sets 0
+least shift n=5 f=1.15/n: 0.8500 a= [-0.425  0.425 -0.425  0.425 -0.   ] links ((0, 1), (2, 3)) undecided link sets 0
+least shift n=5 f=1.25/n: 0.7500 a= [-0.375  0.375 -0.375  0.375 -0.   ] links ((0, 1), (2, 3)) undecided link sets 0
+least shift n=5 f=1.40/n: 0.6000 a= [-0.3  0.3  0.3 -0.3 -0. ] links ((0, 1), (2, 3)) undecided link sets 0
+least shift n=5 f=1.80/n: 0.2000 a= [-0.1  0.1 -0.1  0.1 -0. ] links ((0, 1), (2, 3)) undecided link sets 0
