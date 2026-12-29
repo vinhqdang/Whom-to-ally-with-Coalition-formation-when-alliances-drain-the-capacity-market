@@ -1,0 +1,16 @@
+# Novelty check: bounds on the price of stability
+
+| Statement in `theory/price_of_stability.tex` | Status |
+|---|---|
+| Upper bound H_m for nondecreasing costs | **Known in substance.** Chi-Kin Chau, Khaled Elbassioni, "Quantifying Inefficiency of Fair Cost-Sharing Mechanisms for Sharing Economy", arXiv:1511.05270, IEEE Trans. Control of Network Systems, 10.1109/TCNS.2017.2763747 (main theorems and proofs read). Theorem 2: every partition stable under equal split costs at most H_K times the optimum. Theorem 8: such a partition exists. If no group blocks under equal split, equal split is in the core of each group, so our bound follows. |
+| Weighted greedy step, proportional payments | Close to their Theorems 3 and 9 (proportional split, log K + 2). |
+| Logarithmic lower bound | Different from theirs. Their example is a bad partition for equal split; ours bounds **every** partition with nonempty cores, whatever the cost split. The set system is the standard integrality-gap example for set cover. Not found elsewhere. |
+| Stable iff size <= the size with least average cost; leftovers cause instability | **Known idea**: the "integer problem" in club theory. Suzanne Scotchmer, Myrna Wooders, J. Public Economics 34, 1987, 159-173; Suzanne Scotchmer, "Local public goods and clubs", handbook chapter 29 (both searched by keyword, passages read). They say the core is typically empty and the loss is small in large populations. |
+| 5/4 bound for equal firms, sharp | Not found. No worst-case ratio in the two club papers above (keyword search). |
+| Group stable if coordination cost <= site cost | Not found in this form. Conditions of this type exist for joint ordering (Moshe Dror, Bruce Hartman, "Shipment consolidation: who pays for it and how much?", Management Science 2007, from memory, not read). **Must be read.** |
+| Constant 1+sqrt(5), one site or no site costs | Not found. Chau and Elbassioni name it as open whether specific problems do better than log K (Section IX); they have hotel rooms, taxis and passes, not warehouses. |
+| Metric distances with site costs | Not found for partitions into stable groups. Related: cost of stability of metric facility location for the grand coalition with subsidies; Martin Hoefer, "Strategic cooperation in cost sharing games", IJGT 42(1), 2013, 29-53: (3,3)-approximate strong equilibria for metric facility location. |
+
+Also found, not read: "Optimal coalition structures in supply chains: a cooperative game approach to economic lot-sizing in emerging markets", Operations Management Research, 2026, 10.1007/s12063-026-00616-w (authors TODO). Close application; must be read before submission.
+
+Limits: web search and partial reading. "Not found" is not proof of novelty.
