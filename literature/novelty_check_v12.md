@@ -41,7 +41,7 @@ The question becomes when a pair that was worth forming can protect itself, and 
 
 | Work | Read | What it takes away | What it leaves |
 |---|---|---|---|
-| Xin Fang, Soo-Haeng Cho, "Stability and Endogenous Formation of Inventory Transshipment Networks", *Oper. Res.* 62(6), 1316-1334, 2014, 10.1287/opre.2014.1324 | abstract; full text refused | stock first, sharing network later, stability, endogenous links | firms are not limited to one partner; network forms after demand is known (as described by Carpizo and Hiller); whether stock is used to create stability: TODO, needs full text |
+| Xin Fang, Soo-Haeng Cho, "Stability and Endogenous Formation of Inventory Transshipment Networks", *Oper. Res.* 62(6), 1316-1334, 2014, 10.1287/opre.2014.1324 | main text in full (author version), proofs not checked | stock first, network later; stability depends on residual amounts (Prop. 2, 3: a hub that can cover all others is stable under one sharing rule) | stock is never used to create stability; no one-partner limit; links form after demand is known; see section 5 |
 | Daniel Granot, Greys Sošić, "A Three-Stage Model for a Decentralized Distribution System of Retailers", *Oper. Res.* 51(5), 771-784, 2003, 10.1287/opre.51.5.771.16749; Greys Sošić, *Manage. Sci.* 52(10), 1493-1508, 2006, 10.1287/mnsc.1060.0558 | abstracts | stock chosen before sharing; stability of the sharing group | grand coalition, no single-partner limit |
 | Luiz Carpizo, Timo Hiller, "The Organization of Reserve Capacity", arXiv:2612.24960 (Dec 2026) | introduction, model, main result | **uneven reserves and who links to whom arise together**; names inventory sharing as an application | no side payments, links are one-directional, no single-partner limit, no existence problem of the matching kind |
 | Harold L. Cole, George J. Mailath, Andrew Postlewaite, "Efficient Non-Contractible Investments in Finite Economies", *B.E. J. Theor. Econ.* 1(1), 2001, 10.2202/1534-5963.1005 | abstract | **investment before matching changes outside options and the split** | two sides, so a stable matching always exists |
@@ -58,5 +58,24 @@ The question becomes when a pair that was worth forming can protect itself, and 
 Better than the previous direction: one concrete effect, a clean gap in the stabilisation literature (weights are always given or
 subsidised one by one). Not ready to claim. Before any larger work:
 1. fix the order of events (section 2) and see whether the effect survives at the signing stage;
-2. read Fang and Cho in full;
+2. read Fang and Cho in full (done, section 5);
 3. see what replaces "almost always free" once moving stock is limited, costly or tied to setups.
+
+## 5. Fang and Cho (2014), read in full (main text)
+
+- Order of events: each firm chooses stock alone; demand is seen; links form (section 5 of the paper); goods are shipped. No commitment before demand.
+- Proposition 1: with dual prices, **every given network is stable for every residual demand and supply**. Stability fails only under the
+  marginal-contribution rule. Proposition 4: under that rule only a line network is stable for all amounts.
+- Propositions 2 and 3: sufficient conditions on residual amounts (one plant, or the hub, covers all the others).
+- Section 6 takes up stock choice when links are endogenous, but only asks for a sharing rule that makes the first-best stock an equilibrium
+  (Corollaries 2, 3). It does not ask how stock changes who stays with whom. Future work listed: sequential announcements, repeated
+  interaction, other stability notions. Not stock as a stabiliser.
+
+**What this means for us.**
+1. The gap "stock placed on purpose to keep a pair together" is not taken by this paper.
+2. **It exposes our key assumption.** With money and no limit on group size, sharing by everybody is stable whatever the stock, so our instability
+   comes only from "one partner per plant". That limit needs a real reason (exclusive contracts, qualification cost, antitrust, setup of links);
+   without one a reviewer can answer "let all three share".
+3. "Stability depends on stock amounts" cannot be claimed as new.
+4. Still to read: Behzad Hezarkhani, Wieslaw Kubiak, "Transshipment prices and pair-wise stability in coordinating the decentralized transshipment
+   problem", 2010 conference paper, DOI TODO. Fang and Cho describe it as a two-sided matching between plants with surplus and plants with shortage.
