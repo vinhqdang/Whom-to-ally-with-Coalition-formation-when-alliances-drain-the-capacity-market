@@ -1,0 +1,7 @@
+identical shipping 0.5, 30 scenarios, unit cut in 1: 159 instances, conflict 37.7%, extra cost then mean 4.09%
+identical shipping 0.5, 30 scenarios, unit cut in 2: 80 instances, conflict 35.3%, extra cost then mean 3.75%
+identical shipping 0.5, 30 scenarios, unit cut in 3: 48 instances, conflict 35.4%, extra cost then mean 2.77%
+identical shipping 0.5, 120 scenarios, unit cut in 1: 160 instances, conflict 52.7%, extra cost then mean 3.33%
+similar shipping 0.5, 30 scenarios, unit cut in 1: 160 instances, conflict 5.6%, extra cost then mean 1.56%
+similar shipping 0.5, 120 scenarios, unit cut in 1: 160 instances, conflict 22.0%, extra cost then mean 1.63%
+similar shipping 0.5, 480 scenarios, unit cut in 1: 80 instances, conflict 44.4%, extra cost then mean 2.02%

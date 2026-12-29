@@ -1,0 +1,13 @@
+means differ by +-0%, shipping by +-0%: 120 instances, conflict 57.9%, extra cost then mean 3.16% max 20.45%
+means differ by +-5%, shipping by +-0%: 120 instances, conflict 50.8%, extra cost then mean 2.11% max 29.63%
+means differ by +-10%, shipping by +-0%: 120 instances, conflict 38.8%, extra cost then mean 1.74% max 12.21%
+means differ by +-20%, shipping by +-0%: 120 instances, conflict 12.7%, extra cost then mean 1.63% max 8.85%
+means differ by +-30%, shipping by +-0%: 120 instances, conflict 1.0%, extra cost then mean 2.42% max 9.67%
+means differ by +-50%, shipping by +-0%: 120 instances, conflict 0.0%, extra cost then mean 0.00% max 0.00%
+means differ by +-0%, shipping by +-5%: 120 instances, conflict 45.6%, extra cost then mean 1.83% max 18.37%
+means differ by +-0%, shipping by +-10%: 120 instances, conflict 15.0%, extra cost then mean 1.26% max 6.60%
+means differ by +-0%, shipping by +-20%: 120 instances, conflict 0.2%, extra cost then mean 1.16% max 1.16%
+means differ by +-0%, shipping by +-40%: 120 instances, conflict 0.0%, extra cost then mean 0.00% max 0.00%
+means differ by +-10%, shipping by +-10%: 120 instances, conflict 17.7%, extra cost then mean 1.50% max 19.30%
+means differ by +-20%, shipping by +-20%: 120 instances, conflict 4.0%, extra cost then mean 1.06% max 7.24%
+means differ by +-40%, shipping by +-40%: 120 instances, conflict 0.0%, extra cost then mean 0.00% max 0.00%
