@@ -48,7 +48,7 @@ Sharpness: $K=0$, $F=1$, $n=k$ even, $g$ slightly above $2/(k(k-1))$, so $\varph
 \begin{proof} It is enough to split one group $S$, $|S|=k\ge2$, into stable groups of total cost at most $(1+\sqrt5)\tilde c(S)$. Let $\lambda=(\sqrt5-1)/2$, so that $1-\lambda=\lambda^2$, and $w_i=\lambda/k+(1-\lambda)s_i/s(S)$. Split greedily with $w$ and cost $\tilde c$, but stop as soon as the remainder $R$ has $\varphi(|R|)\le F$ and keep $R$ as one group; it is stable by Proposition \ref{free}.
 Let $R_q$ be the remainder before greedy step $q$, $r=|R_q|$, $\rho=r/k$, $\sigma=s(R_q)/s(S)$, $w=w(R_q)=\lambda\rho+(1-\lambda)\sigma$, and $w_e\ge0$ the final weight. By Lemma \ref{greedy} step $q$ costs at most $w(T_q)\tilde c(R_q)/w$. As $\varphi(r)>F$,
 \[\frac{\tilde c(R_q)}{w}\le\frac{2\varphi(r)}{w}+\frac{K\sqrt{s(S)}\sqrt\sigma}{w}\le\frac2\lambda\varphi(k)+\frac{K\sqrt{s(S)}}{\sqrt{1-\lambda}}\,w^{-1/2},\]
-using $\varphi(r)\le\rho^2\varphi(k)$, $\rho\le1$, $\rho\le w/\lambda$, $\sigma\le w/(1-\lambda)$. As $w^{-1/2}$ is decreasing, $\sum_qw(T_q)w(R_q)^{-1/2}\le\int_{w_e}^1u^{-1/2}du=2-2\sqrt{w_e}$. The final remainder, if not empty, costs at most $F+\varphi(k)w_e/\lambda+K\sqrt{s(S)}\sqrt{w_e/(1-\lambda)}$. The total is at most
+using $\varphi(r)\le\rho^2\varphi(k)$, $\rho\le1$, $\rho\le w/\lambda$, $\sigma\le w/(1-\lambda)$. As $w^{-1/2}$ is decreasing, $\sum_qw(T_q)w(R_q)^{-1/2}\le\int_{w_e}^1u^{-1/2}du=2-2\sqrt{w_e}$. The final remainder, if not empty, costs at most \[F+\varphi(k)\frac{w_e}\lambda+K\sqrt{s(S)}\sqrt{\frac{w_e}{1-\lambda}}.\] The total is at most
 \[F+\frac{2}{\lambda}\varphi(k)+\frac{2}{\sqrt{1-\lambda}}K\sqrt{s(S)}\le\frac2\lambda\tilde c(S)=(1+\sqrt5)\,\tilde c(S).\qedhere\]\end{proof}
 
 \section*{4. Many sites without site cost}

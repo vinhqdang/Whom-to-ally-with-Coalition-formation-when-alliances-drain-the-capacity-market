@@ -97,6 +97,6 @@ def solve(I,tl=60):
         return [memo[c] for c in P]
     bad=set(); obj,P=ip(I,cols,val,bad); free,s0=obj,st(P); s=s0
     while not all(x is True for x in s): bad|={c for c,x in zip(P,s) if x is not True}; obj,P=ip(I,cols,val,bad); s=st(P)
-    alone=sum(I.c((i,)) for i in range(n)); return dict(lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(cols),time_lp=tlp,time=time.time()-t)
+    alone=sum(I.c((i,)) for i in range(n)); return dict(groups=[list(map(int,c)) for c in P],lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(cols),time_lp=tlp,time=time.time()-t)
 if __name__=="__main__":
     n,seed,t,g,f=int(sys.argv[1]),int(sys.argv[2]),*map(float,sys.argv[3:6]); r=solve(Inst.random(n,seed,t,g,f)); print(n,seed,t,g,f,{k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()})

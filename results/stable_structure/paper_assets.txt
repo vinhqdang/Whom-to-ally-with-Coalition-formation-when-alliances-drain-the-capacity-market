@@ -1,0 +1,8 @@
+size grid 414 unstable 19 undecided 0 max extra 1.359 max gap 1.653 gap<.001: 335 gap<1: 410 lp not exact 1 median time 0.2 max 114.4
+sensitivity 360 unstable 23 undecided 0 max extra 4.959 max gap 7.302 gap<.001: 233 gap<1: 341 lp not exact 0 median time 0.4 max 26.9
+both 774 unstable 42 undecided 0 max extra 4.959 max gap 7.302 gap<.001: 568 gap<1: 751 lp not exact 1 median time 0.3 max 114.4
+lemma certifies 141 of 1145 groups; all together cheapest stable in 68
+t {10.0: (12, 4.959), 50.0: (4, 0.382), 200.0: (7, 1.564)}
+g {0.5: (1, 0.109), 2.0: (7, 3.366), 8.0: (11, 4.959), 32.0: (4, 1.564)}
+f {0.0: (4, 0.109), 100.0: (15, 4.959), 400.0: (4, 1.564)}
+figure 1 peak 1.2436 peaks {4: np.float64(1.1666), 10: np.float64(1.2222), 40: np.float64(1.2436)}
