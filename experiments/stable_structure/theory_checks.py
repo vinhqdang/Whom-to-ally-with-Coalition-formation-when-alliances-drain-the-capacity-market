@@ -63,6 +63,14 @@ for k in bad: print(f"{k}: {cnt[k]} cases, {bad[k]} violations")
 print("largest ratios seen:",{k:round(float(v),4) for k,v in top.items()})
 def c1(k,n): g=2/(k*(k-1))*(1+1e-9); return 1+g*n*(n-1)/2
 print("identical, F=1, K=0, n=k*+1:",[(k,round(min(c1(k,i)+c1(k,k-i) for i in range(1,k))/c1(k,k),4)) for k in(4,10,100,1000)],"limit 5/4")
+# equal firms with another concave-like cost V: the bound 5/4 needs the square root
+def other():
+    n=21; V=lambda k:k**.5 if k<=4 else 5.25 if k==21 else (5*k)**.5/2; c=[0]+[3+V(k)+.01432*k*(k-1)/2 for k in range(1,n+1)]; ok=[k for k in range(1,n+1) if all(c[k]/k<=c[t]/t+1e-12 for t in range(1,k))]
+    def dp(s,f):
+        for m in range(1,n+1): f.append(min(c[k]+f[m-k] for k in s if k<=m))
+        return f[n]
+    a=dp(range(1,n+1),[0]); return f"21 equal firms, V not a square root: stable sizes 1..{max(ok)} ({len(ok)}), all together cheapest {abs(a-c[n])<1e-9}, price of stability {dp(ok,[0])/a:.4f}"
+print(other())
 # lower bound example: firms = nonzero 0-1 vectors of length k, site a serves x free if a.x is odd, one more site serves everybody at site cost 2
 k=3; n=7; V=range(1,8); D=np.array([[0 if bin(a&x).count("1")%2 else 99 for a in V]+[0] for x in V]); f=np.r_[np.ones(7),2]; c=table(n,lambda S:(f+D[S].sum(0)).min()); ok=[m>0 and core(c,m) for m in range(1<<n)]
 print("7 firms, 8 sites: cheapest",best(c,n),"cheapest stable",best(c,n,ok)); print(f"{time.time()-t0:.0f}s")

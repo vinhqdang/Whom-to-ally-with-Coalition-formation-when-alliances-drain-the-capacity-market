@@ -8,5 +8,6 @@ D one site ratio<=1+sqrt5: 1000 cases, 0 violations
 E no site cost ratio<=1+sqrt5: 1000 cases, 0 violations
 largest ratios seen: {'A': 1.6891, 'C': 1.2416, 'D': 1.3084, 'Dopt': 1.1884, 'E': 1.2907}
 identical, F=1, K=0, n=k*+1: [(4, 1.1667), (10, 1.2222), (100, 1.2475), (1000, 1.2497)] limit 5/4
+21 equal firms, V not a square root: stable sizes 1..20 (20), all together cheapest True, price of stability 1.3008
 7 firms, 8 sites: cheapest 2.0 cheapest stable 3.0
-54s
+59s
