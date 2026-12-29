@@ -1,0 +1,3 @@
+narrow: unstable 624; rescued at some c 0.176; rescued at c=0 0.000; ratio>=3/4 (necessary) 0.548; violations 0
+random: unstable 611; rescued at some c 0.257; rescued at c=0 0.056; ratio>=3/4 (necessary) 0.653; violations 0
+scarce: unstable 387; rescued at some c 0.315; rescued at c=0 0.212; ratio>=3/4 (necessary) 0.589; violations 0

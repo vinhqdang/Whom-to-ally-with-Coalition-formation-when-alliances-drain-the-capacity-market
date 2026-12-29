@@ -1,0 +1,6 @@
+equal plants, closed form, largest error: 7.6e-16
+rich example: gains [2.0, 2.0, 2.0] least move [inf, 4.0, 4.0]
+equal example: gains [0.6667, 0.6667, 0.6667] least move [1.0, 1.0, 1.0]
+narrow {'draws': 1600, 'unstable': 624, 'all_prot': 624, 'one_not': 0, 'none_real': 0, 'mid': 624, 'bad': np.int64(0)} median c_hat/c_max 0.10 | real protected alliance at some c with floor theta .1/.25/.5/.75: [0.902 0.814 0.577 0.276]
+random {'draws': 1600, 'unstable': 611, 'all_prot': 395, 'one_not': 216, 'none_real': 0, 'mid': 395, 'bad': np.int64(0)} median c_hat/c_max 0.06 | real protected alliance at some c with floor theta .1/.25/.5/.75: [0.951 0.881 0.697 0.37 ]
+scarce {'draws': 1600, 'unstable': 387, 'all_prot': 77, 'one_not': 310, 'none_real': 38, 'mid': 77, 'bad': np.int64(0)} median c_hat/c_max 0.10 | real protected alliance at some c with floor theta .1/.25/.5/.75: [0.819 0.793 0.69  0.388]

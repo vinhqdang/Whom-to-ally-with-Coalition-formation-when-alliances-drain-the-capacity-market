@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}{Proposition}\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{assumption}{Assumption}\newtheorem{example}{Example}\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb{E}}
+\title{Protecting an alliance by placing stock: three plants}
+\author{Quang-Vinh Dang\\British University Vietnam, Hung Yen, Vietnam}
+\date{Working note}
+\begin{document}\maketitle
+
+\section{Model}
+Three plants $N=\{1,2,3\}$ hold stock $I_i\ge 0$ of one product. Demand $D=(D_1,D_2,D_3)\ge 0$ has finite mean and any joint law.
+A missing unit costs $1$. For $T\subseteq N$ let $C_T(z)=\E(\sum_{i\in T}D_i-z)^+$, a convex, nonincreasing function of $z$.
+A plant has at most one partner. Partners share stock freely once demand is known, and may pay each other.
+
+\emph{Order of events.}
+\begin{enumerate}
+\item \textbf{Signing.} One pair $\{i,j\}$ signs; the third plant $k$ stays alone.
+\item \textbf{Placing.} The pair moves $t$ units from $i$ to $j$ ($-I_j\le t\le I_i$; negative $t$ means the other direction) at cost $c|t|$, $c\ge 0$. Payments between $i$ and $j$ are possible at this time. The stock of $k$ does not change.
+\item \textbf{Poaching.} Either partner may leave for $k$.
+\item Demand is seen, partners share, shortages are paid.
+\end{enumerate}
+
+\emph{Values.} At a stock vector $J$ the gain of a pair is
+$v_{ij}(J)=C_i(J_i)+C_j(J_j)-C_{ij}(J_i+J_j)\ge 0$. Write $v_{ij}=v_{ij}(I)$ for the gain at the initial stock.
+
+\emph{Protection.} After placing $t$, giving stock $J=I(t)$, the pair $\{i,j\}$ is \emph{protected} if there are $u_i,u_j\ge 0$ with $u_i+u_j=v_{ij}(J)$,
+$u_i\ge v_{ik}(J)$ and $u_j\ge v_{jk}(J)$: plant $k$, who gets $0$ alone, cannot offer either partner more.
+
+\begin{assumption}\label{a:break}
+A pair that is not protected at the poaching stage brings its members no gain, and members foresee this when they sign.
+\end{assumption}
+This assumption drives Theorems~\ref{t:free} and~\ref{t:cost}. It is not what the poaching stage itself suggests, since a member who leaves for $k$ earns something. Section~\ref{s:floor} replaces it, and the results become much weaker.
+
+\emph{Net worth.} Let $\Delta_{ij}(t)=v_{ij}(I(t))-v_{ik}(I(t))-v_{jk}(I(t))$, $P_{ij}=\{t:\Delta_{ij}(t)\ge 0\}$,
+$\tau_{ij}=\min\{|t|:t\in P_{ij}\}$, and $\tau_{ij}=\infty$ if $P_{ij}=\emptyset$. The worth of signing is
+\[W_{ij}(c)=\max\{0,\;v_{ij}-c\,\tau_{ij}\},\qquad W_{ij}=0\text{ if }\tau_{ij}=\infty .\]
+The joint cost of the pair after sharing is $C_{ij}(I_i+I_j)$, whatever $t$ is; so $v_{ij}$, measured against standing alone at the \emph{initial} stock, is not changed by placing.
+
+\emph{Stability at signing.} The pair $\{i,j\}$ is stable at signing if there are $w_i,w_j\ge0$ with $w_i+w_j=W_{ij}$, $w_i\ge W_{ik}$, $w_j\ge W_{jk}$.
+It is a \emph{real} alliance if $W_{ij}>0$. A pair with $W_{ij}=0$ can be stable only in an empty sense, so only real alliances matter. The game is \emph{statically unstable} if no pair is stable when placing is impossible and the $v_{ij}$ are used in place of $W_{ij}$; this benchmark has no poaching stage, so Assumption~\ref{a:break} plays no part in it.
+
+\section{When can a pair protect itself?}
+\begin{lemma}\label{l:margin}
+(i) $\{i,j\}$ is protected at $t$ iff $\Delta_{ij}(t)\ge0$; it is stable at signing iff $W_{ij}\ge W_{ik}+W_{jk}$.
+(ii) With $S=I_i+I_j$,
+\[\Delta_{ij}(t)=C_{ik}(I_i-t+I_k)+C_{jk}(I_j+t+I_k)-C_{ij}(S)-2C_k(I_k),\]
+which is convex in $t$. (iii) $P_{ij}\ne\emptyset$ iff $\max\{\Delta_{ij}(-I_j),\Delta_{ij}(I_i)\}\ge0$. If $\Delta_{ij}(0)<0$, then $P_{ij}$ is the union of at most two intervals, each containing an end of $[-I_j,I_i]$, and $\tau_{ij}>0$.
+\end{lemma}
+\begin{proof}
+(i) Adding the two inequalities gives necessity. If $\Delta_{ij}(t)\ge0$ take $u_i=v_{ik}(J)$ and $u_j=v_{ij}(J)-v_{ik}(J)\ge v_{jk}(J)\ge0$. The signing stage is the same with $W$.
+(ii) Insert the definitions; the terms $C_i,C_j$ cancel. $C_{ik}$ and $C_{jk}$ are convex and their arguments are affine in $t$.
+(iii) A convex function on an interval is largest at an end, and $\{\Delta_{ij}<0\}$ is an interval. If it contains $0$, continuity gives $\tau_{ij}>0$; the set $P_{ij}$ is closed, so the minimum exists.
+\end{proof}
+
+\begin{proposition}[Rich outsider]\label{p:rich}
+If $C_{ik}(I_k)=C_{jk}(I_k)=0$ and $C_{ij}(I_i+I_j)>0$, then $\{i,j\}$ cannot be protected by any placing.
+\end{proposition}
+\begin{proof} $C_{ik},C_{jk}$ are nonincreasing and nonnegative, so they vanish at all arguments $\ge I_k$; also $0\le C_k(I_k)\le C_{ik}(I_k)=0$. Hence $\Delta_{ij}(t)=-C_{ij}(I_i+I_j)<0$ for all $t$.\end{proof}
+
+\begin{proposition}[Equal plants, on-off demand]\label{p:sym}
+Let $D_i\in\{0,1\}$ be independent with $\Pr(D_i=1)=p\in(0,1)$ and $I_i=m\in(0,1)$ for all $i$. A pair can be protected iff $m\ge\frac12$. The best margin is
+\[\max_t\Delta(t)=\begin{cases}-2p(1-p)\,m,& m\le\frac13,\\ -2p(1-p)(1-2m),&\frac13\le m\le\frac12,\\ 0,&\frac12\le m\le\frac23,\\ p^2(3m-2),&\frac23\le m<1.\end{cases}\]
+\end{proposition}
+\begin{proof} Both ends give $\Delta=C^{(2)}(m)+C^{(2)}(3m)-C^{(2)}(2m)-2C^{(1)}(m)$ with $C^{(1)}(z)=p(1-z)^+$ and $C^{(2)}(z)=p^2(2-z)^++2p(1-p)(1-z)^+$. Insert the four ranges of $m$. By Lemma~\ref{l:margin}(iii) the ends are enough.\end{proof}
+So equal plants can protect a pair exactly when the pooled stock of two plants, $2m$, covers one full demand. If stock is scarcer, no placing helps.
+
+\section{What remains at the signing stage?}
+\begin{proposition}[Placing never hurts]\label{p:never}
+If $\{i,j\}$ is stable without placing, it is stable at signing for every $c\ge0$.
+\end{proposition}
+\begin{proof} Then $\Delta_{ij}(0)\ge0$, so $\tau_{ij}=0$ and $W_{ij}=v_{ij}\ge v_{ik}+v_{jk}\ge W_{ik}+W_{jk}$.\end{proof}
+
+\begin{theorem}[Free placing]\label{t:free}
+Let the game be statically unstable and $c=0$. A pair stable at signing exists iff at least one of the three pairs cannot be protected. It is a real alliance if at least one other pair can be protected.
+\end{theorem}
+\begin{proof} Static instability means $v_{ij}<v_{ik}+v_{jk}$ for each pair; hence all three $v$ are positive (if $v_{ij}=0$, the two other inequalities contradict each other). If all pairs can be protected, $W=v$ and no pair is stable. If $W_{ij}=0$ for some pair, let $W_{ik}\ge W_{jk}$ without loss of generality; then $W_{ik}\ge W_{jk}+W_{ij}$, so $\{i,k\}$ is stable, and $W_{ik}>0$ if one of the two can be protected.\end{proof}
+If no pair can be protected, all $W=0$ and stability is empty. With free placing, a real alliance needs a rival pair that \emph{cannot} protect itself.
+
+\begin{theorem}[Costly placing]\label{t:cost}
+Let the game be statically unstable and let all three pairs be protectable. Then $0<\tau_{ij}<\infty$. Let $c_{ij}=v_{ij}/\tau_{ij}$, $\bar c=\max c_{ij}$ and
+\[\hat c=\min\Big\{\frac{v_{ik}+v_{jk}-v_{ij}}{\tau_{ik}+\tau_{jk}-\tau_{ij}}\;:\;\tau_{ik}+\tau_{jk}>\tau_{ij}\Big\}.\]
+Then $0<\hat c\le\min c_{ij}$ and
+\begin{enumerate}
+\item for $c<\hat c$ no pair is stable at signing;
+\item for $\hat c\le c<\bar c$ a real alliance is stable at signing;
+\item for $c\ge\bar c$ no alliance is worth signing.
+\end{enumerate}
+The middle range is nonempty unless $c_{12}=c_{13}=c_{23}$.
+\end{theorem}
+\begin{proof}
+The set defining $\hat c$ is nonempty, because the three denominators add up to $\tau_{12}+\tau_{13}+\tau_{23}>0$. Static instability gives $\Delta_{ij}(0)<0$ for all pairs, so $\tau_{ij}>0$ by Lemma~\ref{l:margin}. Let $\underline c=\min c_{ij}$. On $[0,\underline c]$ all $W_{ij}=v_{ij}-c\tau_{ij}$, and
+$g_{ij}(c)=W_{ik}+W_{jk}-W_{ij}=(v_{ik}+v_{jk}-v_{ij})-c(\tau_{ik}+\tau_{jk}-\tau_{ij})$ is affine with $g_{ij}(0)>0$. No pair is stable iff all $g_{ij}(c)>0$.
+At $c=\underline c$ some $W_{ij}=0$, so $g_{ik}(\underline c)=W_{jk}-W_{ik}$ and $g_{jk}(\underline c)=W_{ik}-W_{jk}$, and one of them is $\le0$. An affine function that is positive at $0$ and $\le 0$ at $\underline c$ has a negative slope, so its zero is among the ratios defining $\hat c$; hence $0<\hat c\le\underline c$, all $g>0$ on $[0,\hat c)$, and at least one $g\le0$ on $[\hat c,\underline c]$, because the affine function that reaches zero first stays nonpositive afterwards. This proves 1, and 2 up to $\underline c$: there the stable pair satisfies $W_{ij}\ge W_{ik}+W_{jk}$, and it is real because $c<\bar c$ makes some $W$ positive and the stable pair has the largest $W$.
+For $c\in[\underline c,\bar c)$ one $W$ is zero and one is positive; the pair with the largest $W$ is stable as in Theorem~\ref{t:free}. For $c\ge\bar c$ all $W=0$.
+Finally $\hat c\le\underline c\le\bar c$, so $\hat c<\bar c$ unless the three $c_{ij}$ coincide.
+\end{proof}
+If the three $c_{ij}$ coincide, then $W_{ij}(c)=(1-c/\bar c)\,v_{ij}$ and there is no stable real alliance at any $c$; this covers three identical plants.
+
+\begin{corollary}[Friction helps]
+Under the conditions of Theorem~\ref{t:cost} with $c_{ij}$ not all equal, there is no stable real alliance when placing stock is free, there is one when it is moderately costly, and none when it is very costly. This speaks of existence only: no payoff is defined for a game without a stable pair, so it is not a welfare statement.
+\end{corollary}
+
+\section{Who pays, and who becomes dependent?}
+Let $i$ ship $t>0$ units to $j$, let $J$ be the new stock, and let $u$ be a protecting split. Plant $i$ standing alone now costs $C_i(I_i-t)\ge C_i(I_i)$.
+\begin{proposition}\label{p:pay}
+Let $w_i+w_j=v_{ij}-ct$ be the agreed split of the net worth, with the shipping cost paid by $j$. The payment from $j$ to $i$ at the placing stage is
+\[m=w_i-u_i+\big(C_i(I_i-t)-C_i(I_i)\big).\]
+Any $w$ can be reached. If the payment is promised but not made at once, $i$'s position at the poaching stage is worse than before signing by $C_i(I_i-t)-C_i(I_i)-u_i$, when this is positive.
+\end{proposition}
+\begin{proof} The final cost of $i$ is $C_i(I_i-t)-u_i-m$ and must equal $C_i(I_i)-w_i$. For $j$: its final cost is $C_j(I_j+t)-u_j+m+ct$; adding, and using $C_i(J_i)+C_j(J_j)-v_{ij}(J)=C_{ij}(S)$, gives $C_{ij}(S)+ct=C_i(I_i)+C_j(I_j)-w_i-w_j$.\end{proof}
+The sender buys protection for both by making itself weaker outside the pair, so if payments cannot be enforced later, it will want to be paid when the stock leaves. Enforcement is not modelled.
+
+\section{Examples}
+\begin{example}[The rich plant wins]\label{e:rich}
+\emph{(Depends on Assumption~\ref{a:break}; see Section~\ref{s:floor}.)} Four equally likely demands $(14,4,0),(4,14,0),(14,14,0),(4,4,0)$, stock $(10,10,40)$. Here $v_{12}=v_{13}=v_{23}=2$: statically unstable. By Proposition~\ref{p:rich} pair $\{1,2\}$ cannot be protected. Pairs $\{1,3\}$ and $\{2,3\}$ can. By Theorem~\ref{t:free} plant 3 signs with 1 or 2 when $c=0$; since 1 and 2 compete for it, plant 3 gets the whole gain $2$.
+\end{example}
+\begin{example}[Three equal plants]
+Stock $10$ each and equally likely demands $(9,11,11),(11,9,11),(11,11,9)$: $v=\frac23$ for each pair. Moving one unit protects any pair, but no real alliance is stable at signing for any $c$ by the remark after Theorem~\ref{t:cost}.
+\end{example}
+
+\section{Replacing Assumption~\ref{a:break}}\label{s:floor}
+Let an unprotected pair bring its members $\varphi_{ij}\ge0$ in total, so that $W_{ij}=\max\{\varphi_{ij},v_{ij}-c\tau_{ij}\}$. A natural choice is that, once the pair breaks, each of the three pairs ends up together with probability $\frac13$ and shares its initial gain equally:
+\begin{equation}\label{e:phi}\varphi_{ij}=\tfrac13\big(v_{ij}+\tfrac12v_{ik}+\tfrac12v_{jk}\big).\end{equation}
+\begin{proposition}[Only nearly stable games can be rescued]\label{p:near}
+Let the game be statically unstable and let \eqref{e:phi} hold. If for some $c\ge0$ a pair $\{i,j\}$ that protects itself is stable at signing, then
+\[\tfrac34\,(v_{ik}+v_{jk})\;\le\;v_{ij}\;<\;v_{ik}+v_{jk}.\]
+\end{proposition}
+\begin{proof} The right side is static instability. For the left, $v_{ij}\ge W_{ij}\ge W_{ik}+W_{jk}\ge\varphi_{ik}+\varphi_{jk}=\frac13v_{ij}+\frac12(v_{ik}+v_{jk})$.\end{proof}
+So three pairs of equal value ($v_{ij}$ is half of the others' sum) can never be rescued, and Example~\ref{e:rich} fails: there $v=(2,2,2)$ and no protected pair is stable at any $c$. Theorem~\ref{t:free} does not survive, and the costs $c$ that work need not form an interval.
+On random data placing stock rescues between 18\% and 32\% of the statically unstable games at some $c$ (\texttt{results/stock\_stability/random\_break.txt}), against 100\% of the protectable ones under Assumption~\ref{a:break}.
+
+\section{What is not covered}
+One product, one demand period, no setups, no capacity, three plants. The outsider does not react by moving its own stock, and a deviating pair cannot place stock at the poaching stage. Placing has no operating value here: it only makes the partners less useful to the outsider, so it is a pure commitment device; by convexity it works best at the extremes. Sharing after demand is free while placing before it costs $c$. With four or more plants the outsiders may be paired themselves, and the worth of signing a pair then depends on who else has signed.
+\end{document}
