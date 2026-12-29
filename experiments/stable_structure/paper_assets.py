@@ -5,24 +5,33 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0,"experiments/stable_structure")
 R="results/stable_structure/"; load=lambda p:[json.loads(l) for l in open(R+p)]
 plt.rcParams.update({"font.family":"serif","font.size":9,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
-gap=lambda d:max(0,100*(d["stable"]/d["lp"]-1)); extra=lambda d:max(0,100*(d["stable"]/d["cheapest_found"]-1)); a=lambda f,L:np.array([f(d) for d in L],float)
-A=load("inventory_small.jsonl")+load("inventory_large.jsonl"); G=collections.defaultdict(list)
-for d in A: G[d["key"][0]].append(d)
-rows=[]
+gap=lambda d:max(0,100*(d["stable"]/d["lp"]-1)); extra=lambda d:100*(d["stable"]/d["cheapest_found"]-1); a=lambda f,L:np.array([f(d) for d in L],float); T={}
+X,S=load("exact.jsonl"),load("inventory_sensitivity.jsonl"); A=load("inventory_small.jsonl")+load("inventory_large.jsonl"); G=collections.defaultdict(list)
+assert len(X)==len(S)==360 and len(A)==414
+for d in A+S: G[d["key"][0] if len(d["key"])==4 else "B"].append(d); assert d["stable"]>=d["cheapest_found"]*(1-1e-9)>=d["lp"]*(1-2e-6) and d["undecided"]==0
+for d in X: assert d["cg_lp"]*(1-1e-6)<=d["cheapest"]<=d["stable"] and d["cg_cheapest"]>=d["cheapest"]*(1-1e-7) and d["cg_stable"]>=d["stable"]*(1-1e-7)
+un=lambda L:sum(d["cheapest_found_unstable"]>0 for d in L); rows=[]; B=G.pop("B")
 for n,L in sorted(G.items()):
-    t=a(lambda d:d["time"],L); rows.append(f"{n} & {len(L)} & {int(sum(d['cheapest_found_unstable']>0 for d in L))} & {a(extra,L).max():.2f} & {np.median(a(gap,L)):.2f} & {a(gap,L).max():.2f} & {np.median(a(lambda d:100*(1-d['stable']/d['alone']),L)):.0f} & {np.median(a(lambda d:100*(1-d['stable']/d['together']),L)):.0f} & {np.median(a(lambda d:d['sizes'][0],L)):.0f} & {np.median(t):.1f} & {t.max():.1f} \\\\")
+    t=a(lambda d:d["time"],L); rows.append(f"{n} & {len(L)} & {un(L)} & {a(extra,L).max():.2f} & {np.median(a(gap,L)):.2f} & {a(gap,L).max():.2f} & {np.median(a(lambda d:100*(1-d['stable']/d['alone']),L)):.0f} & {np.median(a(lambda d:100*(1-d['stable']/d['together']),L)):.0f} & {np.median(a(lambda d:d['sizes'][0],L)):.0f} & {np.median(t):.1f} & {t.max():.1f} \\\\")
+T.update(Cmed=f"{np.median(t):.0f}",Cmax=f"{t.max():.0f}",Cgap=f"{a(gap,A).max():.2f}"); lpcut=sum(not d["lp_exact"] for d in A); cut=sum(d["search_cut"] for d in A)
+T["Ccut"]=(f" In {lpcut} game{'s' if lpcut>1 else ''} the linear program reached its time limit; the bound is valid." if lpcut else "")+(f" In {cut} game{'s' if cut>1 else ''} the search of Steps 3 to 5 reached its time limit." if cut else "")
 open("paper/tab/size.tex","w").write("\n".join(rows)+"\n")
-S=load("inventory_sensitivity.jsonl"); ts,gs,fs=(sorted({d["key"][i] for d in S}) for i in(2,3,4)); rows=[]
-for t in ts:
-    for g in gs:
-        c=[]
-        for f in fs:
-            L=[d for d in S if d["key"][2:]==[t,g,f]]; assert len(L)==10; c.append(f"{sum(d['cheapest_found_unstable']>0 for d in L)} & {a(extra,L).max():.2f} & {a(gap,L).max():.2f} & {np.median(a(lambda d:d['sizes'][0],L)):.0f}")
-        rows.append(f"{t:g} & {g:g} & "+" & ".join(c)+r" \\"+(r"\addlinespace" if g==gs[-1] and t!=ts[-1] else ""))
-open("paper/tab/sens.tex","w").write("\n".join(rows)+"\n")
-for name,L in(("size grid",A),("sensitivity",S),("both",A+S)): print(name,len(L),"unstable",sum(d["cheapest_found_unstable"]>0 for d in L),"undecided",sum(d["undecided"]>0 for d in L),"max extra %.3f"%a(extra,L).max(),"max gap %.3f"%a(gap,L).max(),"gap<.001:",int((a(gap,L)<1e-3).sum()),"gap<1:",int((a(gap,L)<1).sum()),"lp not exact",sum(not d["lp_exact"] for d in L),"median time %.1f max %.1f"%(np.median(a(lambda d:d["time"],L)),a(lambda d:d["time"],L).max()))
-print("lemma certifies",sum(d["certified"] for d in S),"of",sum(d["pairs_or_more"] for d in S),"groups; all together cheapest stable in",sum(len(d["sizes"])==1 for d in S))
-for k,v in(("t",2),("g",3),("f",4)): print(k,{x:(sum(d["cheapest_found_unstable"]>0 for d in S if d["key"][v]==x),round(max(extra(d) for d in S if d["key"][v]==x),3)) for x in sorted({d["key"][v] for d in S})})
+ts,gs,fs=(sorted({d["key"][i] for d in S}) for i in(2,3,4))
+def table(name,L,cell):
+    rows=[]
+    for t in ts:
+        for g in gs:
+            c=[]
+            for f in fs: Q=[d for d in L if d["key"][2:]==[t,g,f]]; assert len(Q)==10; c.append(cell(Q))
+            rows.append(f"{t:g} & {g:g} & "+" & ".join(c)+r" \\"+(r"\addlinespace" if g==gs[-1] and t!=ts[-1] else ""))
+    open(f"paper/tab/{name}.tex","w").write("\n".join(rows)+"\n")
+pos_=lambda d:d["stable"]/d["cheapest"]; hit=lambda k,d:d["cg_"+k]<=d[k]*(1+1e-6)
+table("sens",S,lambda Q:f"{un(Q)} & {a(extra,Q).max():.2f} & {a(gap,Q).max():.2f}"); table("exact",X,lambda Q:f"{sum(d['unstable_groups']>0 for d in Q)} & {a(pos_,Q).max():.3f}")
+P=[d for d in X if d["unstable_groups"]]; assert all(pos_(d)>1+1e-7 for d in P) and all(pos_(d)<1+1e-7 for d in X if not d["unstable_groups"])
+T.update(Xpos=len(P),Xmax=f"{max(map(pos_,P)):.3f}",Xmed=f"{np.median([pos_(d) for d in P]):.3f}",Xg8=sum(d["key"][3]==8 for d in P),Xall=sum(d["sizes_cheapest"]==[14] for d in P),Xfree=sum(hit("cheapest",d) for d in X),Xstab=sum(hit("stable",d) for d in X),Xbind=sum(hit("stable",d) for d in P),Xerr=f"{max(100*(d['cg_stable']/d['stable']-1) for d in X):.2f}",Xlpgap=f"{max(100*(d['stable']/d['cg_lp']-1) for d in X):.1f}")
+C=[d for d in S if d["key"][3:]==[8,400]]; T.update(Bpos=un(S),Bprem=f"{a(extra,S).max():.2f}",Bgap=f"{a(gap,S).max():.2f}",Bsmall=int((a(gap,S)<1).sum()),Bcell=un([d for d in C if d["key"][2]<200]),Bcert=sum(d["certified"] for d in S),Bgroups=sum(d["pairs_or_more"] for d in S)); T["Bpl"]="" if T["Bcell"]==1 else "s"
+json.dump(T,open("paper/tab/numbers.json","w"),indent=0); print(T); print("largest exact values",sorted(((round(pos_(d),4),d["key"]) for d in P),reverse=True)[:5])
+print("time of the exact method: median %.2f max %.1f"%(np.median([d["time"] for d in X]),max(d["time"] for d in X))); print("set C unstable",un(A),"set B largest group",np.median(a(lambda d:d["sizes"][0],S)))
 # figure 1: equal firms, one site, no safety stock
 def pos(n,q):
     g=2*q/(n*(n-1)); c=[0]+[1+g*k*(k-1)/2 for k in range(1,n+1)]; ok=[k for k in range(1,n+1) if k==1 or g*k*(k-1)/2<=1+1e-12]

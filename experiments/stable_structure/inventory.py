@@ -56,12 +56,22 @@ def lp(I,tl=60,stop=None,smooth=.7):
             for v,c in sorted(((I.c(c)-pi[list(c)].sum(),c) for c in {c for _,c in o}))[:3*n]:
                 if v<-1e-7 and c not in S: S.add(c); cols.append(c); val.append(I.c(c)); new+=1
             if new: break
-        if not new or r.fun-bound<1e-7*abs(r.fun): return dict(lp=r.fun,exact=bool(r.fun-bound<1e-6*abs(r.fun)),pi=pi,cols=cols,val=val,rounds=it,bound=bound)
+        if not new or r.fun-bound<1e-7*abs(r.fun): return dict(lp=r.fun,exact=bool(r.fun-bound<1e-6*abs(r.fun)),pi=pi,cols=cols,val=val,rounds=it,bound=bound,x=r.x)
         if time.time()-t>tl: return dict(lp=r.fun,exact=False,pi=pi,cols=cols,val=val,rounds=it,bound=bound)
-def stable(I,c,tl=20):
+def stable(I,c,tl=20,split=None):
     """True: core nonempty (up to one millionth of the cost); False: a fractional split of c is strictly cheaper, so the core is empty; None: undecided"""
     if len(c)==1: return True
-    v=I.c(c); r=lp(I.sub(c),tl,stop=v*(1-1e-6)); return False if r["lp"]<v*(1-1e-6)-1e-6 else True if r["bound"]>=v*(1-2e-6) else None
+    v=I.c(c); r=lp(I.sub(c),tl)
+    if r["lp"]>=v*(1-1e-6)-1e-6: return True if r["bound"]>=v*(1-2e-6) else None
+    if split is not None and "x" in r: L=list(c); split[c]=[(w,tuple(L[i] for i in q)) for w,q in zip(r["x"],r["cols"]) if w>1e-9]
+    return False
+def transfer(I,c,y,b):
+    """y: fractional split of c that is cheaper than c.  Exchanging firms one for one gives a fractional split of b, |b|=|c|; if it is cheaper than b, the core of b is empty as well"""
+    o=sorted(set(c)-set(b),key=lambda i:I.s[i]); m=dict(zip(o,sorted(set(b)-set(c),key=lambda i:I.s[i]))); v=I.c(b); z=0.
+    for w,q in y:
+        z+=w*I.c([m.get(i,i) for i in q])
+        if z>=v*(1-2e-6)-1e-6: return False
+    return True
 def milp_pool(cols,val,n,hi,tl):
     r=milp(val,constraints=LinearConstraint(mat(cols,n),1,hi),integrality=np.ones(len(cols)),bounds=Bounds(0,1),options=dict(time_limit=tl,mip_rel_gap=1e-7)); return None if r.x is None else [cols[i] for i in np.flatnonzero(r.x>.5)]
 def trim(I,P):
@@ -75,28 +85,79 @@ def trim(I,P):
                 if c is not k: c.discard(i)
         P=[c for c in P if c]
     return [tuple(sorted(c)) for c in P]
-def ip(I,cols,val,bad,tl=15):
-    """cheapest partition found from the pool without the groups in bad: a cover is trimmed, its groups join the pool, then the partition problem is solved"""
-    n=I.n; S=set(cols); g=[i for i,c in enumerate(cols) if c not in bad]; C=milp_pool([cols[i] for i in g],[val[i] for i in g],n,n,tl); best=[(i,) for i in range(n)]
-    if C is not None:
-        T=trim(I,C)
-        for c in T:
-            if c not in S: S.add(c); cols.append(c); val.append(I.c(c))
-        if not set(T)&bad: best=T
-    g=[i for i,c in enumerate(cols) if c not in bad]; Q=milp_pool([cols[i] for i in g],[val[i] for i in g],n,1,tl); f=lambda P:sum(I.c(c) for c in P)
-    if Q is not None and f(Q)<f(best): best=Q
-    return f(best),best
-def solve(I,tl=60):
-    t=time.time(); r=lp(I,tl); cols,val=r["cols"],r["val"]; S=set(cols); n=I.n; tlp=time.time()-t; memo={}
-    for z in(.002,.01):                                                                       # more columns near the optimum: price with slightly raised duals
-        for v,c in price(I,r["pi"]*(1+z),keep=2)[1]:
-            if c not in S and I.c(c)-r["pi"][list(c)].sum()<.02*r["lp"]: S.add(c); cols.append(c); val.append(I.c(c))
-    def st(P):
-        for c in P:
-            if c not in memo: memo[c]=stable(I,c)
-        return [memo[c] for c in P]
-    bad=set(); obj,P=ip(I,cols,val,bad); free,s0=obj,st(P); s=s0
-    while not all(x is True for x in s): bad|={c for c,x in zip(P,s) if x is not True}; obj,P=ip(I,cols,val,bad); s=st(P)
-    alone=sum(I.c((i,)) for i in range(n)); return dict(groups=[list(map(int,c)) for c in P],lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(cols),time_lp=tlp,time=time.time()-t)
+def grid(I,pi):
+    """for every site and size the set of least reduced cost, whatever its sign"""
+    out=set(); a,b=np.triu_indices(I.n,1); ds=I.s[a]-I.s[b]
+    for j in range(I.m):
+        y=I.d[:,j]-pi
+        with np.errstate(divide="ignore",invalid="ignore"): th=(y[b]-y[a])/ds
+        w=np.flatnonzero(np.isfinite(th)&(th>0)); w=w[np.argsort(th[w])]; v,S,_=sweep(y,I.s,I.f[j],I.K,I.phi,a[w],b[w],th[w])
+        for k in range(1,I.n+1): out.add(tuple(sorted(S[k,:k].tolist())))
+    return out
+class Pool:
+    """groups that can still be part of a better partition: a partition with S costs at least base + reduced cost of S"""
+    def __init__(p,I,pi,lowest): p.I,p.pi,p.base,p.D=I,pi,pi.sum()+(I.n-1)*min(lowest,0),{}
+    def add(p,C):
+        for c in C:
+            if c and c not in p.D: v=p.I.c(c); p.D[c]=(v,v-p.pi[list(c)].sum())
+    def best(p,bad,ub,tl,only=None):
+        """cheapest partition of the pool that costs less than ub, or None"""
+        eps=1e-7*abs(ub); C=[c for c,(v,q) in p.D.items() if c not in bad and p.base+q<ub-eps and (only is None or c in only)]
+        if len({i for c in C for i in c})<p.I.n: return None
+        r=milp([p.D[c][0] for c in C],constraints=LinearConstraint(mat(C,p.I.n),1,1),integrality=np.ones(len(C)),bounds=Bounds(0,1),options=dict(time_limit=tl,mip_rel_gap=1e-7))
+        if r.x is None: return None
+        P=[C[i] for i in np.flatnonzero(r.x>.5)]; return P if sum(p.D[c][0] for c in P)<ub-eps else None
+    def near(p,P,ub):
+        """groups close to the partition P: one firm added, removed or exchanged; two groups merged; one or two groups cut in two with one part from the pool or from pricing inside the group"""
+        n=p.I.n; new=set(); every=range(n); F=[frozenset(c) for c in P]
+        for c in F:
+            o=[i for i in every if i not in c]; new|={tuple(sorted(c|{i})) for i in o}|{tuple(sorted(c-{i})) for i in c}|{tuple(sorted((c-{i})|{j})) for i in c for j in o}
+            if len(c)>2: L=sorted(c); new|={tuple(L[i] for i in q) for q in grid(p.I.sub(L),p.pi[L])}
+        p.add(c for c in new); keep=[(sum(1<<i for i in c),c) for c,(v,q) in p.D.items() if p.base+q<ub]; new=set(); U=F+[a|b for a,b in itertools.combinations(F,2)]; new|={tuple(sorted(u)) for u in U}
+        for u in U:
+            m=sum(1<<i for i in u); new|={tuple(sorted(u-set(c))) for k,c in keep if k&~m==0 and k!=m}
+        p.add(new)
+def solve(I,tl=60,search=120):
+    """LP bound, then cheapest partition and cheapest stable partition found; search: seconds for the second and third part together"""
+    t=time.time(); r=lp(I,tl); n=I.n; tlp=time.time()-t; pi=r["pi"]; low=price(I,pi)[0]; pool=Pool(I,pi,low); pool.add(r["cols"]); pool.add(grid(I,pi)); memo={}; split={}; f=lambda P:sum(I.c(c) for c in P); t1=time.time(); single=[(i,) for i in range(n)]
+    def st(c):
+        if c not in memo: memo[c]=stable(I,c,split=split)
+        return memo[c]
+    P0,ub=single,f(single)*(1+1e-6); C=milp_pool(r["cols"],r["val"],n,n,15)
+    if C is not None and f(trim(I,C))<ub: P0=trim(I,C); ub=f(P0); pool.add(P0)
+    seen=set(); tried=set(); cut=False
+    def improve(P,ub,bad,check,end):
+        """repeat: add groups near the best partition, solve again; with check, partitions with a group whose core is empty only extend the list bad"""
+        nonlocal cut; best=P; pool.near(P,ub)
+        while True:
+            if time.time()>end: cut=True; break
+            if check:
+                for b,(v,q) in pool.D.items():
+                    if b not in memo and b not in tried and pool.base+q<ub:
+                        tried.add(b)
+                        for c in list(split)[::-1]:
+                            if len(c)==len(b) and len(set(c)-set(b))<=2 and transfer(I,c,split[c],b): memo[b]=False; bad.add(b); break
+            Q=pool.best(bad,ub,15)
+            if Q is None: break
+            if check:
+                w=[c for c in Q if st(c) is not True]
+                if w:
+                    bad|=set(w)
+                    for c in w:
+                        if c in split:
+                            for b,(v,q) in pool.D.items():
+                                if len(b)==len(c) and b not in memo and pool.base+q<ub and transfer(I,c,split[c],b): memo[b]=False; bad.add(b)
+                    if tuple(sorted(Q)) not in seen: seen.add(tuple(sorted(Q))); pool.near(Q,ub)
+                    ok={c for c in pool.D if len(c)==1 or memo.get(c) is True}; R=pool.best(bad,ub,15,ok)
+                    if R is None: continue
+                    Q=R
+            best,ub=Q,f(Q); pool.near(Q,ub)
+        return best,ub
+    P0,free=improve(P0,ub,set(),False,t1+search/2); s0=[st(c) for c in P0]
+    if all(x is True for x in s0): P,obj=P0,free
+    else:
+        S=[c for c in P0 if st(c) is True]+[(i,) for c in P0 if st(c) is not True for i in c]; seen.add(tuple(sorted(P0))); pool.near(P0,f(S)); P,obj=improve(S,f(S),{c for c in P0 if st(c) is not True},True,t1+search)
+        if obj<free: P0,free,s0=P,obj,[True]
+    alone=f(single); return dict(groups=[list(map(int,c)) for c in P],lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(pool.D),search_cut=cut,time_lp=tlp,time=time.time()-t)
 if __name__=="__main__":
     n,seed,t,g,f=int(sys.argv[1]),int(sys.argv[2]),*map(float,sys.argv[3:6]); r=solve(Inst.random(n,seed,t,g,f)); print(n,seed,t,g,f,{k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()})
