@@ -1,0 +1,4 @@
+[10, 10, 10] {(0, 1): np.float64(0.6667), (0, 2): np.float64(0.6667), (1, 2): np.float64(0.6667)} alone [np.float64(0.667), np.float64(0.667), np.float64(0.667)] C_AB 0.667
+[9, 11, 10] {(0, 1): np.float64(0.6667), (0, 2): np.float64(0.3333), (1, 2): np.float64(0.3333)} alone [np.float64(1.333), np.float64(0.0), np.float64(0.667)] C_AB 0.667
+sym unstable at start 0.391; fixable by moving stock inside best pair 1.000; median share of pair stock moved 0.10 7826
+het unstable at start 0.394; fixable by moving stock inside best pair 1.000; median share of pair stock moved 0.08 7874
