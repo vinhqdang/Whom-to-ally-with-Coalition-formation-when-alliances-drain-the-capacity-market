@@ -7,14 +7,15 @@
 \title{The price of stability in warehouse sharing}\date{}\maketitle
 \paragraph{Model.} Firms $N$, sites $j$. A group $S\neq\emptyset$ of size $|S|$ costs
 \[c(S)=\min_j\Big[f_j+\sum_{i\in S}d_{ij}\Big]+K\sqrt{s(S)}+\varphi(|S|),\qquad s(S)=\sum_{i\in S}s_i,\quad \varphi(k)=\tfrac g2k(k-1),\]
-with $f_j,d_{ij},K,g\ge0$ and $s_i>0$. Then $c$ is nondecreasing. A group $S$ is \emph{stable} if payments $x\ge0$ exist with $x(S)=c(S)$ and $x(T)\le c(T)$ for all $T\subseteq S$. A partition is stable if all its groups are; singletons are stable.
-$\mathrm{PoS}$ is the cost of a cheapest stable partition divided by the cost of a cheapest partition (with $0/0=1$).
+with $f_j,d_{ij},K,g\ge0$ and $s_i>0$. Then $c$ is nondecreasing. A group $S$ is \emph{stable} if its own core is nonempty: payments $x\ge0$ exist with $x(S)=c(S)$ and $x(T)\le c(T)$ for all $T\subseteq S$. A partition is stable if all its groups are; singletons are stable.
+This is \emph{internal} stability: only firms that already share a group can leave together. Deviations by firms from different groups are not considered; see the remark at the end of Section 3.
+The \emph{price of stability} $\mathrm{PoS}$ (the term is from \cite{price}) is the cost of a cheapest stable partition divided by the cost of a cheapest partition (with $0/0=1$).
 
 \section*{1. A general bound}
 \begin{lemma}\label{greedy} Let $c\ge0$ and let $w>0$ be weights, $w(T)=\sum_{i\in T}w_i$. If $T$ minimises $c(U)/w(U)$ over nonempty $U\subseteq R$, then $T$ is stable, with payments proportional to $w$, and $c(T)\le w(T)\,c(R)/w(R)$.\end{lemma}
 \begin{proof} Put $x_i=w_ic(T)/w(T)$. For $U\subseteq T$, $x(U)=w(U)c(T)/w(T)\le c(U)$. The second claim is the choice $U=R$.\end{proof}
 Applying Lemma \ref{greedy} repeatedly to a group $S$ and removing the chosen group each time gives a stable partition of $S$. Call this the \emph{greedy split}.
-\begin{remark} The upper bound in Theorem \ref{log} is known in substance: Chau and Elbassioni (arXiv:1511.05270, Theorems 2 and 8) show that partitions stable under equal split exist and cost at most $H_K$ times the optimum, and equal split is then in the core of each group. A short proof is kept for completeness. The lower bound holds for all partitions into groups with a nonempty core, not only for equal split.\end{remark}
+\begin{remark} The upper bound in Theorem \ref{log} is known in substance. Chau and Elbassioni \cite{ce} fix the sharing rule and call a partition stable if no set of firms, from one group or from several, can lower the payment of all its members. This is stronger than our notion. For equal split and at most $\kappa$ firms per group they show that such partitions exist and cost at most $H_\kappa$ times the optimum (Theorems 8 and 2), and equal split is then in the core of each group. A short proof is kept for completeness. The lower bound holds for all partitions into groups with a nonempty core, not only for equal split.\end{remark}
 \begin{theorem}\label{log} For every nonnegative, nondecreasing cost function, $\mathrm{PoS}\le H_m=1+\frac12+\dots+\frac1m$, where $m$ is the size of the largest group in some cheapest partition. In the warehouse model with arbitrary $d_{ij}$ the logarithm cannot be avoided, even with $K=g=0$: for $n=2^k-1$ firms, $k\ge2$, there are instances with $\mathrm{PoS}\ge\frac12\log_2(n+1)$.\end{theorem}
 \begin{proof} Upper bound: split each group $S$ of that partition greedily with $w\equiv1$. If the groups removed are $T_1,T_2,\dots$ and $R_q$ is what remains before step $q$, then $c(T_q)\le |T_q|c(R_q)/|R_q|\le c(S)\sum_{r=|R_q|-|T_q|+1}^{|R_q|}1/r$. Sum over $q$.
 
@@ -42,6 +43,7 @@ As $k>k^*$, $A(k)\ge A(k-1)$. Multiplying by $k(k-1)$,
 So $\frac38gk(k-1)=\frac34\varphi(k)\ge\frac34F+\frac38a\sqrt{k-1}$, and $\frac38\sqrt{k-1}\ge\frac{3}{8\sqrt2}\sqrt k>(\sqrt2-\frac54)\sqrt k$ for $k\ge2$. This gives \eqref{need}.
 
 Sharpness: $K=0$, $F=1$, $n=k$ even, $g$ slightly above $2/(k(k-1))$, so $\varphi(k)$ is slightly above $1$ and the group of all firms is unstable. It costs about $2$. A partition into $r\ge2$ groups costs at least $r+r\varphi(k/r)$ by convexity, which for $r=2$ tends to $2+\frac12$ as $k\to\infty$ and is at least $3$ for $r\ge3$. The ratio tends to $\frac54$.\end{proof}
+\begin{remark} The constant depends on the notion of stability. In the sharpness example with $k\ge4$, take equal split and let any set of firms deviate. Up to relabelling, the only stable partition has sizes $k-1$ and $1$, and its ratio tends to $\frac32$. If instead payments are free and $x(T)\le c(T)$ is required for all $T\subseteq N$, then the payments $x(N)$, which equal the cost of the stable partition, are at most the cost of any other partition, so a stable partition is a cheapest one; the price of stability is $1$ or no stable partition exists. In the example none exists.\end{remark}
 \begin{theorem}\label{golden} For firms with arbitrary demands and transport costs at one site, $\mathrm{PoS}\le1+\sqrt5\approx3.24$.\end{theorem}
 \begin{proof} It is enough to split one group $S$, $|S|=k\ge2$, into stable groups of total cost at most $(1+\sqrt5)\tilde c(S)$. Let $\lambda=(\sqrt5-1)/2$, so that $1-\lambda=\lambda^2$, and $w_i=\lambda/k+(1-\lambda)s_i/s(S)$. Split greedily with $w$ and cost $\tilde c$, but stop as soon as the remainder $R$ has $\varphi(|R|)\le F$ and keep $R$ as one group; it is stable by Proposition \ref{free}.
 Let $R_q$ be the remainder before greedy step $q$, $r=|R_q|$, $\rho=r/k$, $\sigma=s(R_q)/s(S)$, $w=w(R_q)=\lambda\rho+(1-\lambda)\sigma$, and $w_e\ge0$ the final weight. By Lemma \ref{greedy} step $q$ costs at most $w(T_q)\tilde c(R_q)/w$. As $\varphi(r)>F$,
@@ -61,7 +63,7 @@ Now let firms and sites be points of a metric space and $d$ the distance in it, 
 &\text{(b)}\quad d_{jl}\ge2d_{ij}+\tfrac1n\big(f_j+\varphi(n)\big)\ \text{ for all } i\in S .
 \end{align*}
 Then $S$ is stable.\end{lemma}
-\begin{proof} By the Bondareva--Shapley theorem it is enough to show $\sum_T\lambda_Tc(T)\ge c(S)$ for all $\lambda_T\ge0$ on nonempty proper subsets $T$ of $S$ with $\sum_{T\ni i}\lambda_T=1$ for each $i\in S$. (Core payments are nonnegative because $c$ is nondecreasing.) Write $t=|T|$, let $l(T)$ be a site used by $T$ in $c(T)$, $f_T=f_{l(T)}$, $C_T=\sum_{i\in T}d_{i,l(T)}$, $D=D_j(S)$. For numbers $a_i$ we have $\sum_T\lambda_T\sum_{i\in T}a_i=\sum_{i\in S}a_i$; in particular $\sum_T\lambda_Tt=n$, so $p_T=\lambda_Tt/n$ are probabilities.
+\begin{proof} By the Bondareva--Shapley theorem \cite{sh} it is enough to show $\sum_T\lambda_Tc(T)\ge c(S)$ for all $\lambda_T\ge0$ on nonempty proper subsets $T$ of $S$ with $\sum_{T\ni i}\lambda_T=1$ for each $i\in S$. (Core payments are nonnegative because $c$ is nondecreasing.) Write $t=|T|$, let $l(T)$ be a site used by $T$ in $c(T)$, $f_T=f_{l(T)}$, $C_T=\sum_{i\in T}d_{i,l(T)}$, $D=D_j(S)$. For numbers $a_i$ we have $\sum_T\lambda_T\sum_{i\in T}a_i=\sum_{i\in S}a_i$; in particular $\sum_T\lambda_Tt=n$, so $p_T=\lambda_Tt/n$ are probabilities.
 
 \emph{Square-root and coordination costs.} $V(T)\ge V(S)s(T)/s(S)$, so $\sum_T\lambda_TV(T)\ge V(S)$. Further
 \begin{equation}\label{phis}\varphi(n)-\sum_T\lambda_T\varphi(T)=\sum_T\lambda_T\tfrac g2t(n-t)=\sum_T\lambda_T\frac{t(n-t)}{n(n-1)}\varphi(n),\end{equation}
@@ -83,7 +85,9 @@ If $l(T)$ does not satisfy (a), then it satisfies (b), so $C_T\ge\sum_{i\in T}(d
 
 \emph{Step 1: greedy.} As long as the remainder $R$ is not empty and
 \begin{equation}\label{stop}F_q<4D(R)+2\varphi(|R|)+2V(R),\end{equation}
-remove a group by Lemma \ref{greedy} with cost $c$ and weights $w_i=\frac7{10}\frac{d_{ij}}{D(M_q)}+\frac15\frac1{|M_q|}+\frac1{10}\frac{s_i}{s(M_q)}$ (drop the first term if $D(M_q)=0$). While \eqref{stop} holds, $c(R)\le F_q+D(R)+\varphi(|R|)+V(R)<5D(R)+3\varphi(|R|)+3V(R)$. As in the proof of Theorem \ref{nosite}, the groups removed cost at most
+remove a group by Lemma \ref{greedy} with cost $c$ and weights $w_i=\frac7{10}\frac{d_{ij}}{D(M_q)}+\frac15\frac1{|M_q|}+\frac1{10}\frac{s_i}{s(M_q)}$ (drop the first term if $D(M_q)=0$). While \eqref{stop} holds, $c(R)\le F_q+D(R)+\varphi(|R|)+V(R)<5D(R)+3\varphi(|R|)+3V(R)$. Let $\delta=D(R)/D(M_q)$, $\rho=|R|/|M_q|$, $\sigma=s(R)/s(M_q)$ and $w=w(R)=\frac7{10}\delta+\frac15\rho+\frac1{10}\sigma$. As $\varphi(|R|)\le\rho^2\varphi(|M_q|)$, $V(R)=\sqrt\sigma\,V(M_q)$ and $\sqrt\sigma\le\sqrt{10w}$,
+\[\frac{c(R)}w\le\tfrac{50}7D(M_q)+15\,\varphi(|M_q|)+3\sqrt{10}\,V(M_q)\,w^{-1/2}.\]
+By Lemma \ref{greedy} the group $T$ removed from $R$ costs at most $w(T)c(R)/w$. Summing, and using $\int_0^1u^{-1/2}du=2$, the groups removed at stage $q$ cost at most
 \[G_q:=P\,D(M_q)+15\,\varphi(|M_q|)+Q\,V(M_q),\qquad P=\tfrac{50}7,\quad Q=\tfrac{2\cdot3}{\sqrt{1/10}}=6\sqrt{10}<19.\]
 Let $M$ be what remains, $m=|M|$. If $M=\emptyset$ we are done. Otherwise
 \begin{equation}\label{small}4D(M)+2\varphi(m)+2V(M)\le F_q .\end{equation}
@@ -100,5 +104,13 @@ where the second inequality is $D(M)\le\frac3{10}F_q$ and the last is $2D(M)+\va
 \[X_q\le3PF_q+PD(M)+15\varphi(m)+QV(M)\le\Big(3P+\max\big\{\tfrac P4,\tfrac{15}2,\tfrac Q2\big\}\Big)F_q\le(21.43+9.5)F_q .\]
 If the group is split, $X_q\le\frac32F_q+6PD(M)+15\varphi(m)+QV(M)\le\big(\frac32+\frac{6P}4\big)F_q<13F_q$. The total cost is at most
 \[G_1+\sum_qX_q\le P\,D(S)+15\varphi(|S|)+QV(S)+62F_1\le62\,c(S).\qedhere\]\end{proof}
-\begin{remark} The number $62$ is not claimed to be good. The best lower bound we have for metric distances is $\frac54$, from one site (Theorem \ref{same}). Together with Theorem \ref{log}: with site costs, stability costs at most a constant factor if distances obey the triangle inequality, and can cost a logarithmic factor if they do not. The proofs use of the cost $V$ only that it is nonnegative and satisfies $V(T)\ge V(S)\,s(T)/s(S)$ for $T\subseteq S$ and $V(T)\le V(S)\sqrt{s(T)/s(S)}$.\end{remark}
+\begin{remark} The number $62$ is not claimed to be good. The best lower bound we have for metric distances is $\frac54$, from one site (Theorem \ref{same}). Together with Theorem \ref{log}: with site costs, stability costs at most a constant factor if distances obey the triangle inequality, and can cost a logarithmic factor if they do not. The proofs of Proposition \ref{free} and Theorems \ref{golden}, \ref{nosite} and \ref{const} use of the cost $V(S)=K\sqrt{s(S)}$ only that it is nonnegative and satisfies $V(T)\ge V(S)\,s(T)/s(S)$ for $T\subseteq S$, that it is nondecreasing, and that $V(T)\le V(S)\sqrt{s(T)/s(S)}$. Theorem \ref{same} uses more: with other costs that have these properties its ratio can exceed $\frac54$.\end{remark}
+\begin{remark} For metric facility location there are well-known cost shares for one group of all firms that are group-strategyproof or in the core but recover only a constant fraction of the cost (P\'al and Tardos \cite{pt}), and the core is nonempty exactly if a linear relaxation has no gap (Goemans and Skutella \cite{gs}). Here the payments of each group cover its cost exactly, and the constant is paid by splitting into more groups.\end{remark}
+\begin{thebibliography}{9}
+\bibitem{price} E. Anshelevich, A. Dasgupta, J. Kleinberg, \'E. Tardos, T. Wexler, T. Roughgarden. The price of stability for network design with fair cost allocation. \emph{SIAM Journal on Computing} 38(4), 1602--1623, 2008. doi:10.1137/070680096.
+\bibitem{ce} C.-K. Chau, K. Elbassioni. Quantifying inefficiency of fair cost-sharing mechanisms for sharing economy. \emph{IEEE Transactions on Control of Network Systems}, 2018. doi:10.1109/TCNS.2017.2763747, arXiv:1511.05270.
+\bibitem{gs} M. X. Goemans, M. Skutella. Cooperative facility location games. \emph{Journal of Algorithms} 50(2), 194--214, 2004. doi:10.1016/S0196-6774(03)00098-1.
+\bibitem{pt} M. P\'al, \'E. Tardos. Group strategy proof mechanisms via primal-dual algorithms. \emph{44th Annual IEEE Symposium on Foundations of Computer Science}, 584--593, 2003. doi:10.1109/SFCS.2003.1238231.
+\bibitem{sh} L. S. Shapley. On balanced sets and cores. \emph{Naval Research Logistics Quarterly} 14(4), 453--460, 1967. doi:10.1002/nav.3800140404.
+\end{thebibliography}
 \end{document}
