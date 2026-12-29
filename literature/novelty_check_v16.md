@@ -7,10 +7,16 @@
 | Logarithmic lower bound | Different from theirs. Their example is a bad partition for equal split; ours bounds **every** partition with nonempty cores, whatever the cost split. The set system is the standard integrality-gap example for set cover. Not found elsewhere. |
 | Stable iff size <= the size with least average cost; leftovers cause instability | **Known idea**: the "integer problem" in club theory. Suzanne Scotchmer, Myrna Wooders, J. Public Economics 34, 1987, 159-173; Suzanne Scotchmer, "Local public goods and clubs", handbook chapter 29 (both searched by keyword, passages read). They say the core is typically empty and the loss is small in large populations. |
 | 5/4 bound for equal firms, sharp | Not found. No worst-case ratio in the two club papers above (keyword search). |
-| Group stable if coordination cost <= site cost | Not found in this form. Conditions of this type exist for joint ordering (Moshe Dror, Bruce Hartman, "Shipment consolidation: who pays for it and how much?", Management Science 2007, from memory, not read). **Must be read.** |
+| Group stable if coordination cost <= site cost | Not in Moshe Dror, Bruce Hartman, "Shipment consolidation: who pays for it and how much?", Management Science 53(1), 2007, 78-87, 10.1287/mnsc.1060.0607 (author version of 11 May 2005, 6 pages, read in full; proofs are in a 2004 working paper, not seen). |
 | Constant 1+sqrt(5), one site or no site costs | Not found. Chau and Elbassioni name it as open whether specific problems do better than log K (Section IX); they have hotel rooms, taxis and passes, not warehouses. |
 | Metric distances with site costs | Not found for partitions into stable groups. Related: cost of stability of metric facility location for the grand coalition with subsidies; Martin Hoefer, "Strategic cooperation in cost sharing games", IJGT 42(1), 2013, 29-53: (3,3)-approximate strong equilibria for metric facility location. |
 
-Also found, not read: "Optimal coalition structures in supply chains: a cooperative game approach to economic lot-sizing in emerging markets", Operations Management Research, 2026, 10.1007/s12063-026-00616-w (authors TODO). Close application; must be read before submission.
+Also found, not read: "Optimal coalition structures in supply chains: a cooperative game approach to economic lot-sizing in emerging markets", Operations Management Research, 2026, 10.1007/s12063-026-00616-w (Elham Razghandi, Hannan Amoozad Mahdiraji, Mohammad Reza Mehregan, Jose Arturo Garza-Reyes). Close application; must be read before submission.
 
 Limits: web search and partial reading. "Not found" is not proof of novelty.
+
+## Dror and Hartman: what it contains and why it matters
+
+Joint ordering with a shared fixed order cost a and own costs s_i; group cost sqrt(2a h(S)(1+theta(S))). Theorem 2: if no subset of a group is cheaper when split ("inseparable"), the core is nonempty. If the shared cost is too small the group becomes separable and the core is empty. No coordination cost, no choice of site, no bound on the cost of stability.
+
+Contrast with our model: with a coordination cost their theorem fails. Equal firms, one site, K=0, F=1, k>=3 firms, phi(k) slightly above F: splitting any group of t<=k firms into parts a,b saves at most g*a*b - F <= g*k^2/4 - F < 0, so the group is inseparable, but phi(k)>F, so its core is empty (Proposition 1). "Worth staying together" no longer implies "can be kept together".
