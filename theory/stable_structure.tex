@@ -1,0 +1,21 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\begin{document}
+\title{Best stable partitions without stability constraints}\date{}\maketitle
+Let $N$ be a finite set of players and $V(S)$ the value of $S\subseteq N$, $V(\emptyset)=0$. A partition $\mathcal P$ is \emph{stable} if every $S\in\mathcal P$ has a nonempty core in the game restricted to $S$.
+Write $\mathrm{OCS}$ for the largest value of a partition, $\mathrm{OSCS}$ for the largest value of a stable partition (singletons are stable, so it exists), and
+\[ L=\max\Big\{\sum_{S}V(S)x_S:\ \sum_{S\ni i}x_S=1\ (i\in N),\ x\ge 0\Big\}. \]
+\begin{theorem}\label{t1} If $x$ is optimal for $L$ and $x_S>0$, then the core of the game restricted to $S$ is nonempty. Hence $L$ is unchanged when all coalitions with an empty core are deleted.\end{theorem}
+\begin{proof} Suppose $x_S>0$ and the core on $S$ is empty. By the Bondareva--Shapley theorem there are weights $\lambda_T\ge0$ on nonempty $T\subseteq S$ with $\sum_{T\ni i}\lambda_T=1$ for $i\in S$ and $\sum_T\lambda_TV(T)>V(S)$.
+Take weight $x_S$ away from $S$ and add $x_S\lambda_T$ to every $T$. The equalities still hold and the objective rises by $x_S(\sum_T\lambda_TV(T)-V(S))>0$, a contradiction.\end{proof}
+\begin{corollary} (i) $\mathrm{OSCS}\le\mathrm{OCS}\le L$, and the loss caused by stability satisfies $\mathrm{OCS}-\mathrm{OSCS}\le L-\mathrm{OSCS}$.
+(ii) Column generation for $L$ needs no stability constraint in the pricing problem $\max_S V(S)-\pi(S)$, and gives the same bound with or without stability.
+(iii) $S$ has a nonempty core if and only if the same linear program on $S$ has value $V(S)$.
+(iv) If a partition $\mathcal P$ has value $L$, it is a best partition, it is stable, and every optimal dual $\pi$ satisfies $\pi(S)=V(S)$ for $S\in\mathcal P$ and $\pi(T)\ge V(T)$ for all $T\subseteq N$: no group gains by splitting off, merging, or mixing members of different groups.\end{corollary}
+\begin{proof} (i), (ii) are immediate from Theorem \ref{t1}. (iii) is the Bondareva--Shapley theorem. (iv) is complementary slackness and dual feasibility.\end{proof}
+Parts (iii) and (iv) are standard. For any partition $\mathcal P$, $L-V(\mathcal P)$ is the least subsidy that makes it proof against all coalitions, also standard (cost of stability).
+
+\paragraph{Certificate.} Let $\pi$ be an optimal dual, $V$ integer valued and $z$ the value of a stable partition. Any partition worth at least $z+1$ uses only coalitions with $\pi(S)-V(S)\le L-z-1$.
+So it suffices to list these coalitions, solve the set-partitioning problem over them, and discard a coalition only when the chosen partition contains it and its core is empty.
+\end{document}

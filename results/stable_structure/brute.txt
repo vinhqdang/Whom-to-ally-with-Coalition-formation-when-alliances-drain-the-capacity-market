@@ -1,0 +1,7 @@
+pool .5 n 7: 14 games, 0 mismatches, 1403 coalitions with an empty core, 15s
+pool 1 n 7: stability costs 7 1.0 101 best 5244.0 best stable 5242.0 LP all 5245.000000000001 LP nonempty core 5245.0 algorithm 5245.0 5242.0 True
+pool 1 n 7: stability costs 7 1.0 104 best 1130.0 best stable 1123.0 LP all 1130.4 LP nonempty core 1130.4 algorithm 1130.4 1123.0 True
+pool .5 n 9: 5 games, 0 mismatches, 2292 coalitions with an empty core, 13s
+pool 1 n 7 (first 6 seeds): stability costs 7 1.0 101 best 5244.0 best stable 5242.0 LP all 5245.000000000001 LP nonempty core 5245.0 algorithm 5245.0 5242.0 True
+pool 1 n 7 (first 6 seeds): stability costs 7 1.0 104 best 1130.0 best stable 1123.0 LP all 1130.4 LP nonempty core 1130.4 algorithm 1130.4 1123.0 True
+pool 1 n 7 (first 6 seeds): 6 games, 0 mismatches, 132 coalitions with an empty core, 34s
