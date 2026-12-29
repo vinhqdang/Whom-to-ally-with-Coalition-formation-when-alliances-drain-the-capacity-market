@@ -17,6 +17,6 @@ If a partition reaches the LP value, the dual prices prove it is best, stable in
 | 30 | 0.5 | not finished in 240 s, **no valid bound** (2 seeds) | 3600 s, gap 0.94% |
 | 16 | 1.0 | proved, 12 s | proved, 1800 s |
 
-**Protection against merging.** In 4 of the 7 proved runs with 16 to 24 players the partition reaches the LP value, so no group of players can gain by any deviation, merging included. In the other 3 a subsidy of
+**Protection against merging.** In 4 of the 7 proved runs with 16 to 24 players the partition reaches the LP value, so no group of players can gain by any deviation, merging included. In the other 3 a subsidy of at most 0.031% of total value would be enough.
 
 **Limits.** Different instances, solver and machine: this is an indication, not a head-to-head comparison. One or two seeds per size. Pricing (about 10 s per exact call) is the bottleneck at 30 players.
