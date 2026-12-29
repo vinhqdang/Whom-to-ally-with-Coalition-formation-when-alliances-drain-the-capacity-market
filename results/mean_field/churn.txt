@@ -1,0 +1,9 @@
+check A=0 W=0: shares formula [0.2   0.419 0.381] simulation [0.2   0.422 0.378] | gain per plant 0.1975 0.1990
+check A=0 W=1: shares formula [0.268 0.546 0.187] simulation [0.272 0.541 0.187] | gain per plant 0.2108 0.2086
+check A=1 W=0: shares formula [0.146 0.427 0.427] simulation [0.148 0.426 0.425] | gain per plant 0.2007 0.2002
+check A=1 W=1: shares formula [0.213 0.559 0.227] simulation [0.214 0.558 0.228] | gain per plant 0.2079 0.2078
+f in 0-0.25 good spells (246): | free: equilibrium 1.00, several 0.01, too much switching 0.10, too little 0.00, gain lost median 0.0% 90th 0.6% | pay: equilibrium 1.00, several 0.27, too much switching 0.00, too little 0.09, gain lost median 0.0% 90th 23.3%
+f in 0.25-0.5 good spells (254): | free: equilibrium 1.00, several 0.01, too much switching 0.41, too little 0.00, gain lost median 0.0% 90th 12.0% | pay: equilibrium 1.00, several 0.21, too much switching 0.00, too little 0.15, gain lost median 0.0% 90th 11.6%
+f in 0.5-1 good spells (514): | free: equilibrium 1.00, several 0.35, too much switching 0.33, too little 0.00, gain lost median 0.0% 90th 19.1% | pay: equilibrium 1.00, several 0.06, too much switching 0.00, too little 0.03, gain lost median 0.0% 90th 1.5%
+f in 1-2 good spells (935): | free: equilibrium 0.98, several 0.07, too much switching 0.00, too little 0.00, gain lost median 0.0% 90th 0.8% | pay: equilibrium 0.98, several 0.07, too much switching 0.00, too little 0.00, gain lost median 0.0% 90th 0.8%
+f in 2-3 good spells (754): | free: equilibrium 0.95, several 0.05, too much switching 0.00, too little 0.00, gain lost median 0.0% 90th 0.6% | pay: equilibrium 0.95, several 0.05, too much switching 0.00, too little 0.00, gain lost median 0.0% 90th 0.6%
