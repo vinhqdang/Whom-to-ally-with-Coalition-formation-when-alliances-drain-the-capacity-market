@@ -15,3 +15,11 @@ Not claimable: core of a partition = LP tight; dual prices as core payoffs; LP g
 
 Weakness of claim (1): it says that groups in the LP support satisfy V(S) = value of the best balanced split of S. That is a short step from Bondareva-Shapley and from the totally balanced cover (Shapley and Shubik, "On market games", 1969, from memory, to be verified). It should be presented as a lemma with a useful consequence, not as the main result.
 The main result has to come from the warehouse-sharing problem itself: a proved bound on the cost of stability, or conditions under which it is zero.
+
+## Bounds on the price of stability (`theory/price_of_stability.tex`)
+
+- arXiv:2609.11116, Section 4.3, on their heuristic: "we claim no approximation ratio, and none is available without further assumptions on V". We give one for nondecreasing costs (harmonic number) and constants for warehouse sharing.
+- Martin Hoefer, "Strategic Cooperation in Cost Sharing Games", arXiv:1003.3131 (relevant pages read): core and strong equilibria of the whole player set; the strong price of anarchy is 1. No partition into separately stable groups.
+- Harmonic bounds on the price of stability are classical for Nash equilibria of network design games (Anshelevich, Dasgupta, Kleinberg, Tardos, Wexler, Roughgarden, SIAM J. Comput. 38(4), 2008, 1602-1623). Different game, different stability notion.
+- The greedy step (group of least average cost, equal split) is the greedy set-cover argument, and groups of least average cost are an old idea in coalition formation. The harmonic bound should be presented as an easy theorem.
+- Three web searches found no bound for partitions whose groups each have a nonempty core. This is not proof of novelty. Still to check: Farrell and Scotchmer, "Partnerships", QJE 1988 (from memory); work on clubs and optimal group size, where the identical-firm case may be known.
