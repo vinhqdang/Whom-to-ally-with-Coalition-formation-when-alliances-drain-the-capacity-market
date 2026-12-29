@@ -1,0 +1,32 @@
+#### 4 0
+matching bound / opt: const 1.46 opt40 1.31 opt15 1.39
+lp pre 0 [('full', 0, 5388), ('full', 1, 2645), ('part', 0, 2038)]
+const pre 6 [('full', 0, 5395), ('full', 1, 2651), ('part', 0, 2045)]
+opt40 pre 389 [('full', 0, 5582), ('full', 1, 2891), ('part', 0, 2489)]
+opt15 pre 159 [('full', 0, 5523), ('full', 1, 2804), ('part', 0, 2250)]
+opt40 free pre 0 [('full', 0, 5194), ('full', 1, 2502), ('part', 0, 2100)]
+oracle after opt40 bounds, price time free: (1558.6349999999995, 1381.302)
+#### 4 1
+matching bound / opt: const 1.59 opt40 1.40 opt15 1.51
+lp pre 0 [('full', 0, 8282), ('full', 1, 3828), ('part', 0, 2998)]
+const pre 7 [('full', 0, 8289), ('full', 1, 3820), ('part', 0, 3012)]
+opt40 pre 456 [('full', 0, 8636), ('full', 1, 4349), ('part', 0, 3414)]
+opt15 pre 187 [('full', 0, 8468), ('full', 1, 3999), ('part', 0, 3201)]
+opt40 free pre 0 [('full', 0, 8180), ('full', 1, 3893), ('part', 0, 2958)]
+oracle after opt40 bounds, price time free: (2114.414, 2065.7540854099325)
+#### 2 0
+matching bound / opt: const 2.38 opt40 1.85 opt15 2.13
+lp pre 0 [('full', 0, 6179), ('full', 1, 3918), ('part', 0, 2581)]
+const pre 8 [('full', 0, 6187), ('full', 1, 4092), ('part', 0, 2591)]
+opt40 pre 671 [('full', 0, 5589), ('full', 1, 4745), ('part', 0, 3198)]
+opt15 pre 273 [('full', 0, 6202), ('full', 1, 4326), ('part', 0, 2832)]
+opt40 free pre 0 [('full', 0, 4917), ('full', 1, 4073), ('part', 0, 2527)]
+oracle after opt40 bounds, price time free: (2418.125999999996, 2360.0369999999994)
+4 1 lp baseline 3828 oracle (value, bound) (2150.158, 2085.674)
+4 1 price baseline 3828 oracle (value, bound) (2114.414, 2065.7540854099325)
+4 0 lp baseline 2645 oracle (value, bound) (1603.238, 1406.3)
+4 0 price baseline 2645 oracle (value, bound) (1602.645999999999, 1376.693)
+2 0 lp baseline 3918 oracle (value, bound) (2482.214, 2407.754999999999)
+2 0 price baseline 3918 oracle (value, bound) (2418.125999999996, 2360.0369999999994)
+
+[exited with code 0]
