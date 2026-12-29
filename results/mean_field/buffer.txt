@@ -1,0 +1,33 @@
+instances 60 solved with an equilibrium inside the range 58 and pairing worth at least 1% of cost 54 | several equilibria in 0
+
+ALL (54)
+equilibrium stock above the best by >0.02 steps: 0.72, below: 0.13, median difference 0.068 steps
+cost above the best stock, same switching rules, %: median 0.37, 90th percentile 2.61, max 8.82
+same, as % of what pairing saves: median 2.09, 90th percentile 14.47, max 52.87
+
+cost saved from the equilibrium, % of cost
+  best stock, free leaving: median 0.37, 90th percentile 2.54, max 8.11 
+  equilibrium stock, best leaving threshold: median 0.70, 90th percentile 3.54, max 11.77 
+  both: median 1.56, 90th percentile 4.28, max 15.80
+share where the threshold alone saves more than stock alone: 0.59
+more stock lowers the rate of being left in 1.00 of instances
+
+NOBODY MAY LEAVE, same instances (54): median stock error 0.096 steps against 0.068 with leaving; over-stocking 1.00 against 0.72; leaving raises the error in 0.24
+cost loss % with leaving: median 0.37, 90th percentile 2.61, max 8.82 | without: median 0.57, 90th percentile 3.54, max 5.49
+
+h=0.05 (12)
+equilibrium stock above the best by >0.02 steps: 0.92, below: 0.00, median difference 0.138 steps
+cost above the best stock, same switching rules, %: median 1.18, 90th percentile 4.01, max 6.09
+same, as % of what pairing saves: median 10.37, 90th percentile 19.67, max 52.87
+
+h=0.15 (16)
+equilibrium stock above the best by >0.02 steps: 0.69, below: 0.19, median difference 0.076 steps
+cost above the best stock, same switching rules, %: median 0.43, 90th percentile 1.91, max 4.58
+same, as % of what pairing saves: median 3.01, 90th percentile 8.69, max 18.80
+
+h=0.4 (26)
+equilibrium stock above the best by >0.02 steps: 0.65, below: 0.15, median difference 0.057 steps
+cost above the best stock, same switching rules, %: median 0.23, 90th percentile 2.04, max 8.82
+same, as % of what pairing saves: median 0.76, 90th percentile 5.11, max 15.74
+
+FREE LEAVING AGAINST NO LEAVING, each at its own equilibrium stock: free leaving cheaper in 0.59; stock higher without leaving in 0.80; cost change from a ban, %: median 0.02, 10th -2.15, 90th 1.90
