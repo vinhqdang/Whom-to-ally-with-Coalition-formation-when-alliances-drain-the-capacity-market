@@ -52,5 +52,53 @@ using $\varphi(r)\le\rho^2\varphi(k)$, $\rho\le1$, $\rho\le w/\lambda$, $\sigma\
 \section*{4. Many sites without site cost}
 \begin{theorem}\label{nosite} If $f_j=0$ for all $j$, then $\mathrm{PoS}\le1+\sqrt5$ for arbitrary $d_{ij}$, demands and $g$.\end{theorem}
 \begin{proof} Let $S$ use site $j$, $D=\sum_{i\in S}d_{ij}$, $\theta=1+\sqrt5$, so $2/\theta+4/\theta^2=1$. Split greedily to the end with cost $c$ and $w_i=\frac1\theta\frac{d_{ij}}D+\frac1\theta\frac1k+\frac4{\theta^2}\frac{s_i}{s(S)}$ (if $D=0$, drop the first term and set $\delta=0$; the total weight is then below 1, which only helps). For a remainder $R$ with shares $\delta,\rho,\sigma$ and weight $w$, $c(R)\le\delta D+\rho^2\varphi(k)+K\sqrt{\sigma s(S)}$, hence $c(R)/w\le\theta D+\theta\varphi(k)+\frac\theta2K\sqrt{s(S)}\,w^{-1/2}$. Summing as before gives at most $\theta D+\theta\varphi(k)+\theta K\sqrt{s(S)}=\theta c(S)$.\end{proof}
-\begin{remark} By Theorems \ref{golden} and \ref{nosite}, stability costs at most a constant factor if there is one site or if sites are free. By Theorem \ref{log}, it can cost an unbounded factor when there are several sites with site costs, even without coordination cost. The lower-bound instances use distances that violate the triangle inequality; whether a constant bound holds for metric distances with site costs is open here.\end{remark}
+
+\section*{5. Many sites with site costs and metric distances}
+Now let firms and sites be points of a metric space and $d$ the distance in it, so distances between sites are defined too. For a group $S$ and a site $j$ write $D_j(S)=\sum_{i\in S}d_{ij}$ and $V(S)=K\sqrt{s(S)}$.
+\begin{lemma}\label{metric} Let $|S|=n\ge2$ and let $j$ be a site. Suppose that every site $l$ (including $l=j$) satisfies at least one of
+\begin{align*}
+&\text{(a)}\quad f_l\ge2D_j(S)+\varphi(n);\\
+&\text{(b)}\quad d_{jl}\ge2d_{ij}+\tfrac1n\big(f_j+\varphi(n)\big)\ \text{ for all } i\in S .
+\end{align*}
+Then $S$ is stable.\end{lemma}
+\begin{proof} By the Bondareva--Shapley theorem it is enough to show $\sum_T\lambda_Tc(T)\ge c(S)$ for all $\lambda_T\ge0$ on nonempty proper subsets $T$ of $S$ with $\sum_{T\ni i}\lambda_T=1$ for each $i\in S$. (Core payments are nonnegative because $c$ is nondecreasing.) Write $t=|T|$, let $l(T)$ be a site used by $T$ in $c(T)$, $f_T=f_{l(T)}$, $C_T=\sum_{i\in T}d_{i,l(T)}$, $D=D_j(S)$. For numbers $a_i$ we have $\sum_T\lambda_T\sum_{i\in T}a_i=\sum_{i\in S}a_i$; in particular $\sum_T\lambda_Tt=n$, so $p_T=\lambda_Tt/n$ are probabilities.
+
+\emph{Square-root and coordination costs.} $V(T)\ge V(S)s(T)/s(S)$, so $\sum_T\lambda_TV(T)\ge V(S)$. Further
+\begin{equation}\label{phis}\varphi(n)-\sum_T\lambda_T\varphi(T)=\sum_T\lambda_T\tfrac g2t(n-t)=\sum_T\lambda_T\frac{t(n-t)}{n(n-1)}\varphi(n),\end{equation}
+where $\varphi(T)=\varphi(t)$.
+
+\emph{Site and distance costs.} Let $c^\circ(S)=\min_l[f_l+D_l(S)]$. If $l(T)$ satisfies (a), serve all of $S$ from $l(T)$. For $i\in S\setminus T$ and every $i'\in T$, $d_{i,l(T)}\le d_{ij}+d_{i'j}+d_{i',l(T)}$. Averaging over $i'\in T$,
+\[c^\circ(S)\le B_T:=f_T+C_T+D-D_j(T)+\tfrac{n-t}t\big(C_T+D_j(T)\big).\]
+If $l(T)$ does not satisfy (a), use $c^\circ(S)\le B_T:=f_j+D$. Hence $c^\circ(S)\le\sum_Tp_TB_T$, and by \eqref{phis} it is enough that for every $T$
+\begin{equation}\label{each}\tfrac tnB_T+\tfrac{t(n-t)}{n(n-1)}\varphi(n)\le f_T+C_T+e_T,\qquad e_T:=\tfrac tnD-D_j(T),\end{equation}
+because $\sum_T\lambda_Te_T=D-D=0$.
+
+If $l(T)$ satisfies (a), then
+\[\tfrac tnB_T=\tfrac tnf_T+C_T+\tfrac tn\big(D-D_j(T)\big)+\big(1-\tfrac tn\big)D_j(T)=\tfrac tnf_T+C_T+e_T+2\big(1-\tfrac tn\big)D_j(T).\]
+As $D_j(T)\le D$ and $t\le n-1$, the left side of \eqref{each} is at most $\frac tnf_T+C_T+e_T+(1-\frac tn)(2D+\varphi(n))$, and $2D+\varphi(n)\le f_T$.
+
+If $l(T)$ does not satisfy (a), then it satisfies (b), so $C_T\ge\sum_{i\in T}(d_{j,l(T)}-d_{ij})\ge\frac tn(f_j+\varphi(n))+D_j(T)$. The left side of \eqref{each} is at most $\frac tn(f_j+D+\varphi(n))$, as $n-t\le n-1$, and this is at most $C_T+e_T$.\end{proof}
+\begin{theorem}\label{const} If the distances are metric, then $\mathrm{PoS}\le62$, for all site costs, demands, $K$ and $g$.\end{theorem}
+\begin{proof} It is enough to split one group $S$, $|S|\ge2$, of a cheapest partition into stable groups of total cost at most $62\,c(S)$. The construction moves through sites $j_1,j_2,\dots$, where $j_1$ is a site used by $S$. At stage $q$ a set $M_q$ of firms is still to be served and $j=j_q$; $M_1=S$. Put $F_q=f_{j_q}$ and, for $R\subseteq M_q$, $D(R)=D_{j_q}(R)$.
+
+\emph{Step 1: greedy.} As long as the remainder $R$ is not empty and
+\begin{equation}\label{stop}F_q<4D(R)+2\varphi(|R|)+2V(R),\end{equation}
+remove a group by Lemma \ref{greedy} with cost $c$ and weights $w_i=\frac7{10}\frac{d_{ij}}{D(M_q)}+\frac15\frac1{|M_q|}+\frac1{10}\frac{s_i}{s(M_q)}$ (drop the first term if $D(M_q)=0$). While \eqref{stop} holds, $c(R)\le F_q+D(R)+\varphi(|R|)+V(R)<5D(R)+3\varphi(|R|)+3V(R)$. As in the proof of Theorem \ref{nosite}, the groups removed cost at most
+\[G_q:=P\,D(M_q)+15\,\varphi(|M_q|)+Q\,V(M_q),\qquad P=\tfrac{50}7,\quad Q=\tfrac{2\cdot3}{\sqrt{1/10}}=6\sqrt{10}<19.\]
+Let $M$ be what remains, $m=|M|$. If $M=\emptyset$ we are done. Otherwise
+\begin{equation}\label{small}4D(M)+2\varphi(m)+2V(M)\le F_q .\end{equation}
+
+\emph{Step 2: stop, move or split.} Call a site \emph{cheap} if it costs less than $F_q/2$. By \eqref{small} every site that is not cheap satisfies (a) of Lemma \ref{metric} for every nonempty $U\subseteq M$ and $j=j_q$. If there is no cheap site, keep $M$ as one group. It is stable by Lemma \ref{metric} (or because $m=1$) and costs at most $F_q+D(M)+\varphi(m)+V(M)\le\frac32F_q$; stop. Otherwise let $l$ be a cheap site nearest to $j_q$ and $h=d_{j_ql}$.
+
+If $mh\le3F_q$, move everybody: $j_{q+1}=l$, $M_{q+1}=M$. Then $D_l(M)\le D(M)+3F_q$.
+
+If $mh>3F_q$, let $A=\{i\in M:d_{ij}\ge h/5\}$ and $U=M\setminus A$. Then $|A|h\le5D(M)$, so $|U|h\ge3F_q-5D(M)>0$ by \eqref{small}. Keep $U$ as one group. If $|U|\ge2$ it is stable by Lemma \ref{metric}: a cheap site $l'$ has $d_{jl'}\ge h$ and $d_{ij}<h/5$ for $i\in U$, so (b) follows from
+\[\tfrac35|U|h\ge\tfrac95F_q-3D(M)\ge\tfrac32F_q-2D(M)\ge F_q+\varphi(|U|),\]
+where the second inequality is $D(M)\le\frac3{10}F_q$ and the last is $2D(M)+\varphi(m)\le\frac12F_q$, both from \eqref{small}. $U$ costs at most $\frac32F_q$. If $A=\emptyset$ stop. Otherwise $j_{q+1}=l$, $M_{q+1}=A$, and $D_l(A)\le D(M)+|A|h\le6D(M)$.
+
+\emph{Total.} Each move leads to a site costing less than half as much, so the construction ends and $\sum_qF_q\le2F_1$. (If $F_q=0$ there is no cheap site.) Let $X_q$ be the cost of the group kept in step 2 of stage $q$ plus $G_{q+1}$, the bound for the greedy groups of the next stage. We claim $X_q\le31F_q$. If the construction stops at stage $q$, $X_q\le\frac32F_q$. If everybody moves, by \eqref{small}
+\[X_q\le3PF_q+PD(M)+15\varphi(m)+QV(M)\le\Big(3P+\max\big\{\tfrac P4,\tfrac{15}2,\tfrac Q2\big\}\Big)F_q\le(21.43+9.5)F_q .\]
+If the group is split, $X_q\le\frac32F_q+6PD(M)+15\varphi(m)+QV(M)\le\big(\frac32+\frac{6P}4\big)F_q<13F_q$. The total cost is at most
+\[G_1+\sum_qX_q\le P\,D(S)+15\varphi(|S|)+QV(S)+62F_1\le62\,c(S).\qedhere\]\end{proof}
+\begin{remark} The number $62$ is not claimed to be good. The best lower bound we have for metric distances is $\frac54$, from one site (Theorem \ref{same}). Together with Theorem \ref{log}: with site costs, stability costs at most a constant factor if distances obey the triangle inequality, and can cost a logarithmic factor if they do not. The proofs use of the cost $V$ only that it is nonnegative and satisfies $V(T)\ge V(S)\,s(T)/s(S)$ for $T\subseteq S$ and $V(T)\le V(S)\sqrt{s(T)/s(S)}$.\end{remark}
 \end{document}
