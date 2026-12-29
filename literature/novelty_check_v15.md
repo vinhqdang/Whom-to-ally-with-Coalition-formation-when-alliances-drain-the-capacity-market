@@ -1,11 +1,17 @@
 # Novelty check: best stable partition through the set-partitioning LP
 
-Not settled. Closest works and what was read:
-- Atsushi Iwasaki, Suguru Ueda, Naoyuki Hashimoto, Makoto Yokoo, "Finding core for coalition structure utilizing dual solution", Artificial Intelligence, 2015, 10.1016/j.artint.2015.01.001. **Full text not obtained** (publisher refuses automated access; conference version 10.1109/wi-iat.2013.99 also not readable). Search summaries say it uses the dual of coalition structure generation to test the core. Decisive for the general theorem.
+The 2015 paper does not contain the theorem. It may still be regarded as an easy consequence of known facts (see the end). Closest works and what was read:
+- Atsushi Iwasaki, Suguru Ueda, Naoyuki Hashimoto, Makoto Yokoo, "Finding core for coalition structure utilizing dual solution", Artificial Intelligence 222, 2015, 49-66, 10.1016/j.artint.2015.01.001. **Full text read.**
+  - Contains: the core of the best partition is nonempty exactly when the set-packing LP has an integer optimum (Section 3.2, Theorem 1); the dual solution is then a core payoff; the LP gap is the cost of stability (Section 6.3).
+  - Does not contain: that an optimal LP solution uses only groups with a nonempty core; the best partition under stability inside each group; pricing or column generation (all allowed coalitions are listed: 1,000 to 10,000 random ones, 1,000 agents); logistics or inventory.
+  - Section 6.2: without transfers between groups "the idea of CoreD is no longer applied", and they expect to need "an entirely different technique from the dual solution". Their problem there still lets mixed groups block, up to epsilon. Ours only lets subsets of a group block, so we do not solve their open case.
 - Zuo-Jun Max Shen, Collette Coullard, Mark S. Daskin, "A Joint Location-Inventory Model", Transportation Science 37(1), 2003, 40-55, 10.1287/trsc.37.1.40.12823. Author copy, searched by keyword and relevant passages read. Same cost structure as ours without coordination cost: set covering, column generation, pricing by sorting in O(n^2 log n), LP bound tight in all their instances. No game, no stability. **Column generation and pricing by sorting are theirs.**
 - Flip Klijn, Marco Slikker, "Distribution center consolidation games", Operations Research Letters, 2005, 10.1016/j.orl.2004.06.005. Working paper, main results read. Core nonempty for identical independent demand; grand coalition only.
 - Onder Tombus, Taner Bilgic, "A column generation approach to the coalition formation problem in multi-agent systems", Computers & Operations Research 31, 1635-1653, 10.1016/S0305-0548(03)00112-6 (abstract). No stability.
 - Hyunwoo Lee, Robert Hildebrand, I. Esra Buyuktahtakin, arXiv:2609.11116. Stability by cuts; no LP argument of this kind.
 
-Possible claims, if the 2015 paper does not contain them: (1) an optimal LP solution uses only groups with a nonempty core, so stability drops out of pricing; (2) for location-inventory pooling, the cost of stability is at most the LP gap, and it can be measured for 100 firms.
+Possible claims: (1) an optimal LP solution uses only groups with a nonempty core, so stability drops out of pricing; (2) for location-inventory pooling, the cost of stability is at most the LP gap, and it can be measured for 100 firms.
 Not claimable: core of a partition = LP tight; dual prices as core payoffs; LP gap = least subsidy; column generation; pricing by sorting.
+
+Weakness of claim (1): it says that groups in the LP support satisfy V(S) = value of the best balanced split of S. That is a short step from Bondareva-Shapley and from the totally balanced cover (Shapley and Shubik, "On market games", 1969, from memory, to be verified). It should be presented as a lemma with a useful consequence, not as the main result.
+The main result has to come from the warehouse-sharing problem itself: a proved bound on the cost of stability, or conditions under which it is zero.

@@ -11,4 +11,4 @@ Group cost = site cost + transport + safety stock (square root of pooled varianc
 
 **Limits.** Synthetic data, one transport cost level, independent demands. "Cheapest" and "cheapest stable" are the best found among generated groups, with a proved lower bound, not proved optimal in every game. In 1 game of 100 firms the LP stopped on time; its bound is still valid.
 Only 18 games at each of 40, 60 and 100 firms.
-Without the coordination cost the cost model, column generation and pricing by sorting are those of Shen, Coullard and Daskin (2003). Novelty of the general theorem waits for the 2015 paper named in `literature/novelty_check_v15.md`.
+Without the coordination cost the cost model, column generation and pricing by sorting are those of Shen, Coullard and Daskin (2003). The general theorem is not in the 2015 paper of Iwasaki et al. (read in full), but it is a short step from known facts: see `literature/novelty_check_v15.md`.
