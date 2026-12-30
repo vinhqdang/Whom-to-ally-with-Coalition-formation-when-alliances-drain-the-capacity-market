@@ -20,7 +20,7 @@ E-mail: vinh.dq4@buv.edu.vn\par ORCID: 0000-0002-3877-8024
 \end{center}
 
 \begin{abstract}\noindent
-Firms that share warehouses save site and safety-stock costs but pay for transport and coordination. In the cheapest division into groups, some group may break up however its cost is shared. We ask how much the cost rises when every group must have a nonempty core. For equal firms at one site the factor is at most 5/4, which is sharp. For different firms it is at most 2 if there is one site or sites are free, and at most 14 with many sites, site costs and metric distances. Without the triangle inequality it can grow logarithmically with the number of firms. Optimal solutions of the set-partitioning relaxation use only groups with a nonempty core, so pricing in column generation can ignore stability. In 360 random games with 14 firms, solved exactly, stability raised the least cost in @@Xpos@@, by at most 6.5\%.
+Firms that share warehouses save site and safety-stock costs but pay for transport and coordination. In the cheapest division into groups, some group may break up however its cost is shared. We ask how much the cost rises when every group must have a nonempty core. With one site the factor is at most 5/4 for any demands and transport costs, and this is sharp. It is at most 2 if sites are free, and at most 14 with many sites, site costs and metric distances. Without the triangle inequality it can grow logarithmically with the number of firms. Optimal solutions of the set-partitioning relaxation use only groups with a nonempty core, so pricing in column generation can ignore stability. In 360 random games with 14 firms, solved exactly, stability raised the least cost in @@Xpos@@, by at most 6.5\%.
 \end{abstract}
 \noindent\textit{Keywords:} collaborative logistics; coalition structure; core; price of stability; column generation; location--inventory
 
@@ -36,7 +36,7 @@ A division that is cheapest on paper need not last. If some members of a group c
 This paper studies that ratio, the \emph{price of stability}: the cost of the cheapest division in which every group has a nonempty core, divided by the cost of the cheapest division. A planner, a logistics service provider or a platform that proposes groups can read it as the premium paid for proposals that the members have no reason to leave. We make three contributions.
 
 \begin{enumerate}
-\item \emph{Bounds for warehouse sharing.} For one site and equal firms the price of stability is at most $5/4$, and this is sharp (Theorem \ref{same}). For firms with different demands and locations it is at most 2 if there is one site (Theorem \ref{golden}) or if opening a site is free (Theorem \ref{nosite}). With many sites, site costs and distances that obey the triangle inequality it is at most 14 (Theorem \ref{const}). The constant 14 is not meant to be tight. Its message is that the premium does not grow with the number of firms or sites. If the triangle inequality is dropped, the premium can grow logarithmically (Theorem \ref{log}).
+\item \emph{Bounds for warehouse sharing.} For one site the price of stability is at most $5/4$, whatever the demands and transport costs of the firms, and this is sharp (Theorem \ref{same}). If opening a site is free it is at most 2 (Theorem \ref{nosite}). With many sites, site costs and distances that obey the triangle inequality it is at most 14 (Theorem \ref{const}). The constant 14 is not meant to be tight. Its message is that the premium does not grow with the number of firms or sites. If the triangle inequality is dropped, the premium can grow logarithmically (Theorem \ref{log}).
 \item \emph{When stability is free.} At one site, a group whose coordination cost does not exceed the site cost has a nonempty core, whatever its demands and transport costs (Proposition \ref{free}). Beyond that point, groups can be worth forming and yet impossible to hold together (Proposition \ref{worth}).
 \item \emph{Computation.} We show that an optimal solution of the set-partitioning linear program puts weight only on groups with a nonempty core (Lemma \ref{support}). Stability can therefore be left out of the pricing problem, and the linear program bounds the cost of stable divisions as well. This gives stable divisions with proven gaps for up to 100 firms. Exact results for 14 firms show for which parameters stability costs something.
 \end{enumerate}
@@ -52,7 +52,7 @@ Section \ref{lit} reviews the literature and Section \ref{model} states the mode
 
 \paragraph{Price of stability.} The term was introduced for network design games, where it compares the best Nash equilibrium with the optimum \citep{Anshelevich2008}. \citet{ChauElbassioni2018} study groups of bounded size that share a cost by a fixed rule. For equal split they prove that divisions exist that no set of participants wants to leave, and that these cost at most a harmonic number times the optimum. Their bound applies to the worst stable division under a fixed rule, with deviations by any set of participants. We study the best division, let each group divide its cost freely and consider deviations inside groups. This notion is weaker, and under it constant factors hold for warehouse sharing with one site, with free sites or with metric distances. Our logarithmic lower bound holds for every way to divide costs.
 
-In the theory of clubs, a population that is not a multiple of the best club size leaves the core empty. This ``integer problem'' is known at least since \citet{Pauly1967}; see \citet{ScotchmerWooders1987} and \citet{Scotchmer2002}. The mechanism behind Theorem \ref{same} is the same. The club literature stresses that the loss becomes small in large populations; we bound it for every population.
+In the theory of clubs, a population that is not a multiple of the best club size leaves the core empty. This ``integer problem'' is known at least since \citet{Pauly1967}; see \citet{ScotchmerWooders1987} and \citet{Scotchmer2002}. The mechanism behind the worst case of Theorem \ref{same} is the same. The club literature stresses that the loss becomes small in large populations; we bound it for every population.
 
 \paragraph{Facility location.} Our cost function is close to that of the joint location--inventory model of \citet{Shen2003}. Their model also has working inventory; without coordination cost it reduces to ours if working inventory is left out or demand variances are proportional to means. \citet{ShuTeoShen2005} solve the pricing problem of the general model with two square-root terms through the arrangement of lines in the plane. Our pricing adapts this idea to a cost that also depends on the size of the group. For metric facility location, \citet{GoemansSkutella2004} relate the core of the grand coalition to a linear relaxation, \citet{PalTardos2003} give group-strategyproof cost shares that recover a constant fraction of the cost, and \citet{Hoefer2013} studies strategic cooperation in cost sharing games. There, all firms stay in one game and part of the cost may remain uncovered. In our setting each group covers its cost exactly, and the constant factor pays for splitting into more groups.
 
@@ -93,18 +93,22 @@ The interval is nonempty for every $n\ge3$, and the introductory example is the 
 
 \subsection{How much stability can cost}
 @@S:same@@
-The proof is in the Appendix. A group of equal firms is stable if and only if it is not larger than the size $k^*$ with the least cost per firm. A larger group can be split into two halves, and the halves cost at most a quarter more. The worst case is a cheapest group that is just one firm too large. Figure \ref{fig} shows the price of stability when all firms together are too many, for $K=0$. It jumps when the total coordination cost passes the site cost and then falls, with smaller peaks where a cheapest division into more groups again has groups that are too large.
+The proof divides each group of a cheapest partition into at most two parts. Two lemmas give the stability of the parts. By the reduction at the start of Section \ref{one} we set $d_i=0$ in this subsection. The first uses payments that are linear in the variance of a firm.
+@@S:pay@@
+@@P:pay@@
+@@S:half@@
+@@P:half@@
+By Lemma \ref{half}, a group of a cheapest partition can always be split into two stable halves. If the firms differ, halves can be too expensive, because the safety stock of two halves can cost up to $\sqrt2$ times that of the group. In that case coordination cost is small, and the group either is stable or becomes so after fewer than half of the firms, with a small share of the variance, are separated.
+@@P:same@@
+
+The bound is approached by a cheapest group that is just one firm too large, with no safety stock. Figure \ref{fig} shows the price of stability when all firms together are too many, for $K=0$. It jumps when the total coordination cost passes the site cost and then falls, with smaller peaks where a cheapest division into more groups again has groups that are too large.
 \begin{figure}[tbp]\centering\includegraphics{fig/onesite.pdf}
 \caption{Price of stability for equal firms at one site without safety stock ($K=0$). The horizontal axis is $\varphi(n)/F$. Exact values, by dynamic programming over group sizes.}\label{fig}\end{figure}
 
 \begin{remark} The constant depends on the notion of stability. Take the worst case of Theorem \ref{same} (see its proof) with $k\ge4$ firms, let costs be split equally and let any set of firms deviate, as in \citet{ChauElbassioni2018}. Up to relabelling, the only stable partition then has groups of $k-1$ and $1$ firms, and its ratio tends to $\frac32$. With free payments and deviations by any set of firms, no stable partition exists in this example.\end{remark}
 
-For firms with different demands, splitting into halves is no longer enough. Lemma \ref{peel} still gives a constant.
-@@S:golden@@
-@@P:golden@@
-
 \section{Several sites}\label{many}
-If opening a site is free, the bound of Theorem \ref{golden} carries over to any number of sites and arbitrary transport costs.
+With several sites a subgroup may prefer another site than its group, and the payments of Section \ref{one} need not work. If opening a site is free, Lemma \ref{peel} gives a constant for any number of sites and arbitrary transport costs.
 @@S:nosite@@
 @@P:nosite@@
 
@@ -119,15 +123,14 @@ Both proofs are in the Appendix. The proof of Theorem \ref{const} is by inductio
 \begin{figure}[tbp]\centering\includegraphics{fig/proof.pdf}
 \caption{The proof of Theorem \ref{const} (schematic). Squares are sites and dots are firms. (a) While transport, coordination and stock costs are large compared with the site cost, stable groups are removed one by one. (b) When the cost of site $j$ dominates, the firms are divided by their distance from $j$. (c) The near firms $U$ stay together at $j$; the far firms $A$ go to a cheaper site $l^*$ and the argument starts again.}\label{f:proof}\end{figure}
 
-\begin{remark} We do not claim that 14 is close to the true value. The best lower bound we know for metric distances is $\frac54$, from one site. The proofs of Proposition \ref{free}, Lemma \ref{peel} and Theorems \ref{golden}, \ref{nosite} and \ref{const} use of the safety stock cost only that it is nonnegative and nondecreasing and satisfies $V(S)\,s(T)/s(S)\le V(T)\le V(S)\sqrt{s(T)/s(S)}$ for $T\subseteq S$. Theorem \ref{same} uses the square root itself.\end{remark}
+\begin{remark} We do not claim that 14 is close to the true value. The best lower bound we know for metric distances is $\frac54$, from one site. The proofs of Proposition \ref{free}, Lemma \ref{peel} and Theorems \ref{nosite} and \ref{const} use of the safety stock cost only that it is nonnegative and nondecreasing and satisfies $V(S)\,s(T)/s(S)\le V(T)\le V(S)\sqrt{s(T)/s(S)}$ for $T\subseteq S$. Theorem \ref{same} uses the square root itself.\end{remark}
 
 Table \ref{summary} summarizes the results.
 \begin{table}[tbp]\centering\caption{Bounds on the price of stability in warehouse sharing}\label{summary}
 \begin{tabular}{@{}lll@{}}\toprule
 Setting&Upper bound&Worst case known\\\midrule
 One site, coordination cost of all firms at most the site cost&1&1\\
-One site, equal firms&$5/4$&$5/4$\\
-One site, any firms&2&$5/4$\\
+One site&$5/4$&$5/4$\\
 Many sites, no site cost, any transport cost&2&$1.10$\\
 Many sites, site costs, metric distances&14&$5/4$\\
 Many sites, site costs, any transport cost&$H_m$&$\frac12\log_2(n+1)$\\\bottomrule
@@ -199,7 +202,7 @@ $t$&$g$&unstable&max PoS&unstable&max PoS&unstable&max PoS\\\midrule
 \caption{Set A, 14 firms: number of games out of 10 in which the cheapest partition is unstable.}\label{f:heat}\end{figure}
 \begin{figure}[tbp]\centering\includegraphics{fig/spread.pdf}
 \caption{Set A: the exact price of stability of all 360 games by coordination cost. Each mark is one game; marks are spread sideways to be visible. The numbers count the games above 1.}\label{f:spread}\end{figure}
-Set A also tests the procedure of Section \ref{alg}, which does not list all groups. It finds a cheapest partition in @@Xfree@@ of 360 games and a cheapest stable partition in @@Xstab@@, including @@Xbind@@ of the @@Xpos@@ games in which the two differ. The largest error is @@Xerr@@\%. The gap between a cheapest stable partition and the linear bound can be much larger, up to @@Xlpgap@@\%, so a large gap does not mean a poor partition. In addition, the pricing method was compared with a list of all groups in 480 pricing problems, without a mismatch. The bounds of Sections \ref{one} and \ref{many} and Lemma \ref{metric} were checked numerically on small random instances, including each step of the construction in the proof of Theorem \ref{const}, without a violation.
+Set A also tests the procedure of Section \ref{alg}, which does not list all groups. It finds a cheapest partition in @@Xfree@@ of 360 games and a cheapest stable partition in @@Xstab@@, including @@Xbind@@ of the @@Xpos@@ games in which the two differ. The largest error is @@Xerr@@\%. The gap between a cheapest stable partition and the linear bound can be much larger, up to @@Xlpgap@@\%, so a large gap does not mean a poor partition. In addition, the pricing method was compared with a list of all groups in 480 pricing problems, without a mismatch. The bounds of Sections \ref{one} and \ref{many} and Lemma \ref{metric} were checked numerically on small random instances, including each step of the constructions in the proofs of Theorems \ref{same} and \ref{const}, without a violation.
 
 \subsection{Larger games}
 For more than 14 firms we report the \emph{premium}: how much more the best stable partition found costs than the best partition found. It is an estimate of the price of stability minus one. A proven bound is the gap, the distance of the stable partition to the linear bound.
@@ -235,10 +238,10 @@ The sufficient condition of Lemma \ref{metric} is strict. It holds for only @@Bc
 \section{Discussion}\label{disc}
 \paragraph{Implications.} The results suggest three rules for a planner who proposes groups. First, compare the coordination cost of a group with the cost of the site it saves. If the firms have only one possible site, a group is safe as long as the former is not larger. With several possible sites this rule can fail, since a subgroup may prefer another site; Lemma \ref{metric} then gives, for metric distances, a condition that covers the other sites as well. Second, do not judge a group only by its total saving. By Proposition \ref{worth}, a group can be cheaper than every division of it and still have no payment scheme that holds it. The cases to watch are groups slightly above the best size, when firms are similar and transport is cheap. Third, ask for stable groups from the start. In the games that we could solve exactly this cost nothing in nine of ten cases and at most 6.5\% otherwise. The bounds do not show that stability is cheap in every case, but they exclude a premium that grows with the size of the network when distances are metric.
 
-\paragraph{Limits.} Stability is internal: we do not consider firms that leave different groups to form a new one. If such deviations are allowed, stable partitions may not exist. The bound 14 is loose. The true constants are open: they lie between $5/4$ and 2 for one site and between $5/4$ and 14 for metric distances. Demands are independent and known in distribution, and each group uses one warehouse without a capacity limit. Coordination cost is the same for all pairs. A cost proportional to the number of members would change nothing, since it can be added to the transport costs $d_{ij}$. For free sites, convexity is enough. The other proofs use the quadratic form; for other growth rates the constants have to be derived again. The computations use random data, only 18 games for each size above 20 firms, and one distribution of locations and demands. For more than 14 firms the partitions are the best ones found, with a proven gap, and not always proven optima.
+\paragraph{Limits.} Stability is internal: we do not consider firms that leave different groups to form a new one. If such deviations are allowed, stable partitions may not exist. The bound 14 is loose. The true constants for several sites are open: they lie between 1.10 and 2 for free sites and between $5/4$ and 14 for metric distances. Demands are independent and known in distribution, and each group uses one warehouse without a capacity limit. Coordination cost is the same for all pairs. A cost proportional to the number of members would change nothing, since it can be added to the transport costs $d_{ij}$. For free sites, convexity is enough. The other proofs use the quadratic form; for other growth rates the constants have to be derived again. The computations use random data, only 18 games for each size above 20 firms, and one distribution of locations and demands. For more than 14 firms the partitions are the best ones found, with a proven gap, and not always proven optima.
 
 \section{Conclusions}\label{concl}
-Groups of firms that share a warehouse at least cost need not hold together, even if no division of the group would be cheaper. We measured the premium for groups that do hold. It is at most a constant factor for one site, for free sites, and for many sites with metric distances. It can grow logarithmically only when transport costs violate the triangle inequality. The linear relaxation of the grouping problem uses only stable groups, which makes stable divisions computable for 100 firms with small proven gaps. Two questions seem worth pursuing: the exact constant for metric distances, and bounds for warehouses with limited capacity.
+Groups of firms that share a warehouse at least cost need not hold together, even if no division of the group would be cheaper. We measured the premium for groups that do hold. It is at most a quarter of the least cost for one site, and at most a constant factor for free sites and for many sites with metric distances. It can grow logarithmically only when transport costs violate the triangle inequality. The linear relaxation of the grouping problem uses only stable groups, which makes stable divisions computable for 100 firms with small proven gaps. Two questions seem worth pursuing: the exact constant for metric distances, and bounds for warehouses with limited capacity.
 
 \section*{Data availability}
 Code, instances (random seeds) and results are available at \url{https://github.com/vinhqdang/whom-to-ally-with-coalition-formation-when-alliances-drain-the-capacity-market}.
@@ -288,7 +291,6 @@ Code, instances (random seeds) and results are available at \url{https://github.
 
 \appendix
 \section{Proofs}
-@@P:same@@
 @@P:log@@
 @@P:metric@@
 @@P:const@@

@@ -41,7 +41,7 @@ def peel(c,n,d,phi,s,K,be,ga,de,stop):
         T=b[1] or M; P.append(T); M^=T; e&=c[T]<=Phi(S)-Phi(bits(M))+1e-9
     return P,e
 def table(n,f): c=np.zeros(1<<n); c[1:]=[f(bits(m)) for m in range(1,1<<n)]; return c
-bad=dict.fromkeys(["A greedy stable, H bound","B group stable if phi<=F","B' iff when K=0","C core problem agrees with size<=k*","C running minimum of A iff size<=k*","C ratio<=5/4","D one site ratio<=2","E no site cost ratio<=2"],0); cnt=dict(bad); top=dict(A=1.,C=1.,D=1.,Dopt=1.,E=1.)
+bad=dict.fromkeys(["A greedy stable, H bound","B group stable if phi<=F","B' iff when K=0","C core problem agrees with size<=k*","C running minimum of A iff size<=k*","C ratio<=5/4","D greedy groups at one site, ratio<=2","E no site cost ratio<=2"],0); cnt=dict(bad); top=dict(A=1.,C=1.,D=1.,Dopt=1.,E=1.)
 def check(k,b): cnt[k]+=1; bad[k]+=not b
 H=lambda k:sum(1/i for i in range(1,k+1)); H_=lambda P,c:sum(c[p] for p in P)
 for rep in range(int(sys.argv[1])):
@@ -56,7 +56,8 @@ for rep in range(int(sys.argv[1])):
     for m in range(1,1<<n):
         if phi(q[m])<=F: check("B group stable if phi<=F",ok[m])
         if K==0 and abs(phi(q[m])-F)>1e-6: check("B' iff when K=0",ok[m]==(phi(q[m])<=F or q[m]==1))
-    P,e=peel(c,n,np.zeros(n),phi,s,K,0,2,2,lambda m:phi(q[m])<=F); check("D one site ratio<=2",e and all(ok[p] for p in P) and H_(P,c)<=F+2*(c[-1]-F)+1e-9); top["D"]=max(top["D"],H_(P,c)/c[-1])
+    # D: Lemma peel at one site; the manuscript has the sharper bound 5/4, checked in onesite_checks.py
+    P,e=peel(c,n,np.zeros(n),phi,s,K,0,2,2,lambda m:phi(q[m])<=F); check("D greedy groups at one site, ratio<=2",e and all(ok[p] for p in P) and H_(P,c)<=F+2*(c[-1]-F)+1e-9); top["D"]=max(top["D"],H_(P,c)/c[-1])
     o=best(c,n); top["Dopt"]=max(top["Dopt"],best(c,n,ok)/o if o>1e-9 else 1)
     # E: several sites, no site cost, arbitrary distances
     D=r.random((n,4))**r.choice([1,5])*2; C=table(n,lambda S:D[S].sum(0).min()+K*np.sqrt(s[S].sum())+phi(len(S))); j=D.sum(0).argmin()
