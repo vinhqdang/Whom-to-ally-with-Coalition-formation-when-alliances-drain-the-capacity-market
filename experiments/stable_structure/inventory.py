@@ -96,7 +96,7 @@ def grid(I,pi):
     return out
 class Pool:
     """groups that can still be part of a better partition: a partition with S costs at least base + reduced cost of S"""
-    def __init__(p,I,pi,lowest): p.I,p.pi,p.base,p.D=I,pi,pi.sum()+(I.n-1)*min(lowest,0),{}
+    def __init__(p,I,pi,lowest): p.late=False; p.I,p.pi,p.base,p.D=I,pi,pi.sum()+(I.n-1)*min(lowest,0),{}
     def add(p,C):
         for c in C:
             if c and c not in p.D: v=p.I.c(c); p.D[c]=(v,v-p.pi[list(c)].sum())
@@ -105,6 +105,7 @@ class Pool:
         eps=1e-7*abs(ub); C=[c for c,(v,q) in p.D.items() if c not in bad and p.base+q<ub-eps and (only is None or c in only)]
         if len({i for c in C for i in c})<p.I.n: return None
         r=milp([p.D[c][0] for c in C],constraints=LinearConstraint(mat(C,p.I.n),1,1),integrality=np.ones(len(C)),bounds=Bounds(0,1),options=dict(time_limit=tl,mip_rel_gap=1e-7))
+        p.late|=r.status==1
         if r.x is None: return None
         P=[C[i] for i in np.flatnonzero(r.x>.5)]; return P if sum(p.D[c][0] for c in P)<ub-eps else None
     def near(p,P,ub):
@@ -156,8 +157,14 @@ def solve(I,tl=60,search=120):
     P0,free=improve(P0,ub,set(),False,t1+search/2); s0=[st(c) for c in P0]
     if all(x is True for x in s0): P,obj=P0,free
     else:
-        S=[c for c in P0 if st(c) is True]+[(i,) for c in P0 if st(c) is not True for i in c]; seen.add(tuple(sorted(P0))); pool.near(P0,f(S)); P,obj=improve(S,f(S),{c for c in P0 if st(c) is not True},True,t1+search)
+        S=[c for c in P0 if st(c) is True]                                                     # start: every group without a core is split by the same procedure
+        for c in P0:
+            if st(c) is True: continue
+            if len(P0)==1: S=single; break
+            S+=[tuple(c[i] for i in q) for q in solve(I.sub(c),tl,search/8)["groups"]]
+        for c in S: st(c)
+        seen.add(tuple(sorted(P0))); pool.near(P0,f(S)); P,obj=improve(S,f(S),{c for c in P0 if st(c) is not True},True,t1+search)
         if obj<free: P0,free,s0=P,obj,[True]
-    alone=f(single); return dict(groups=[list(map(int,c)) for c in P],lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(pool.D),search_cut=cut,time_lp=tlp,time=time.time()-t)
+    alone=f(single); return dict(groups=[list(map(int,c)) for c in P],lp=r["bound"],lp_exact=r["exact"],cheapest_found=free,cheapest_found_unstable=sum(x is False for x in s0),undecided=sum(x is None for x in s0),stable=obj,gap_pct=100*(obj-r["bound"])/obj,alone=alone,together=I.c(range(n)),sizes=sorted(map(len,P),reverse=True),rounds=r["rounds"],columns=len(pool.D),search_cut=bool(cut or pool.late),time_lp=tlp,time=time.time()-t)
 if __name__=="__main__":
     n,seed,t,g,f=int(sys.argv[1]),int(sys.argv[2]),*map(float,sys.argv[3:6]); r=solve(Inst.random(n,seed,t,g,f)); print(n,seed,t,g,f,{k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()})

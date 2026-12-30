@@ -1,2 +1,23 @@
-# Whom-to-ally-with-Coalition-formation-when-alliances-drain-the-capacity-market
-https://onlinelibrary.wiley.com/journal/14753995
+# Whom to ally with: warehouse sharing groups that hold together
+
+Manuscript, proofs, code and results on the price of stability in warehouse sharing.
+
+- `paper/itor.pdf`: manuscript. `paper/body.tex` is the text; `sh paper/make.sh` copies the statements and proofs from `theory/price_of_stability.tex` and compiles.
+- `theory/price_of_stability.tex`: theorems and proofs.
+- `experiments/stable_structure/`: code. `results/stable_structure/`: stored results.
+
+Python 3.13, NumPy 2.5.3, SciPy 1.18.1, Numba 0.68.1, Matplotlib. From `experiments/stable_structure`:
+
+```bash
+python3 inventory_checks.py                                   # pricing and small games against exhaustive search
+python3 theory_checks.py 1000                                 # numerical checks of the theorems
+python3 metric_checks.py 1500 7
+python3 exact.py 0 1 100000 OUT                               # set A, 14 firms, exact
+python3 inventory_sensitivity.py 0 1 100000 OUT               # set B, 20 firms
+python3 inventory_run.py OUT 100000 10,20 30                  # set C, 10 and 20 firms
+python3 inventory_run.py OUT 100000 40,60,100 3               # set C, 40 to 100 firms
+```
+
+Runs append to `OUT` and can be resumed. Tables, figure and all numbers in the text come from `python3 experiments/stable_structure/paper_assets.py`, run in the root folder. Games are defined by their random seeds.
+
+The other folders hold earlier work that the manuscript does not use.
