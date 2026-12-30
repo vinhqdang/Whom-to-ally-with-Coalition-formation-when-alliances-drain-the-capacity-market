@@ -1,0 +1,20 @@
+1 set covering: 60 instances, 0 differ from tau/(tau*+eps), largest 1.3067
+2 metric, 7 firms, f=2: exact price of stability 1.2380; formula 1.2380
+  15 firms, f=4: lower bound 1.2889
+  31 firms, f=8: lower bound 1.3118
+  63 firms, f=16: lower bound 1.3228
+  1023 firms, f=256: lower bound 1.3327
+  15 firms, 16 sites: cheapest 22.5010, cheapest without groups at the further site 29.0000, ratio 1.2888
+3 solution of y=1+2exp(-y): 1.46306
+  p=0.3: 1.38800
+  p=0.1: 1.43933
+  p=0.03: 1.45607
+  p=0.01: 1.46073
+  p=0.001: 1.46282
+4 size of parts
+  k=30: smallest unstable part 17, m/k=0.5667, limit 0.5291
+  k=100: smallest unstable part 54, m/k=0.5400, limit 0.5291
+  k=1000: smallest unstable part 530, m/k=0.5300, limit 0.5291
+  k=12 exact: all together cheapest True, unstable sizes among equal firms [7, 8, 9, 10, 11]
+5 three firms: price of stability 1.0, linear bound 2.625, cheapest 2.75
+6 equivalence, mismatches: 0

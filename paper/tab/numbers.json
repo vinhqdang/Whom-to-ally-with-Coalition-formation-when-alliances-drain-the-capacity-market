@@ -19,5 +19,17 @@
 "Bgap": "2.08",
 "Bsmall": 349,
 "Bcert": 130,
-"Bgroups": 1139
+"Bgroups": 1139,
+"Dpos": 22,
+"Dmax": "1.040",
+"Dfree": 240,
+"Dstab": 240,
+"Xshare": 33,
+"Mbad": 573,
+"Mgood": 2129,
+"Mneg": "2.6\\cdot10^{-5}",
+"Mpos": "9.6\\cdot10^{-6}",
+"Xmin": "5.4\\cdot10^{-5}",
+"Xglob": 119,
+"Dglob": 94
 }

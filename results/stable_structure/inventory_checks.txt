@@ -1,1 +1,2 @@
-480 pricing problems and 24 games: 0 mismatches; 1050 groups with an empty core; stability raises the cheapest cost in 0 games; 13s
+480 pricing problems and 24 games: 0 mismatches; 1050 groups with an empty core; stability raises the cheapest cost in 0 games; 12s
+4000 degenerate pricing problems: 0 mismatches

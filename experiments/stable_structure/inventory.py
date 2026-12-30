@@ -24,8 +24,10 @@ def sweep(y,s,f,K,phi,A,B,T):
     for k in range(1,n+1): best[k]=f+Y[k]+K*np.sqrt(V[k])+phi[k]; sets[k,:k]=o[:k]
     for e in range(len(T)):
         i,j=A[e],B[e]; p,q=pos[i],pos[j]
-        if abs(p-q)==1: lo=min(p,q); hi=lo; i,j=o[lo],o[lo+1]; o[lo],o[lo+1]=j,i; pos[i],pos[j]=lo+1,lo
-        else:                                                                                  # several pairs cross at the same point: sort again just after it
+        near=1e-12*T[e]; more=e+1<len(T) and T[e+1]-T[e]<=near; tied=more or (e>0 and T[e]-T[e-1]<=near)
+        if more: continue                                                                      # several pairs cross at the same point: wait for the last of them
+        if abs(p-q)==1 and not tied: lo=min(p,q); hi=lo; i,j=o[lo],o[lo+1]; o[lo],o[lo+1]=j,i; pos[i],pos[j]=lo+1,lo
+        else:                                                                                  # and sort again just after it
             miss+=1; t=T[e]*(1+1e-12) if e+1==len(T) else .5*(T[e]+T[e+1]); o=np.argsort(y+t*s); lo=0; hi=n-2
             for r in range(n): pos[o[r]]=r
         for r in range(lo,hi+1): Y[r+1]=Y[r]+y[o[r]]; V[r+1]=V[r]+s[o[r]]
