@@ -8,4 +8,9 @@
 | Bouchery, Hezarkhani, Stauffer 2022, doi 10.1016/j.trb.2022.08.007 (open version, searched for core and stability, main results read) | platoon formation and cost shares, core may be empty | no bound on the cost of stable partitions |
 | Vazirani, Approximation Algorithms, Example 13.4 (read) | n=2^k-1, fractional cover 2n/(n+1), integral cover k | citation confirmed |
 
-Not yet read: Cardinal and Hoefer 2010 (10.1016/j.tcs.2010.02.005); Guha and Khuller 1999 (10.1006/jagm.1998.0993); Lovasz 1975 (10.1016/0012-365X(75)90058-8). Deng, Ibaraki, Nagamochi 1999 only through its use in Bachrach et al. and Hoefer.
+## Added after reading the publisher versions
+
+- Cardinal and Hoefer 2010 (introduction, results table and statements of the theorems on the price of stability read): price of stability of Nash equilibria, not of core-stable partitions. It is 1 if every player has one client (Theorem 5 for covering), up to k-1 for covering and k-2 for metric facility location when players own several clients. No overlap with the bounds 5/4, 2, 14; cited, difference explained.
+- Guha and Khuller 1999, Section 5: a family of metric instances (distances c and 3c) whose integral cost is up to 1.463 times the fractional cost. **Our metric lower bound therefore rests on a known integrality gap.** New is only the additional site that turns it into a price of stability. The paper now says so. The hardness statement assumes that NP is not in DTIME(n^O(log log n)).
+- Lovasz 1975, Corollary 2: integral cover <= (1+1/2+...+1/d) fractional cover. Citation confirmed.
+- Deng, Ibaraki, Nagamochi 1999: publisher version not available. The statement we use (core nonempty iff the linear program has an integral optimum) is quoted in the same form by Hoefer, by Cardinal and Hoefer, by Bachrach et al. and by Bouchery et al.
