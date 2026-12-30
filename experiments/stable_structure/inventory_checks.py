@@ -20,9 +20,17 @@ for seed in range(24):
     a,b=best(0),best(1); cost+=b>a+1e-6; L=lpall(range(len(C)),range(n)); L2=lpall(list(np.flatnonzero(ok)),range(n)); x=solve(I); e=[abs(L-L2)>1e-6,abs(x["lp"]-L)>1e-4,abs(x["stable"]-b)>1e-5]; bad+=any(e)
     if any(e): print("MISMATCH",seed,n,L,L2,x["lp"],a,b,x["stable"])
 print(f"{k} pricing problems and 24 games: {bad} mismatches; {emp} groups with an empty core; stability raises the cheapest cost in {cost} games; {time.time()-t:.0f}s")
+def ties(I,pi):
+    """some site has two crossing points within rounding distance, as in sweep"""
+    a,b=np.triu_indices(I.n,1); ds=I.s[a]-I.s[b]; out=False
+    for j in range(I.m):
+        y=I.d[:,j]-pi
+        with np.errstate(divide="ignore",invalid="ignore"): th=(y[b]-y[a])/ds
+        T=np.sort(th[np.isfinite(th)&(th>0)]); out|=bool(np.any(np.diff(T)<=1e-12*T[1:]))
+    return out
 # small integers: many values cross at the same point
-r=np.random.default_rng(3); bad=0
+r=np.random.default_rng(3); bad=tied=0
 for _ in range(4000):
-    n=int(r.integers(3,8)); q=int(r.integers(2,5)); s=r.integers(1,q+1,n).astype(float); d=r.integers(0,q+1,(n,2)).astype(float); k=np.arange(n+1); I=Inst(s,d,r.integers(0,3,2),float(r.choice([0,1,3,6])),r.choice([0,.5,1])*k*(k-1)/2); pi=r.integers(0,2*q+1,n).astype(float)
+    n=int(r.integers(3,8)); q=int(r.integers(2,5)); s=r.integers(1,q+1,n).astype(float); d=r.integers(0,q+1,(n,2)).astype(float); k=np.arange(n+1); I=Inst(s,d,r.integers(0,3,2),float(r.choice([0,1,3,6])),r.choice([0,.5,1])*k*(k-1)/2); pi=r.integers(0,2*q+1,n).astype(float); tied+=ties(I,pi)
     bad+=price(I,pi)[0]>1e-9+min(I.c([i for i in range(n) if m>>i&1])-sum(pi[i] for i in range(n) if m>>i&1) for m in range(1,1<<n))
-print(f"4000 degenerate pricing problems: {bad} mismatches")
+print(f"4000 degenerate pricing problems: {bad} mismatches; {tied} with tied crossings")

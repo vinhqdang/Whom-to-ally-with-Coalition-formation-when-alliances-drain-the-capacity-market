@@ -1,4 +1,4 @@
-1 set covering: 60 instances, 0 differ from tau/(tau*+eps), largest 1.3067
+1 set covering: 60 instances, 0 differ from tau/(tau*+eps), largest 1.3067; linear bound differs from tau* in 0
 2 metric, 7 firms, f=2: exact price of stability 1.2380; formula 1.2380
   15 firms, f=4: lower bound 1.2889
   31 firms, f=8: lower bound 1.3118

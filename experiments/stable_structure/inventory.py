@@ -17,23 +17,38 @@ class Inst:
         r=np.random.default_rng(seed); X=r.random((n,2)); sd=r.uniform(10,100,n); D=np.sqrt(((X[:,None]-X[None])**2).sum(2))*t; k=np.arange(n+1); return Inst(sd**2,D,np.full(n,float(f)),1.,g*k*(k-1)/2)
 @njit(cache=False)
 def sweep(y,s,f,K,phi,A,B,T):
-    """one site: for every size k the best value over theta>0 and its set.  Between crossing points only two neighbours swap, so each event costs O(1)."""
+    """one site: for every size k the best value over theta>0 and its set.  Between crossing points only two neighbours swap, so each event costs O(1); a run of tied crossings costs O(b log b) for its b firms."""
     n=len(y); o=np.argsort(s,kind="mergesort"); o=o[np.argsort(y[o],kind="mergesort")]; pos=np.empty(n,np.int64); Y=np.zeros(n+1); V=np.zeros(n+1); best=np.empty(n+1); sets=np.zeros((n+1,n),np.int64); miss=0
     for q in range(n): pos[o[q]]=q; Y[q+1]=Y[q]+y[o[q]]; V[q+1]=V[q]+s[o[q]]
     best[0]=np.inf
     for k in range(1,n+1): best[k]=f+Y[k]+K*np.sqrt(V[k])+phi[k]; sets[k,:k]=o[:k]
+    stamp=np.full(n,-1,np.int64); inv=np.empty(n,np.int64); start=0
     for e in range(len(T)):
         i,j=A[e],B[e]; p,q=pos[i],pos[j]
         near=1e-12*T[e]; more=e+1<len(T) and T[e+1]-T[e]<=near; tied=more or (e>0 and T[e]-T[e-1]<=near)
         if more: continue                                                                      # several pairs cross at the same point: wait for the last of them
-        if abs(p-q)==1 and not tied: lo=min(p,q); hi=lo; i,j=o[lo],o[lo+1]; o[lo],o[lo+1]=j,i; pos[i],pos[j]=lo+1,lo
-        else:                                                                                  # and sort again just after it
-            miss+=1; t=T[e]*(1+1e-12) if e+1==len(T) else .5*(T[e]+T[e+1]); o=np.argsort(y+t*s); lo=0; hi=n-2
-            for r in range(n): pos[o[r]]=r
-        for r in range(lo,hi+1): Y[r+1]=Y[r]+y[o[r]]; V[r+1]=V[r]+s[o[r]]
-        for k in range(lo+1,hi+2):
-            v=f+Y[k]+K*np.sqrt(V[k])+phi[k]
-            if v<best[k]-1e-12: best[k]=v; sets[k,:k]=o[:k]
+        if tied:                                                                               # the run start..e: only its firms change order, inside their own positions
+            t=T[e]*(1+1e-12) if e+1==len(T) else .5*(T[e]+T[e+1]); b=0
+            for r in range(start,e+1):
+                for x in range(2):
+                    w=A[r] if x==0 else B[r]
+                    if stamp[w]!=e: stamp[w]=e; inv[b]=w; b+=1
+            ps=np.sort(pos[inv[:b]]); fs=inv[:b][np.argsort(y[inv[:b]]+t*s[inv[:b]])]
+            for r in range(b): o[ps[r]]=fs[r]; pos[fs[r]]=ps[r]
+            for r in range(b):                                                                 # every block of these positions is contiguous, so the prefix sums go through them one by one
+                p=ps[r]; Y[p+1]=Y[p]+y[o[p]]; V[p+1]=V[p]+s[o[p]]; k=p+1
+                v=f+Y[k]+K*np.sqrt(V[k])+phi[k]
+                if v<best[k]-1e-12: best[k]=v; sets[k,:k]=o[:k]
+        else:
+            if abs(p-q)==1: lo=min(p,q); hi=lo; i,j=o[lo],o[lo+1]; o[lo],o[lo+1]=j,i; pos[i],pos[j]=lo+1,lo
+            else:                                                                              # rounding only: sort again just after the crossing
+                miss+=1; t=T[e]*(1+1e-12) if e+1==len(T) else .5*(T[e]+T[e+1]); o=np.argsort(y+t*s); lo=0; hi=n-2
+                for r in range(n): pos[o[r]]=r
+            for r in range(lo,hi+1): Y[r+1]=Y[r]+y[o[r]]; V[r+1]=V[r]+s[o[r]]
+            for k in range(lo+1,hi+2):
+                v=f+Y[k]+K*np.sqrt(V[k])+phi[k]
+                if v<best[k]-1e-12: best[k]=v; sets[k,:k]=o[:k]
+        start=e+1
     return best,sets,miss
 def price(I,pi,keep=1):
     """exact minimum of c(S)-pi(S) over all nonempty S, and a list of (value,set): the best set of every site, or of every site and size if keep>1"""

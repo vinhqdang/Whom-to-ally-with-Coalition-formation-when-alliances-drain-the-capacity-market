@@ -3,7 +3,7 @@ import re, json
 T=open("theory/price_of_stability.tex").read(); B=open("paper/body.tex").read()
 for k,v in (json.load(open("paper/tab/numbers.json"))|json.load(open("paper/tab/fignumbers.json"))).items(): B=B.replace(f"@@{k}@@",str(v))
 def stmt(k):
-    m=re.search(r"\\begin\{(theorem|lemma|proposition)\}\\label\{"+k+r"\}(.*?)\\end\{\1\}\s*\\begin\{proof\}(.*?)\\end\{proof\}",T,re.S); return m.group(1),m.group(2).strip(),m.group(3).strip()
+    m=re.search(r"\\begin\{(theorem|lemma|proposition|corollary)\}\\label\{"+k+r"\}(.*?)\\end\{\1\}\s*\\begin\{proof\}(.*?)\\end\{proof\}",T,re.S); return m.group(1),m.group(2).strip(),m.group(3).strip()
 def sub(m):
     what,k=m.group(1),m.group(2); e,s,p=stmt(k); p=p.replace(r"\cite{sh}",r"\citep{Bondareva1963,Shapley1967}")
     if what=="S": return f"\\begin{{{e}}}\\label{{{k}}}{s}\\end{{{e}}}"

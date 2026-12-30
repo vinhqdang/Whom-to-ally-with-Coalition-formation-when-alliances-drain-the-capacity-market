@@ -29,13 +29,13 @@ def pos(c,n,lazy=True):
     ok=np.ones(1<<n,bool); C=best(c,ok,n); ok=np.array([m>0 and core(c,m) for m in range(1<<n)]); return best(c,ok,n)/C,ok
 def game(D,f): # D firms x sites
     n=len(D); B=((np.arange(1<<n)[:,None]>>np.arange(n))&1).astype(float); c=(B@D+f).min(1); c[0]=0; return c
-r=np.random.default_rng(1); num=bad=0; top=0
+r=np.random.default_rng(1); num=bad=0; top=0; lin=0
 while num<60:
     n=int(r.integers(4,8)); m=int(r.integers(4,9)); A=(r.random((n,m))<.5); A[:,0]|=~A.any(1)
     ts=linprog(np.ones(m),A_ub=-A.astype(float),b_ub=-np.ones(n),method="highs").fun; tau=next(k for k in range(1,m+1) if any(A[:,list(q)].any(1).all() for q in itertools.combinations(range(m),k)))
     if tau<=ts+1e-6: continue
-    e=(tau-ts)*r.uniform(.05,.9); D=np.c_[np.where(A,0,ts+e+1),np.zeros(n)]; p,_=pos(game(D,np.r_[np.ones(m),ts+e]),n); num+=1; bad+=abs(p-tau/(ts+e))>1e-7; top=max(top,p)
-print(f"1 set covering: {num} instances, {bad} differ from tau/(tau*+eps), largest {top:.4f}")
+    e=(tau-ts)*r.uniform(.05,.9); D=np.c_[np.where(A,0,ts+e+1),np.zeros(n)]; c=game(D,np.r_[np.ones(m),ts+e]); p,_=pos(c,n); L=linprog(c[1:],A_eq=((np.arange(1,1<<n)[:,None]>>np.arange(n))&1).T,b_eq=np.ones(n),method="highs").fun; lin+=abs(L-ts)>1e-7; num+=1; bad+=abs(p-tau/(ts+e))>1e-7; top=max(top,p)
+print(f"1 set covering: {num} instances, {bad} differ from tau/(tau*+eps), largest {top:.4f}; linear bound differs from tau* in {lin}")
 def vec(k,f,eps):
     X=range(1,1<<k); A=np.array([[bin(x&a).count("1")%2 for a in X] for x in X]); n=len(A); ts=n/2**(k-1); return A,n,np.c_[np.where(A,1,3),np.ones(n)],np.r_[np.full(n,f),ts*f+eps]
 A,n,D,f=vec(3,2.,1e-3); p,_=pos(game(D,f),n); print(f"2 metric, 7 firms, f=2: exact price of stability {p:.4f}; formula {13/(10.5+1e-3):.4f}")
