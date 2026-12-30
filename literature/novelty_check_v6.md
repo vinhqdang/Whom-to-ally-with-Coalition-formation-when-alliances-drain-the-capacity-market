@@ -26,7 +26,7 @@ coalition-structure result for finitely many anticipating firms, and its product
 | Alliances among three competing retailers on supply exchanges | Granot and Sosic (2005), *Manage. Sci.* 51(1), 92-105, 10.1287/mnsc.1040.0213 | abstract |
 | Groups of power producers with market power against pooling of uncertainty | Zhang, Johari, Rajagopal (2015), *IEEE Trans. Power Syst.* 30(3), 1624-1632, 10.1109/tpwrs.2014.2385869 | abstract; the text has no notion of leaving a group (keyword search) |
 | Coalition structure for economic lot-sizing, no externality mentioned | Razghandi, Amoozad Mahdiraji, Mehregan, Garza-Reyes (2026), *Oper. Manag. Res.* 19(3), 51, 10.1007/s12063-026-00616-w | **abstract only** |
-| Alliance formation in the target journal | Peng, Cai, Xu, Yang, Zhang (2026), *Int. Trans. Oper. Res.*, 10.1111/itor.70190 | abstract |
+| Alliance formation in logistics | Peng, Cai, Xu, Yang, Zhang (2026), *Int. Trans. Oper. Res.*, 10.1111/itor.70190 | abstract |
 
 ## 3. The closest gap
 
