@@ -1,0 +1,23 @@
+{
+"Cmed": "33",
+"Cmax": "254",
+"Cgap": "0.83",
+"Ccut": " In 14 games an integer program or the search as a whole reached its time limit.",
+"Xpos": 36,
+"Xmax": "1.065",
+"Xmed": "1.018",
+"Xg8": 30,
+"Xall": 20,
+"Xfree": 360,
+"Xstab": 359,
+"Xbind": 35,
+"Xerr": "0.13",
+"Xlpgap": "8.8",
+"Bcut": " In 1 game an integer program reached its time limit.",
+"Bpos": 17,
+"Bprem": "1.11",
+"Bgap": "2.08",
+"Bsmall": 349,
+"Bcert": 130,
+"Bgroups": 1139
+}

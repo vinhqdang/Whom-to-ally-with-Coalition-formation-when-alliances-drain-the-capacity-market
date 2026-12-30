@@ -14,7 +14,7 @@ un=lambda L:sum(d["cheapest_found_unstable"]>0 for d in L); rows=[]; B=G.pop("B"
 for n,L in sorted(G.items()):
     t=a(lambda d:d["time"],L); rows.append(f"{n} & {len(L)} & {un(L)} & {a(extra,L).max():.2f} & {np.median(a(gap,L)):.2f} & {a(gap,L).max():.2f} & {np.median(a(lambda d:100*(1-d['stable']/d['alone']),L)):.0f} & {np.median(a(lambda d:100*(1-d['stable']/d['together']),L)):.0f} & {np.median(a(lambda d:d['sizes'][0],L)):.0f} & {np.median(t):.1f} & {t.max():.1f} \\\\")
 T.update(Cmed=f"{np.median(t):.0f}",Cmax=f"{t.max():.0f}",Cgap=f"{a(gap,A).max():.2f}"); lpcut=sum(not d["lp_exact"] for d in A); cut=sum(d["search_cut"] for d in A)
-T["Ccut"]=(f" In {lpcut} game{'s' if lpcut>1 else ''} the linear program reached its time limit; the bound is valid." if lpcut else "")+(f" In {cut} game{'s' if cut>1 else ''} the search of Steps 3 to 5 reached its time limit." if cut else "")
+T["Ccut"]=(f" In {lpcut} game{'s' if lpcut>1 else ''} the linear program reached its time limit; the bound is valid." if lpcut else "")+(f" In {cut} game{'s' if cut>1 else ''} an integer program or the search as a whole reached its time limit." if cut else "")
 open("paper/tab/size.tex","w").write("\n".join(rows)+"\n")
 ts,gs,fs=(sorted({d["key"][i] for d in S}) for i in(2,3,4))
 def table(name,L,cell):
@@ -29,7 +29,7 @@ pos_=lambda d:d["stable"]/d["cheapest"]; hit=lambda k,d:d["cg_"+k]<=d[k]*(1+1e-6
 table("sens",S,lambda Q:f"{un(Q)} & {a(extra,Q).max():.2f} & {a(gap,Q).max():.2f}"); table("exact",X,lambda Q:f"{sum(d['unstable_groups']>0 for d in Q)} & {a(pos_,Q).max():.3f}")
 P=[d for d in X if d["unstable_groups"]]; assert all(pos_(d)>1+1e-7 for d in P) and all(pos_(d)<1+1e-7 for d in X if not d["unstable_groups"])
 T.update(Xpos=len(P),Xmax=f"{max(map(pos_,P)):.3f}",Xmed=f"{np.median([pos_(d) for d in P]):.3f}",Xg8=sum(d["key"][3]==8 for d in P),Xall=sum(d["sizes_cheapest"]==[14] for d in P),Xfree=sum(hit("cheapest",d) for d in X),Xstab=sum(hit("stable",d) for d in X),Xbind=sum(hit("stable",d) for d in P),Xerr=f"{max(100*(d['cg_stable']/d['stable']-1) for d in X):.2f}",Xlpgap=f"{max(100*(d['stable']/d['cg_lp']-1) for d in X):.1f}")
-C=[d for d in S if d["key"][3:]==[8,400]]; T.update(Bpos=un(S),Bprem=f"{a(extra,S).max():.2f}",Bgap=f"{a(gap,S).max():.2f}",Bsmall=int((a(gap,S)<1).sum()),Bcert=sum(d["certified"] for d in S),Bgroups=sum(d["pairs_or_more"] for d in S)); assert un([d for d in C if d["key"][2]<200])==0
+C=[d for d in S if d["key"][3:]==[8,400]]; cb=sum(d["search_cut"] for d in S); T["Bcut"]=f" In {cb} game{'s' if cb>1 else ''} an integer program reached its time limit." if cb else ""; T.update(Bpos=un(S),Bprem=f"{a(extra,S).max():.2f}",Bgap=f"{a(gap,S).max():.2f}",Bsmall=int((a(gap,S)<1).sum()),Bcert=sum(d["certified"] for d in S),Bgroups=sum(d["pairs_or_more"] for d in S)); assert un([d for d in C if d["key"][2]<200])==0
 json.dump(T,open("paper/tab/numbers.json","w"),indent=0); print(T); print("largest exact values",sorted(((round(pos_(d),4),d["key"]) for d in P),reverse=True)[:5])
 print("time of the exact method: median %.2f max %.1f"%(np.median([d["time"] for d in X]),max(d["time"] for d in X))); print("set C unstable",un(A),"set B largest group",np.median(a(lambda d:d["sizes"][0],S)))
 # figure 1: equal firms, one site, no safety stock
