@@ -22,8 +22,8 @@ import exact as E
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 DARK, GRAY, LGRAY = "#191919", "#666666", "#d9d9d9"
 R, OUT, TAB = "results/stable_structure/", "paper/fig/", "paper/tab/fignumbers.json"
-plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix", "font.size": 8,
-                     "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
+plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix", "font.size": 9.6,
+                     "axes.titlesize": 9.6, "axes.labelsize": 9.6, "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 9,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": DARK, "axes.labelcolor": DARK,
                      "xtick.color": DARK, "ytick.color": DARK, "text.color": DARK, "legend.frameon": False,
                      "pdf.fonttype": 42, "axes.linewidth": 0.6, "lines.linewidth": 1.2})
@@ -153,9 +153,9 @@ def fig_proof():
 # ---------------------------------------------------------------- figure 3
 def fig_flow():
     """flowchart of the procedure in the section on computing stable partitions (no data)"""
-    fig = plt.figure(figsize=(6.4, 3.4)); ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 6.4); ax.set_ylim(0, 3.4); ax.axis("off")
-    FS = 7.5
+    fig = plt.figure(figsize=(6.4, 3.6)); ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 6.4); ax.set_ylim(0, 3.5); ax.axis("off")
+    FS = 9
 
     def box(cx, cy, w, h, text, fill="white", shape="box"):
         if shape == "box":
@@ -167,11 +167,11 @@ def fig_flow():
     def arr(p, q):
         ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="-|>", color=DARK, lw=0.8, shrinkA=0, shrinkB=0, mutation_scale=7))
 
-    W, H = 1.8, 0.66
+    W, H = 1.86, 0.84
     c1, c2, c3, row1, row2 = 0.95, 3.12, 5.2, 2.85, 1.55
-    box(c1, row1, W, H, "1 Lower bound: column generation,\nexact pricing, gives $L$ and duals")
-    box(c2, row1, W, H, "2 Pool: generated groups, best group\nof every site and size; integer program\ngives a first partition")
-    box(c3, row1, W, H, "3 Cheapest partition: integer\nprogram over the pool, add neighbours,\nrepeat")
+    box(c1, row1, W, H, "1 Lower bound: column\ngeneration, exact pricing;\ngives $L$ and duals")
+    box(c2, row1, W, H, "2 Pool: generated groups,\nbest group of every site and\nsize; integer program gives\na first partition")
+    box(c3, row1, W, H, "3 Cheapest partition: integer\nprogram over the pool,\nadd neighbours, repeat")
     box(c3, row2, W, H, "4 Stability test: linear\nprogram for each group")
     box(c2, row2, 1.8, 0.8, "all groups\nstable?", fill="#f2f2f2", shape="diamond")
     box(c1, row2, W, H, "Stable partition with\nproven gap", fill="#f2f2f2")
@@ -181,12 +181,12 @@ def fig_flow():
     arr((c3, row1 - H / 2), (c3, row2 + H / 2))
     arr((c3 - W / 2, row2), (c2 + 0.9, row2))
     arr((c2 - 0.9, row2), (c1 + W / 2, row2))
-    ax.text(2.04, row2 + 0.1, "yes", ha="center", va="bottom", fontsize=7)
+    ax.text(2.04, row2 + 0.1, "yes", ha="center", va="bottom", fontsize=8.4)
     arr((c2, row2 - 0.4), (c2, 0.45 + 0.35))
-    ax.text(c2 + 0.08, 1.0, "no", ha="left", va="center", fontsize=7)
+    ax.text(c2 + 0.08, 1.0, "no", ha="left", va="center", fontsize=8.4)
     ax.plot([c2 + 1.375, 6.3, 6.3], [0.45, 0.45, row1], color=DARK, lw=0.8, zorder=0)
     arr((6.3, row1), (c3 + W / 2, row1))
-    ax.text(5.45, 0.52, "repeat steps 3 and 4", ha="center", va="bottom", fontsize=7)
+    ax.text(5.45, 0.52, "repeat steps 3 and 4", ha="center", va="bottom", fontsize=8.4)
     fig.savefig(OUT + "flow.pdf", **SAVE)
     plt.close(fig)
 
@@ -313,7 +313,7 @@ def fig_walk():
         if C == six: group_outline(pa, X[list(C)], r=0.05, color=ORANGE, ls="--", lw=1.2)
         else: group_outline(pa, X[list(C)], r=0.05, color=BLUE, lw=1.2)
     cx, cy = X[list(six)].mean(0)
-    pa.text(cx + 0.12, X[list(six), 1].min() - 0.07, "empty core", color=DARK, ha="left", va="center", fontsize=7.5)
+    pa.text(cx + 0.12, X[list(six), 1].min() - 0.07, "empty core", color=DARK, ha="left", va="center", fontsize=9)
     pa.set_title("(a) Cheapest partition", loc="left")
     pa.text(0.5, -0.12, f"cost {F0[-1]:.1f}", transform=pa.transAxes, ha="center", va="top")
     for C in stab:
@@ -332,7 +332,7 @@ def fig_walk():
         group_outline(pb, X[list(q)], r=r, color=col, ls=ls, lw=1.3)
         handles.append(Line2D([], [], color=col, ls=ls, lw=1.3, label=f"{len(q)} firms, cost {I.c(q):.1f}"))
     firm_dots(pb, zoom, ms=3.2)
-    pb.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02), fontsize=7, handlelength=2.2, labelspacing=0.3)
+    pb.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02), fontsize=8.4, handlelength=2.2, labelspacing=0.3)
     pb.text(0.5, -0.46, f"half of the three costs:\n{Xdiv:.1f} < {Ycost:.1f} = cost of the group", transform=pb.transAxes, ha="center", va="top")
     fig.subplots_adjust(left=0.01, right=0.99, top=0.9, bottom=0.3); fig.canvas.draw()
     ya = pa.get_position().y1; fig.text(pb.get_position().x0, ya + 6 / 72 / fig.get_figheight(), "(b) Why it breaks", ha="left", va="baseline")
@@ -383,7 +383,7 @@ def fig_colgen():
     pa.set_title("(a) Value by iteration", loc="left")
     pb.plot(it, cols, color=DARK, lw=1.2)
     pb.set_xlabel("iteration"); pb.set_ylabel("groups in the linear program")
-    pb.annotate(f"{cols[-1]} groups", (it[-1], cols[-1]), xytext=(-6, 4), textcoords="offset points", ha="right", va="bottom")
+    pb.annotate(f"{cols[-1]} groups", (it[-1], cols[-1]), xytext=(0, -9), textcoords="offset points", ha="right", va="top")
     pb.set_title("(b) Size of the linear program", loc="left")
     for ax in (pa, pb):
         ax.set_xlim(0, it[-1] * 1.02)
@@ -412,7 +412,7 @@ def fig_heat():
         for a_ in range(len(ts)):
             for b_ in range(len(gs)):
                 v = M[a_, b_]
-                ax.text(b_ + .5, a_ + .5, f"{int(v)}", ha="center", va="center", color="white" if v >= 5 else DARK, fontsize=7.5)
+                ax.text(b_ + .5, a_ + .5, f"{int(v)}", ha="center", va="center", color="white" if v >= 5 else DARK, fontsize=9)
         ax.set_xticks(np.arange(len(gs)) + .5); ax.set_xticklabels([f"{g:g}" for g in gs])
         ax.set_yticks(np.arange(len(ts)) + .5); ax.set_yticklabels([f"{t:g}" for t in ts])
         ax.set_xlabel("coordination cost $g$")
@@ -422,7 +422,7 @@ def fig_heat():
         for s_ in ax.spines.values(): s_.set_visible(False)
     fig.subplots_adjust(left=0.07, right=0.88, top=0.9, bottom=0.18)
     cb = fig.colorbar(mesh, cax=fig.add_axes([0.91, 0.18, 0.014, 0.72]), ticks=[0, 2, 4, 6, 8, 10])
-    cb.set_label("unstable games (of 10)", fontsize=7.5); cb.outline.set_visible(False)
+    cb.set_label("unstable games (of 10)", fontsize=9); cb.outline.set_visible(False)
     save(fig, "heat.pdf")
 
 
@@ -469,7 +469,7 @@ def fig_scale():
             ax.plot(x, y, "o", ms=2.4, mfc=LGRAY, mec=GRAY, mew=0.3, ls="none", zorder=1)
             med = float(np.median(y)); meds[(key, n)] = med
             ax.plot([i - .3, i + .3], [med, med], color=DARK, lw=1.5, zorder=3)
-            ax.text(i + .33, med, (f"{med:.0f}" if med >= 10 else f"{med:.1f}") if key == "t" else f"{med:.2f}", va="center", ha="left", fontsize=7)
+            ax.text(i + (.33 if key == "t" else 0), med if key == "t" else -0.045, (f"{med:.0f}" if med >= 10 else f"{med:.1f}") if key == "t" else f"{med:.2f}", va="center", ha="left" if key == "t" else "center", fontsize=8.4)
     assert int(round(meds[("t", 100)])) == 33 and int(round(max(d["time"] for d in SET_C))) == 254
     assert f"{max(max(0., 100 * (d['stable'] / d['lp'] - 1)) for d in SET_C):.2f}" == "0.83"
     for ax in (pa, pb):
@@ -478,7 +478,7 @@ def fig_scale():
     pa.set_yscale("log"); pa.set_ylabel("computing time (s)")
     pa.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}")); pa.yaxis.set_minor_formatter(NullFormatter())
     pa.set_title("(a) Computing time", loc="left")
-    pb.set_ylabel("gap to the linear bound (%)"); pb.set_ylim(-0.03, None)
+    pb.set_ylabel("gap to the linear bound (%)"); pb.set_ylim(-0.085, None)
     pb.set_title("(b) Gap to the linear bound", loc="left")
     fig.subplots_adjust(left=0.08, right=0.98, top=0.9, bottom=0.15)
     save(fig, "scale.pdf")
@@ -501,16 +501,16 @@ def fig_saving():
         ax.set_xticks(xs); ax.set_xticklabels([str(n) for n in ns]); ax.set_xlim(-0.4, len(ns) - 0.2); ax.set_xlabel("number of firms")
         ax.set_title(f"({lab}) $g$ = {g:g}", loc="left")
         if lab == "a":
-            ax.set_ylabel("median cost per firm"); ax.legend(loc="upper left", fontsize=7)
+            ax.set_ylabel("median cost per firm"); ax.legend(loc="upper left", fontsize=8.4)
         if lab == "c":
             for k, col, dy in (("alone", GRAY, 0), ("together", DARK, 0), ("stable", DARK, 0)):
                 ax.annotate({"alone": "all alone", "together": "one group of all", "stable": "stable groups"}[k], (xs[-1], ser[k][-1]),
-                            xytext=(5, 0), textcoords="offset points", va="center", ha="left", fontsize=7)
+                            xytext=(5, 0), textcoords="offset points", va="center", ha="left", fontsize=8.4)
     allv = np.array([v for ax_ in axs for ln in ax_.get_lines() for v in ln.get_ydata()])
-    lo_, hi_ = allv.min() * 0.85, allv.max() * 1.12
+    lo_, hi_ = allv.min() * 0.85, allv.max() * 2.2
     for ax_ in axs:
         ax_.set_ylim(lo_, hi_)
-        ax_.set_yticks([t for t in (20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400) if lo_ <= t <= hi_])
+        ax_.set_yticks([t for t in (30, 50, 100, 200, 400) if lo_ <= t <= hi_])
         ax_.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     fig.subplots_adjust(left=0.08, right=0.87, top=0.82, bottom=0.2)
     save(fig, "saving.pdf")

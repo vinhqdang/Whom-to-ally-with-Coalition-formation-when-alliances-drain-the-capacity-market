@@ -227,3 +227,4 @@ results/logs*
 *.partial.json
 *.partial.json.tmp
 src/ally/_bnb*.so
+paper/sn-jnl.cls
