@@ -5,7 +5,8 @@ usage: gap_checks.py
 3 random sets with metric distances: the limit 1.463
 4 size of small parts: F=0, equal firms and one firm with a very large variance
 5 three firms: internal stability is free, no partition resists all deviations
-6 one site, K=0: Proposition worth is an equivalence"""
+6 one site, K=0: Proposition worth is an equivalence
+7 price of stability at most (1-sigma)*H_h on random games, and equal to (1-s)*tau/tau* in covering games built for a prescribed sigma=s"""
 import numpy as np, itertools
 from math import comb
 from scipy.optimize import linprog, brentq
@@ -56,3 +57,22 @@ for n in range(3,9):
         co=lambda k:F+k*(k-1)/2
         sub=all(co(a+b)<co(a)+co(b) for a in range(1,n) for b in range(1,n-a+1)); emp=co(n)/n>min(co(k)/k for k in range(1,n)); w+=(sub and emp)!=(n*n//4<F<comb(n,2))
 print("6 equivalence, mismatches:",w)
+H=lambda k:sum(1/i for i in range(1,k+1))
+def lp(c,n):
+    """linear bound and size of the largest group in an optimal fractional partition"""
+    B=((np.arange(1,1<<n)[:,None]>>np.arange(n))&1); q=linprog(c[1:],A_eq=B.T,b_eq=np.ones(n),method="highs"); return q.fun,int(B[q.x>1e-9].sum(1).max())
+r=np.random.default_rng(7); num=viol=pos_=0; near=0
+while num<600:
+    n=int(r.integers(3,8)); kind=num%3
+    if kind==0: m=int(r.integers(1,7)); c=game(r.random((n,m))*r.choice([.1,1,3]),r.random(m)*r.choice([.3,1,3])); z=np.array([bin(q).count("1") for q in range(1<<n)]); c=c+r.random()*r.choice([0,.1,.5])*z*(z-1)/2
+    elif kind==1: m=int(r.integers(3,9)); A=r.random((n,m))<.5; c=game(np.c_[np.where(A,0,9.),np.zeros(n)],np.r_[r.uniform(.8,1.2,m),r.uniform(1,3)])
+    else: c=np.r_[0,r.random((1<<n)-1)]*r.choice([.2,1])+np.array([bin(q).count("1")>0 for q in range(1<<n)]); c=np.array([max(c[t] for t in range(q+1) if t&q==t) for q in range(1<<n)])  # arbitrary nondecreasing costs
+    p,_=pos(c,n); L,h=lp(c,n); C=best(c,np.ones(1<<n,bool),n); b=L/C*H(h); num+=1; viol+=p>b*(1+1e-8); pos_+=L<C*(1-1e-7); near=max(near,p/b if L<C*(1-1e-7) else 0)
+print(f"7 bound (1-sigma)*H_h: {num} random games, {viol} violations, {pos_} with sigma>0, among these the largest price of stability divided by the bound is {near:.4f}")
+num=bad=0
+while num<60:
+    n=int(r.integers(4,8)); m=int(r.integers(4,9)); A=r.random((n,m))<.5; A[:,0]|=~A.any(1)
+    ts=linprog(np.ones(m),A_ub=-A.astype(float),b_ub=-np.ones(n),method="highs").fun; tau=next(k for k in range(1,m+1) if any(A[:,list(q)].any(1).all() for q in itertools.combinations(range(m),k)))
+    if tau<=ts+1e-6: continue
+    s=(1-ts/tau)*r.uniform(.05,.95); e=s/(1-s)*ts; c=game(np.c_[np.where(A,0,ts+e+1),np.zeros(n)],np.r_[np.ones(m),ts+e]); p,_=pos(c,n); L,_=lp(c,n); C=best(c,np.ones(1<<n,bool),n); num+=1; bad+=abs(1-L/C-s)>1e-7 or abs(p-(1-s)*tau/ts)>1e-7
+print(f"  prescribed sigma: {num} covering games, {bad} differ from sigma=s or from (1-s)*tau/tau*")

@@ -18,3 +18,5 @@
   k=12 exact: all together cheapest True, unstable sizes among equal firms [7, 8, 9, 10, 11]
 5 three firms: price of stability 1.0, linear bound 2.625, cheapest 2.75
 6 equivalence, mismatches: 0
+7 bound (1-sigma)*H_h: 600 random games, 0 violations, 54 with sigma>0, among these the largest price of stability divided by the bound is 0.7342
+  prescribed sigma: 60 covering games, 0 differ from sigma=s or from (1-s)*tau/tau*
