@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}\usepackage{mathptmx}
 \usepackage{booktabs,graphicx,setspace,microtype}
+\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}\urlstyle{same}
 \setstretch{1.15}\setlength{\bibsep}{2pt}\setlength{\bibhang}{1.5em}\emergencystretch=1.5em
@@ -29,7 +30,9 @@ Horizontal cooperation, in which firms at the same level of the supply chain sha
 
 A division that is cheapest on paper need not last. If some members of a group can do better by leaving and sharing a warehouse among themselves, the group is likely to break up. Cooperative game theory asks whether the cost of the group can be divided so that no subgroup has this incentive, that is, whether the \emph{core} of the group is nonempty. The two requirements, low total cost and groups that hold, can conflict even in very small cases.
 
-\paragraph{Example.} Four equal firms can use one location. A warehouse there costs 1 and every pair of firms that share it adds a coordination cost of $0.17$. All four together cost $1+6\cdot0.17=2.02$. Three together and one alone cost $1.51+1=2.51$, and two pairs cost $2.34$, so one group of four is the cheapest division. In this group the firms pay $0.505$ on average. Three firms on their own would pay $1.51/3\approx0.503$ each. Hence, however the cost is divided, some three firms gain by leaving. The cheapest division into groups that hold is two pairs, which costs $2.34/2.02\approx1.16$ times as much.
+\paragraph{Example.} Four equal firms can use one location. A warehouse there costs 1 and every pair of firms that share it adds a coordination cost of $0.17$. All four together cost $1+6\cdot0.17=2.02$. Three together and one alone cost $1.51+1=2.51$, and two pairs cost $2.34$, so one group of four is the cheapest division. In this group the firms pay $0.505$ on average. Three firms on their own would pay $1.51/3\approx0.503$ each. Hence, however the cost is divided, some three firms gain by leaving. The cheapest division into groups that hold is two pairs, which costs $2.34/2.02\approx1.16$ times as much (Figure \ref{f:example}).
+\begin{figure}[tbp]\centering\includegraphics{fig/example.pdf}
+\caption{The introductory example. Dots are firms, and every line is a pair of firms that must coordinate. Dashed outline: a group that does not hold. Solid outlines: groups that hold. The gray dot in (b) is the firm left alone.}\label{f:example}\end{figure}
 
 This paper studies that ratio, the \emph{price of stability}: the cost of the cheapest division in which every group has a nonempty core, divided by the cost of the cheapest division. A planner, a logistics service provider or a platform that proposes groups can read it as the premium paid for proposals that the members have no reason to leave. We make three contributions.
 
@@ -104,7 +107,7 @@ The interval is nonempty for every $n\ge3$, and the introductory example is the 
 \subsection{How much stability can cost}
 \begin{theorem}\label{same}For firms with equal $s_i$ at one site, $\mathrm{PoS}\le\frac54$, and $\frac54$ cannot be replaced by a smaller number.\end{theorem}
 The proof is in the Appendix. A group of equal firms is stable if and only if it is not larger than the size $k^*$ with the least cost per firm. A larger group can be split into two halves, and the halves cost at most a quarter more. The worst case is a cheapest group that is just one firm too large. Figure \ref{fig} shows the price of stability when all firms together are too many, for $K=0$. It jumps when the total coordination cost passes the site cost and then falls, with smaller peaks where a cheapest division into more groups again has groups that are too large.
-\begin{figure}[t]\centering\includegraphics{fig/onesite.pdf}
+\begin{figure}[tbp]\centering\includegraphics{fig/onesite.pdf}
 \caption{Price of stability for equal firms at one site without safety stock ($K=0$). The horizontal axis is $\varphi(n)/F$. Exact values, by dynamic programming over group sizes.}\label{fig}\end{figure}
 
 \begin{remark} The constant depends on the notion of stability. Take the worst case of Theorem \ref{same} (see its proof) with $k\ge4$ firms, let costs be split equally and let any set of firms deviate, as in \citet{ChauElbassioni2018}. Up to relabelling, the only stable partition then has groups of $k-1$ and $1$ firms, and its ratio tends to $\frac32$. With free payments and deviations by any set of firms, no stable partition exists in this example.\end{remark}
@@ -134,12 +137,14 @@ Now let firms and sites be points of a metric space and let $d$ be the distance 
 \end{align*}
 Then $S$ is stable.\end{lemma}
 \begin{theorem}\label{const}If the distances are metric, then $\mathrm{PoS}\le14$, for all site costs, demands, $K$ and $g$.\end{theorem}
-Both proofs are in the Appendix. The proof of Theorem \ref{const} is by induction on the number of firms. For a set $M$ of firms and a site $j$ it shows that $M$ has a stable partition that costs at most $14f_j+4D_j(M)+14\varphi(|M|)+14V(M)$. We may choose the site for which this value is least. If transport, coordination or stock costs are large compared with the site cost, Lemma \ref{peel} removes a stable group that is paid for by the decrease of the value. If the site cost dominates, then every much cheaper site must be far away, since otherwise the value would be smaller there. The firms close to $j$ then form a stable group by Lemma \ref{metric}. The few firms that are far from $j$ go to a cheaper site, where the induction applies.
+Both proofs are in the Appendix. The proof of Theorem \ref{const} is by induction on the number of firms. For a set $M$ of firms and a site $j$ it shows that $M$ has a stable partition that costs at most $14f_j+4D_j(M)+14\varphi(|M|)+14V(M)$. We may choose the site for which this value is least. If transport, coordination or stock costs are large compared with the site cost, Lemma \ref{peel} removes a stable group that is paid for by the decrease of the value. If the site cost dominates, then every much cheaper site must be far away, since otherwise the value would be smaller there. The firms close to $j$ then form a stable group by Lemma \ref{metric}. The few firms that are far from $j$ go to a cheaper site, where the induction applies. Figure \ref{f:proof} sketches the three steps.
+\begin{figure}[tbp]\centering\includegraphics{fig/proof.pdf}
+\caption{The proof of Theorem \ref{const} (schematic). Squares are sites and dots are firms. (a) While transport, coordination and stock costs are large compared with the site cost, stable groups are removed one by one. (b) When the cost of site $j$ dominates, the firms are divided by their distance from $j$. (c) The near firms $U$ stay together at $j$; the far firms $A$ go to a cheaper site $l^*$ and the argument starts again.}\label{f:proof}\end{figure}
 
 \begin{remark} We do not claim that 14 is close to the true value. The best lower bound we know for metric distances is $\frac54$, from one site. The proofs of Proposition \ref{free}, Lemma \ref{peel} and Theorems \ref{golden}, \ref{nosite} and \ref{const} use of the safety stock cost only that it is nonnegative and nondecreasing and satisfies $V(S)\,s(T)/s(S)\le V(T)\le V(S)\sqrt{s(T)/s(S)}$ for $T\subseteq S$. Theorem \ref{same} uses the square root itself.\end{remark}
 
 Table \ref{summary} summarizes the results.
-\begin{table}[t]\centering\caption{Bounds on the price of stability in warehouse sharing}\label{summary}
+\begin{table}[tbp]\centering\caption{Bounds on the price of stability in warehouse sharing}\label{summary}
 \begin{tabular}{@{}lll@{}}\toprule
 Setting&Upper bound&Worst case known\\\midrule
 One site, coordination cost of all firms at most the site cost&1&1\\
@@ -165,9 +170,14 @@ The lemma holds for every nondecreasing cost function. It has two uses. First, $
 \subsection{Pricing}
 Since $c$ is nondecreasing, the equations in \eqref{lp} may be replaced by $\sum_{S\ni i}y_S\ge1$, with duals $\pi\ge0$. The pricing problem is to find a group with the least reduced cost $c(S)-\sum_{i\in S}\pi_i$. Fix a site $j$ and a size $k$. It remains to minimize
 \[\sum_{i\in S}(d_{ij}-\pi_i)+K\sqrt{\textstyle\sum_{i\in S}s_i}\qquad\text{over }|S|=k .\]
-The objective is concave and nondecreasing in the pair of sums, so a minimum is attained by a set that minimizes $\sum_{i\in S}(d_{ij}-\pi_i+\theta s_i)$ for some $\theta\ge0$: the $k$ firms with the smallest values $d_{ij}-\pi_i+\theta s_i$. The order of these values changes only at the $O(n^2)$ points $\theta$ where two of them are equal, and between neighbouring points only firms that tie change places. \citet{Shen2003} need a single sorted order per site, and \citet{ShuTeoShen2005} enumerate the orders that arise from lines in the plane. We do the same for one square-root term, but keep the best set for every size because of the coordination cost. Pricing is therefore exact. For each site it takes $O(n^2\log n)$ time to sort the crossing points; at each simple crossing a single size changes its set, and its value is updated in constant time.
+The objective is concave and nondecreasing in the pair of sums, so a minimum is attained by a set that minimizes $\sum_{i\in S}(d_{ij}-\pi_i+\theta s_i)$ for some $\theta\ge0$: the $k$ firms with the smallest values $d_{ij}-\pi_i+\theta s_i$. The order of these values changes only at the $O(n^2)$ points $\theta$ where two of them are equal, and between neighbouring points only firms that tie change places. Figure \ref{f:pricing} shows this for one site and eight firms: each firm is a line, and the group changes only where a line leaves the $k$ lowest. \citet{Shen2003} need a single sorted order per site, and \citet{ShuTeoShen2005} enumerate the orders that arise from lines in the plane. We do the same for one square-root term, but keep the best set for every size because of the coordination cost. Pricing is therefore exact. For each site it takes $O(n^2\log n)$ time to sort the crossing points; at each simple crossing a single size changes its set, and its value is updated in constant time.
 
+\begin{figure}[tbp]\centering\includegraphics{fig/pricing.pdf}
+\caption{Pricing for one site and groups of 4 firms in a game with 8 firms ($t=50$, $g=2$, $f=100$). The duals $\pi$ are those of the final linear program. (a) The value of each firm as a function of $\theta$. The game was chosen so that the best group is not the one at $\theta=0$. The 4 lowest lines at each $\theta$ are blue. Circles and dotted lines mark the points where this set changes. The lowest line starts below the range shown. (b) Reduced cost of the group chosen at each $\theta$. The least value is the minimum over all groups of 4 firms at this site. It is positive, so this group is not added to the linear program.}\label{f:pricing}\end{figure}
 \subsection{Procedure}
+Figure \ref{f:flow} gives an overview of the five steps.
+\begin{figure}[tbp]\centering\includegraphics{fig/flow.pdf}
+\caption{The procedure. Numbers refer to the steps in the text.}\label{f:flow}\end{figure}
 \begin{enumerate}
 \item \emph{Lower bound.} Solve \eqref{lp} by column generation with smoothed duals. For any $\pi\ge0$ with least reduced cost $r(\pi)$, $\sum_i\pi_i+n\min\{0,r(\pi)\}$ is a lower bound on $L$, so the run can be stopped early.
 \item \emph{Pool.} Collect the generated groups and, for the final duals, the best group of every site and size. Solve the integer covering problem over the generated groups; a firm that is covered more than once stays only in the group where leaving would save least. The result, or all firms alone if that is cheaper, is the first partition, with cost $z$. A group $S$ can be part of a partition cheaper than $z$ only if $\sum_i\pi_i+c(S)-\sum_{i\in S}\pi_i+(n-1)\min\{0,r(\pi)\}<z$. All other groups are ignored.
@@ -176,6 +186,17 @@ The objective is concave and nondecreasing in the pair of sums, so a minimum is 
 \item \emph{Cheapest stable partition.} If the partition of Step 3 contains unstable groups, remove them and all groups shown to be unstable by exchange from the pool, and repeat Step 3 with the test for every partition found. The start is a stable partition in which every unstable group has been divided by the same procedure, applied to its members only; if the partition of Step 3 is a single group, the start is all firms alone. Partitions of groups already known to be stable serve as further upper bounds. If the stable partition turns out cheaper than the partition of Step 3, it replaces it.
 \end{enumerate}
 The result is a stable partition together with the lower bound $L$. It is optimal if the gap is zero. Otherwise it is the best partition found, because groups outside the pool may be needed. A group is accepted as stable if the value of its linear program is at least $1-10^{-6}$ and the proven lower bound at least $1-2\cdot10^{-6}$ times its cost. A group for which neither stability nor instability is shown is treated as unstable; this did not occur in the cheapest partitions found.
+
+\subsection{A worked example}
+Figure \ref{f:walk} follows one game of set A in Section \ref{comp}, with 14 firms, high transport cost ($t=200$), $g=8$ and $f=100$. The linear bound is 1275.4. The cheapest partition has three groups and costs 1277.4. The two groups of four hold. For the group of six, the stability test finds a cheaper fractional division: three overlapping subgroups with 3, 4 and 5 members, each with weight $\frac12$, so that every firm is covered exactly once. With these weights they cost 583.4, less than the 585.4 of the group. This proves that no division of costs holds the group together. If the six firms pay 585.4 in total, then the payments of the three subgroups add up to twice this amount, which is more than the subgroups would pay on their own. At least one of them therefore gains by leaving.
+
+Once the group is forbidden, the cheapest stable partition has four groups. The six firms divide into three and three, and the other groups stay as they are. The new partition costs 1281.1, that is, 0.30\% more.
+\begin{figure}[tbp]\centering\includegraphics{fig/walk.pdf}
+\caption{A worked example with 14 firms. Dots are firms. A square marks the firm at whose location the warehouse is, and lines show who uses it. (a) The cheapest partition. The core of the group with the dashed outline is empty. (b) Enlargement of this group: three subgroups, each with weight $\frac12$, cover every firm once and together cost less than the group. (c) The cheapest stable partition.}\label{f:walk}\end{figure}
+
+Figure \ref{f:colgen} shows the first step on a larger game with 40 firms. The linear program starts from single firms and the group of all firms. After 68 iterations and with 2817 of the $2^{40}-1$ groups, the upper and the lower value meet.
+\begin{figure}[tbp]\centering\includegraphics{fig/colgen.pdf}
+\caption{Column generation for a game with 40 firms ($t=50$, $g=2$, $f=100$). (a) Value of the linear program over the groups generated so far, and best proven lower bound, relative to the final value $L$. (b) Number of groups in the linear program. The vertical axis of (a) is linear near zero and logarithmic elsewhere.}\label{f:colgen}\end{figure}
 
 \section{Computational results}\label{comp}
 \subsection{Setup}
@@ -186,8 +207,8 @@ We use three sets of games. Sets A and B vary the costs: $t\in\{10,50,200\}$, $g
 \subsection{The exact price of stability for 14 firms}
 In set A we compute a cheapest partition by dynamic programming over all subsets and test its groups for a nonempty core by a linear program with constraint generation over all subgroups. Unstable groups are forbidden and the step is repeated. The first partition with only stable groups is a cheapest stable one, so the price of stability is exact up to numerical tolerances.
 
-Table \ref{texact} shows the results. In 36 of 360 games the price of stability exceeds 1. The largest value is 1.065, and the median over these 36 games is 1.018. It is 1 in all games with cheap coordination ($g=0.5$), where all firms or large groups stay together, and in all but one game with expensive coordination ($g=32$), where groups are small. 30 of the 36 cases have $g=8$. Three cells have more than five unstable games. For $f=400$, $g=8$ and $t=10$ or $t=50$ we have $F/g=50$ and $n=14$, so $n^2/4=49<F/g<91=n(n-1)/2$: the parameters lie just inside the range of Proposition \ref{worth}, which would apply if there were one site and no safety stock. For $f=100$, $g=8$ and $t=10$ the cheapest divisions consist of two groups, 7 and 7 or 8 and 6 firms in the unstable games. The coordination cost of 7 firms, 168, already exceeds the site cost, and these groups are slightly too large to hold. In 20 of the 36 games all 14 firms together are the cheapest division and still cannot be held together.
-\begin{table}[t]\centering\small\caption{Exact results, 14 firms, 10 games per cell (set A)}\label{texact}
+Table \ref{texact} and Figures \ref{f:heat} and \ref{f:spread} show the results. In 36 of 360 games the price of stability exceeds 1. The largest value is 1.065, and the median over these 36 games is 1.018. It is 1 in all games with cheap coordination ($g=0.5$), where all firms or large groups stay together, and in all but one game with expensive coordination ($g=32$), where groups are small. 30 of the 36 cases have $g=8$. Three cells have more than five unstable games. For $f=400$, $g=8$ and $t=10$ or $t=50$ we have $F/g=50$ and $n=14$, so $n^2/4=49<F/g<91=n(n-1)/2$: the parameters lie just inside the range of Proposition \ref{worth}, which would apply if there were one site and no safety stock. For $f=100$, $g=8$ and $t=10$ the cheapest divisions consist of two groups, 7 and 7 or 8 and 6 firms in the unstable games. The coordination cost of 7 firms, 168, already exceeds the site cost, and these groups are slightly too large to hold. In 20 of the 36 games all 14 firms together are the cheapest division and still cannot be held together.
+\begin{table}[tbp]\centering\small\caption{Exact results, 14 firms, 10 games per cell (set A)}\label{texact}
 \begin{tabular}{@{}rr rr rr rr@{}}\toprule
 &&\multicolumn{2}{c}{$f=0$}&\multicolumn{2}{c}{$f=100$}&\multicolumn{2}{c}{$f=400$}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
 $t$&$g$&unstable&max PoS&unstable&max PoS&unstable&max PoS\\\midrule
@@ -206,15 +227,19 @@ $t$&$g$&unstable&max PoS&unstable&max PoS&unstable&max PoS\\\midrule
 \bottomrule
 \end{tabular}
 
-\smallskip\parbox{.8\textwidth}{\footnotesize Unstable: games in which the cheapest partition has a group with an empty core. $t$: transport cost per unit of distance; $g$: coordination cost per pair; $f$: site cost.}\end{table}
+\smallskip\parbox{.8\textwidth}{\footnotesize Unstable: games in which the cheapest partition has a group with an empty core. $t$: transport cost per unit of distance; $g$: coordination cost per pair; $f$: site cost. A maximum of 1.000 next to unstable games is a value between 1 and 1.0005.}\end{table}
 
+\begin{figure}[tbp]\centering\includegraphics{fig/heat.pdf}
+\caption{Set A, 14 firms: number of games out of 10 in which the cheapest partition is unstable.}\label{f:heat}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics{fig/spread.pdf}
+\caption{Set A: the exact price of stability of all 360 games by coordination cost. Each mark is one game; marks are spread sideways to be visible. The numbers count the games above 1.}\label{f:spread}\end{figure}
 Set A also tests the procedure of Section \ref{alg}, which does not list all groups. It finds a cheapest partition in 360 of 360 games and a cheapest stable partition in 359, including 35 of the 36 games in which the two differ. The largest error is 0.13\%. The gap between a cheapest stable partition and the linear bound can be much larger, up to 8.8\%, so a large gap does not mean a poor partition. In addition, the pricing method was compared with a list of all groups in 480 pricing problems, without a mismatch. The bounds of Sections \ref{one} and \ref{many} and Lemma \ref{metric} were checked numerically on small random instances, including each step of the construction in the proof of Theorem \ref{const}, without a violation.
 
 \subsection{Larger games}
 For more than 14 firms we report the \emph{premium}: how much more the best stable partition found costs than the best partition found. It is an estimate of the price of stability minus one. A proven bound is the gap, the distance of the stable partition to the linear bound.
 
 In set B the cheapest partition found is unstable in 17 of 360 games, and the largest premium is 1.11\% (Table \ref{tsens}). The gap is at most 2.08\%, and below $1\%$ in 349 games. The two cells with $g=8$, $f=400$ and $t=10$ or $t=50$, in which most games of set A are unstable, have no unstable game in set B. The results for one site suggest a reason. With 20 firms $F/g=50$ is below $n^2/4=100$. At a single site two groups would then be cheaper than one, and a group of ten, with coordination cost $\varphi(10)=360\le f$, would be stable by Proposition \ref{free}. With several sites this is only a heuristic explanation. What counts is how the number of firms fits the best group size, and not the cost parameters alone.
-\begin{table}[t]\centering\small\caption{Results for 20 firms, 10 games per cell (set B)}\label{tsens}
+\begin{table}[tbp]\centering\small\caption{Results for 20 firms, 10 games per cell (set B)}\label{tsens}
 \begin{tabular}{@{}rr rrr rrr rrr@{}}\toprule
 &&\multicolumn{3}{c}{$f=0$}&\multicolumn{3}{c}{$f=100$}&\multicolumn{3}{c}{$f=400$}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
 $t$&$g$&unst.&prem.&gap&unst.&prem.&gap&unst.&prem.&gap\\\midrule
@@ -235,8 +260,14 @@ $t$&$g$&unst.&prem.&gap&unst.&prem.&gap&unst.&prem.&gap\\\midrule
 
 \smallskip\parbox{.8\textwidth}{\footnotesize Unst.: games in which the cheapest partition found is unstable. Prem.: largest premium (\%). Gap: largest gap to the linear bound, in percent of the bound. In 1 game an integer program reached its time limit.}\end{table}
 
-Table \ref{tsize} shows how the procedure scales in set C. With 100 firms the median time is 33 s and the longest is 254 s. The largest gap in the set is 0.83\%. Compared with firms that all work alone, the stable partitions save about half of the cost at the median, and the saving compared with one common warehouse grows with the number of firms. Groups do not grow in the same way: the largest group has 12 firms at the median for 40, 60 and 100 firms alike.
-\begin{table}[t]\centering\small\caption{Results by number of firms ($t=50$, set C)}\label{tsize}
+Table \ref{tsize} and Figure \ref{f:scale} show how the procedure scales in set C. With 100 firms the median time is 33 s and the longest is 254 s. The largest gap in the set is 0.83\%. Compared with firms that all work alone, the stable partitions save about half of the cost at the median, and the saving compared with one common warehouse grows with the number of firms. Groups do not grow in the same way: the largest group has 12 firms at the median for 40, 60 and 100 firms alike. Figure \ref{f:saving} shows why grouping matters more in larger networks: from 40 firms on, the cost per firm of one common warehouse rises with the number of firms, steeply for $g\ge2$, while that of stable groups tends to fall. Figure \ref{f:map100} shows two solutions for the same 100 firms. With cheap coordination there are 5 groups, with expensive coordination 16.
+\begin{figure}[tbp]\centering\includegraphics{fig/scale.pdf}
+\caption{Set C: (a) computing time and (b) gap between the stable partition and the linear bound. Each dot is one game; bars are medians.}\label{f:scale}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics{fig/saving.pdf}
+\caption{Set C, $f=100$: median cost per firm for three ways to organize the firms (logarithmic scale). Medians of 30 games for 10 and 20 firms and of 3 games for more firms.}\label{f:saving}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics{fig/map100.pdf}
+\caption{Stable partitions of the same 100 firms ($t=50$, $f=100$). Lines join the members of a group to their warehouse, which is at the location of a firm (square). The area of a dot is proportional to the standard deviation of the demand of the firm.}\label{f:map100}\end{figure}
+\begin{table}[tbp]\centering\small\caption{Results by number of firms ($t=50$, set C)}\label{tsize}
 \begin{tabular}{@{}rrrrrrrrrrr@{}}\toprule
 &&&&\multicolumn{2}{c}{Gap (\%)}&\multicolumn{2}{c}{Saving (\%)}&Largest&\multicolumn{2}{c}{Time (s)}\\\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){10-11}
 Firms&Games&Unst.&Prem.&median&max&alone&together&group&median&max\\\midrule

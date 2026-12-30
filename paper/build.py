@@ -1,7 +1,7 @@
 """paper/itor.tex = paper/body.tex with the statements and proofs copied from theory/price_of_stability.tex, so that they cannot drift apart.  usage: python3 paper/build.py"""
 import re, json
 T=open("theory/price_of_stability.tex").read(); B=open("paper/body.tex").read()
-for k,v in json.load(open("paper/tab/numbers.json")).items(): B=B.replace(f"@@{k}@@",str(v))
+for k,v in (json.load(open("paper/tab/numbers.json"))|json.load(open("paper/tab/fignumbers.json"))).items(): B=B.replace(f"@@{k}@@",str(v))
 def stmt(k):
     m=re.search(r"\\begin\{(theorem|lemma|proposition)\}\\label\{"+k+r"\}(.*?)\\end\{\1\}\s*\\begin\{proof\}(.*?)\\end\{proof\}",T,re.S); return m.group(1),m.group(2).strip(),m.group(3).strip()
 def sub(m):

@@ -18,6 +18,6 @@ python3 inventory_run.py OUT 100000 10,20 30                  # set C, 10 and 20
 python3 inventory_run.py OUT 100000 40,60,100 3               # set C, 40 to 100 firms
 ```
 
-Runs append to `OUT` and can be resumed. Tables, figure and all numbers in the text come from `python3 experiments/stable_structure/paper_assets.py`, run in the root folder. Games are defined by their random seeds.
+Runs append to `OUT` and can be resumed. Tables, numbers and Figure `onesite` come from `python3 experiments/stable_structure/paper_assets.py`, all other figures from `python3 experiments/stable_structure/paper_figures.py`; run both in the root folder. Games are defined by their random seeds.
 
 The other folders hold earlier work that the manuscript does not use.

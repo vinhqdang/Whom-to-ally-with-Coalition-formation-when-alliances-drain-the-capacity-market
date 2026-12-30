@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0,"experiments/stable_structure")
 R="results/stable_structure/"; load=lambda p:[json.loads(l) for l in open(R+p)]
-plt.rcParams.update({"font.family":"serif","font.size":9,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
+plt.rcParams.update({"font.family":"serif","font.serif":["STIXGeneral"],"mathtext.fontset":"stix","font.size":8,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42})
 gap=lambda d:max(0,100*(d["stable"]/d["lp"]-1)); extra=lambda d:100*(d["stable"]/d["cheapest_found"]-1); a=lambda f,L:np.array([f(d) for d in L],float); T={}
 X,S=load("exact.jsonl"),load("inventory_sensitivity.jsonl"); A=load("inventory_small.jsonl")+load("inventory_large.jsonl"); G=collections.defaultdict(list)
 assert len(X)==len(S)==360 and len(A)==414
@@ -41,6 +41,6 @@ def pos(n,q):
         return f[n]
     return dp(ok)/dp(range(1,n+1))
 q=np.r_[np.linspace(.5,.9999,60),np.linspace(1.0001,6,900)]; fig,ax=plt.subplots(figsize=(4.6,2.7)); top=0
-for n,ls,col in((4,":","#D55E00"),(10,"--","#0072B2"),(40,"-","black")):
+for n,ls,col in((4,":","#f47230"),(10,"--","#257de0"),(40,"-","black")):
     y=[pos(n,x) for x in q]; top=max(top,max(y)); ax.plot(q,y,ls,color=col,lw=1.3,label=f"{n} firms")
 ax.axhline(1.25,color="gray",lw=.7); ax.text(6,1.252,"5/4",ha="right",va="bottom",color="gray"); ax.set(xlabel="coordination cost of all firms together / site cost",ylabel="price of stability",ylim=(.99,1.28)); ax.legend(frameon=False,loc="upper right",bbox_to_anchor=(1,.93)); fig.tight_layout(); fig.savefig("paper/fig/onesite.pdf",metadata={"CreationDate":None}); print("figure 1 peak %.4f"%top,"peaks",{n:round(max(pos(n,x) for x in q),4) for n in(4,10,40)})

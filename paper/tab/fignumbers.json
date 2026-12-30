@@ -1,0 +1,17 @@
+{
+ "FpriceSeed": "1",
+ "FpriceSite": "2",
+ "FpriceK": "4",
+ "FpriceSets": "4",
+ "FwalkL": "1275.4",
+ "FwalkCheap": "1277.4",
+ "FwalkStable": "1281.1",
+ "FwalkPrem": "0.30",
+ "FwalkGroup": "585.4",
+ "FwalkSplit": "583.4",
+ "FcgIter": "68",
+ "FcgCols": "2817",
+ "Fgmany": "0, 5, 30, 1",
+ "FmapA": "5",
+ "FmapB": "16"
+}
