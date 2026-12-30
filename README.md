@@ -2,7 +2,7 @@
 
 Manuscript, proofs, code and results on the price of stability in warehouse sharing.
 
-- `paper/manuscript.pdf`: manuscript. `paper/body.tex` is the text; `sh paper/make.sh` copies the statements and proofs from `theory/price_of_stability.tex` and compiles.
+- `paper/warehouse_sharing_stability.pdf`: manuscript. `paper/body.tex` is the text; `sh paper/make.sh` copies the statements and proofs from `theory/price_of_stability.tex` and compiles.
 - `theory/price_of_stability.tex`: theorems and proofs.
 - `experiments/stable_structure/`: code. `results/stable_structure/`: stored results.
 
