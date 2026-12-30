@@ -2,7 +2,7 @@
 import itertools, time, sys
 import numpy as np
 from scipy.optimize import linprog
-t0=time.time(); r=np.random.default_rng(7); G=(1+5**.5)/2; R=1+5**.5
+t0=time.time(); r=np.random.default_rng(7)
 def bits(m): return [i for i in range(m.bit_length()) if m>>i&1]
 def core(c,m):
     """is the core of the cost game c restricted to m nonempty?  max x(m) s.t. x(T)<=c(T)"""
@@ -28,8 +28,20 @@ def greedy(c,w,M,stop=lambda m:False):
         while s: b=min(b,(c[s]/w[s],s)); s=(s-1)&M
         P.append(b[1]); M^=b[1]
     return P
+def peel(c,n,d,phi,s,K,be,ga,de,stop):
+    """remove groups by Lemma peel, new weights in every step; also checks that each group costs at most the decrease of Phi"""
+    P=[]; e=True; M=(1<<n)-1; Phi=lambda S:be*d[S].sum()+ga*phi(len(S))+de*K*np.sqrt(s[S].sum())
+    while M:
+        if stop(M): P.append(M); break
+        S=bits(M); w=be*d+ga*phi(len(S))/len(S)+de/2*K*np.sqrt(s[S].sum())*s/s[S].sum(); b=(np.inf,0); u=M; e&=c[M]<=w[S].sum()+1e-9
+        while u:
+            x=w[bits(u)].sum()
+            if x>0: b=min(b,(c[u]/x,u))
+            u=(u-1)&M
+        T=b[1] or M; P.append(T); M^=T; e&=c[T]<=Phi(S)-Phi(bits(M))+1e-9
+    return P,e
 def table(n,f): c=np.zeros(1<<n); c[1:]=[f(bits(m)) for m in range(1,1<<n)]; return c
-bad=dict.fromkeys(["A greedy stable, H bound","B group stable if phi<=F","B' iff when K=0","C core problem agrees with size<=k*","C running minimum of A iff size<=k*","C ratio<=5/4","D one site ratio<=1+sqrt5","E no site cost ratio<=1+sqrt5"],0); cnt=dict(bad); top=dict(A=1.,C=1.,D=1.,Dopt=1.,E=1.)
+bad=dict.fromkeys(["A greedy stable, H bound","B group stable if phi<=F","B' iff when K=0","C core problem agrees with size<=k*","C running minimum of A iff size<=k*","C ratio<=5/4","D one site ratio<=2","E no site cost ratio<=2"],0); cnt=dict(bad); top=dict(A=1.,C=1.,D=1.,Dopt=1.,E=1.)
 def check(k,b): cnt[k]+=1; bad[k]+=not b
 H=lambda k:sum(1/i for i in range(1,k+1)); H_=lambda P,c:sum(c[p] for p in P)
 for rep in range(int(sys.argv[1])):
@@ -44,11 +56,11 @@ for rep in range(int(sys.argv[1])):
     for m in range(1,1<<n):
         if phi(q[m])<=F: check("B group stable if phi<=F",ok[m])
         if K==0 and abs(phi(q[m])-F)>1e-6: check("B' iff when K=0",ok[m]==(phi(q[m])<=F or q[m]==1))
-    lam=1/G; w=table(n,lambda S:lam*len(S)/n+(1-lam)*s[S].sum()/s.sum()); P=greedy(c,w,(1<<n)-1,lambda m:phi(q[m])<=F); check("D one site ratio<=1+sqrt5",all(ok[p] for p in P) and H_(P,c)<=R*c[-1]+1e-9); top["D"]=max(top["D"],H_(P,c)/c[-1])
+    P,e=peel(c,n,np.zeros(n),phi,s,K,0,2,2,lambda m:phi(q[m])<=F); check("D one site ratio<=2",e and all(ok[p] for p in P) and H_(P,c)<=F+2*(c[-1]-F)+1e-9); top["D"]=max(top["D"],H_(P,c)/c[-1])
     o=best(c,n); top["Dopt"]=max(top["Dopt"],best(c,n,ok)/o if o>1e-9 else 1)
     # E: several sites, no site cost, arbitrary distances
-    D=r.random((n,4))**r.choice([1,5])*2; C=table(n,lambda S:D[S].sum(0).min()+K*np.sqrt(s[S].sum())+phi(len(S))); j=D.sum(0).argmin(); w=table(n,lambda S:D[S,j].sum()/D[:,j].sum()/R+4/R**2*s[S].sum()/s.sum()+len(S)/n/R)
-    P=greedy(C,w,(1<<n)-1); check("E no site cost ratio<=1+sqrt5",all(core(C,p) for p in P) and H_(P,C)<=R*C[-1]+1e-9); top["E"]=max(top["E"],H_(P,C)/C[-1])
+    D=r.random((n,4))**r.choice([1,5])*2; C=table(n,lambda S:D[S].sum(0).min()+K*np.sqrt(s[S].sum())+phi(len(S))); j=D.sum(0).argmin()
+    P,e=peel(C,n,D[:,j],phi,s,K,1,1,2,lambda m:False); check("E no site cost ratio<=2",e and all(core(C,p) for p in P) and H_(P,C)<=2*C[-1]+1e-9); top["E"]=max(top["E"],H_(P,C)/C[-1])
 # C: identical firms
 for rep in range(3000):
     F,a=r.random()*r.choice([0,1,5]),r.random()*r.choice([0,1,3]); g=r.random()**3+1e-4; N=60; k=np.arange(1,N+1); c=np.r_[0,F+a*np.sqrt(k)+g*k*(k-1)/2]; A=c[1:]/k; ks=int(np.flatnonzero(A<=A.min()*(1+1e-12))[-1])+1

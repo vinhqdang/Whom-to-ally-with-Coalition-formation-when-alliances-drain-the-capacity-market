@@ -11,7 +11,7 @@ Python 3.13, NumPy 2.5.3, SciPy 1.18.1, Numba 0.68.1, Matplotlib. From `experime
 ```bash
 python3 inventory_checks.py                                   # pricing and small games against exhaustive search
 python3 theory_checks.py 1000                                 # numerical checks of the theorems
-python3 metric_checks.py 1500 7
+python3 metric_checks.py 2000 1
 python3 exact.py 0 1 100000 OUT                               # set A, 14 firms, exact
 python3 inventory_sensitivity.py 0 1 100000 OUT               # set B, 20 firms
 python3 inventory_run.py OUT 100000 10,20 30                  # set C, 10 and 20 firms

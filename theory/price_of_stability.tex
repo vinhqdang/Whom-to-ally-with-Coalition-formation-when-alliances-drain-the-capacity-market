@@ -12,9 +12,15 @@ This is \emph{internal} stability: only firms that already share a group can lea
 The \emph{price of stability} $\mathrm{PoS}$ (the term is from \cite{price}) is the cost of a cheapest stable partition divided by the cost of a cheapest partition (with $0/0=1$).
 
 \section*{1. A general bound}
-\begin{lemma}\label{greedy} Let $c\ge0$ and let $w>0$ be weights, $w(T)=\sum_{i\in T}w_i$. If $T$ minimises $c(U)/w(U)$ over nonempty $U\subseteq R$, then $T$ is stable, with payments proportional to $w$, and $c(T)\le w(T)\,c(R)/w(R)$.\end{lemma}
-\begin{proof} Put $x_i=w_ic(T)/w(T)$. For $U\subseteq T$, $x(U)=w(U)c(T)/w(T)\le c(U)$. The second claim is the choice $U=R$.\end{proof}
+\begin{lemma}\label{greedy} Let $c\ge0$, let $w\ge0$ be weights and $w(T)=\sum_{i\in T}w_i$. Let $w(R)>0$ and let $T$ minimise $c(U)/w(U)$ over all $U\subseteq R$ with $w(U)>0$. Then $T$ is stable, with payments proportional to $w$, and $c(T)\le w(T)\,c(R)/w(R)$.\end{lemma}
+\begin{proof} Put $x_i=w_ic(T)/w(T)$. For $U\subseteq T$, $x(U)=w(U)c(T)/w(T)\le c(U)$; this is trivial if $w(U)=0$. The second claim is the choice $U=R$.\end{proof}
 Applying Lemma \ref{greedy} repeatedly to a group $S$ and removing the chosen group each time gives a stable partition of $S$. Call this the \emph{greedy split}.
+
+For a group $S$ and a site $j$ write $D_j(S)=\sum_{i\in S}d_{ij}$ and $V(S)=K\sqrt{s(S)}$. The next lemma chooses new weights in every step, so that each group removed is paid for by the decrease of a simple function.
+\begin{lemma}\label{peel} Let $j$ be a site, $\beta\ge0$, $\gamma,\delta>0$ and $\Phi(S)=\beta D_j(S)+\gamma\varphi(|S|)+\delta V(S)$, $\Phi(\emptyset)=0$. If a group $R$ satisfies
+\[c(R)\le\beta D_j(R)+\gamma\varphi(|R|)+\tfrac\delta2V(R),\]
+then there is a stable nonempty group $T\subseteq R$ with $c(T)\le\Phi(R)-\Phi(R\setminus T)$.\end{lemma}
+\begin{proof} Let $r=|R|$ and $w_i=\beta d_{ij}+\gamma\varphi(r)/r+\frac\delta2V(R)s_i/s(R)$. The right side of the condition is $w(R)$. If $w(R)=0$, then $c(R)=0$, so $c(U)=0$ for all $U\subseteq R$ and $T=R$ will do. Otherwise take $T$ from Lemma \ref{greedy}. It is stable and $c(T)\le w(T)$. Let $t=|T|$ and $\sigma=s(T)/s(R)$. As $\varphi$ is convex and $\varphi(0)=0$, $\varphi(r)-\varphi(r-t)\ge\frac tr\varphi(r)$. As $\sqrt{1-\sigma}\le1-\frac\sigma2$, $V(R)-V(R\setminus T)\ge\frac\sigma2V(R)$. Hence $w(T)\le\Phi(R)-\Phi(R\setminus T)$.\end{proof}
 \begin{remark} The upper bound in Theorem \ref{log} is known in substance. Chau and Elbassioni \cite{ce} fix the sharing rule and call a partition stable if no set of firms, from one group or from several, can lower the payment of all its members. This is stronger than our notion. For equal split and at most $\kappa$ firms per group they show that such partitions exist and cost at most $H_\kappa$ times the optimum (Theorems 8 and 2), and equal split is then in the core of each group. A short proof is kept for completeness. The lower bound holds for all partitions into groups with a nonempty core, not only for equal split.\end{remark}
 \begin{theorem}\label{log} For every nonnegative, nondecreasing cost function, $\mathrm{PoS}\le H_m=1+\frac12+\dots+\frac1m$, where $m$ is the size of the largest group in some cheapest partition. In the warehouse model with arbitrary $d_{ij}$ the logarithm cannot be avoided, even with $K=g=0$: for $n=2^k-1$ firms, $k\ge2$, there are instances with $\mathrm{PoS}\ge\frac12\log_2(n+1)$.\end{theorem}
 \begin{proof} Upper bound: split each group $S$ of that partition greedily with $w\equiv1$. If the groups removed are $T_1,T_2,\dots$ and $R_q$ is what remains before step $q$, then $c(T_q)\le |T_q|c(R_q)/|R_q|\le c(S)\sum_{r=|R_q|-|T_q|+1}^{|R_q|}1/r$. Sum over $q$.
@@ -44,23 +50,19 @@ So $\frac38gk(k-1)=\frac34\varphi(k)\ge\frac34F+\frac38a\sqrt{k-1}$, and $\frac3
 
 Sharpness: $K=0$, $F=1$, $n=k$ even, $g$ slightly above $2/(k(k-1))$, so $\varphi(k)$ is slightly above $1$ and the group of all firms is unstable. It costs about $2$. A partition into $r\ge2$ groups costs at least $r+r\varphi(k/r)$ by convexity, which for $r=2$ tends to $2+\frac12$ as $k\to\infty$ and is at least $3$ for $r\ge3$. The ratio tends to $\frac54$.\end{proof}
 \begin{remark} The constant depends on the notion of stability. In the sharpness example with $k\ge4$, take equal split and let any set of firms deviate. Up to relabelling, the only stable partition has sizes $k-1$ and $1$, and its ratio tends to $\frac32$. If instead payments are free and $x(T)\le c(T)$ is required for all $T\subseteq N$, then the payments $x(N)$, which equal the cost of the stable partition, are at most the cost of any other partition, so a stable partition is a cheapest one; the price of stability is $1$ or no stable partition exists. In the example none exists.\end{remark}
-\begin{theorem}\label{golden} For firms with arbitrary demands and transport costs at one site, $\mathrm{PoS}\le1+\sqrt5\approx3.24$.\end{theorem}
-\begin{proof} It is enough to split one group $S$, $|S|=k\ge2$, into stable groups of total cost at most $(1+\sqrt5)\tilde c(S)$. Let $\lambda=(\sqrt5-1)/2$, so that $1-\lambda=\lambda^2$, and $w_i=\lambda/k+(1-\lambda)s_i/s(S)$. Split greedily with $w$ and cost $\tilde c$, but stop as soon as the remainder $R$ has $\varphi(|R|)\le F$ and keep $R$ as one group; it is stable by Proposition \ref{free}.
-Let $R_q$ be the remainder before greedy step $q$, $r=|R_q|$, $\rho=r/k$, $\sigma=s(R_q)/s(S)$, $w=w(R_q)=\lambda\rho+(1-\lambda)\sigma$, and $w_e\ge0$ the final weight. By Lemma \ref{greedy} step $q$ costs at most $w(T_q)\tilde c(R_q)/w$. As $\varphi(r)>F$,
-\[\frac{\tilde c(R_q)}{w}\le\frac{2\varphi(r)}{w}+\frac{K\sqrt{s(S)}\sqrt\sigma}{w}\le\frac2\lambda\varphi(k)+\frac{K\sqrt{s(S)}}{\sqrt{1-\lambda}}\,w^{-1/2},\]
-using $\varphi(r)\le\rho^2\varphi(k)$, $\rho\le1$, $\rho\le w/\lambda$, $\sigma\le w/(1-\lambda)$. As $w^{-1/2}$ is decreasing, $\sum_qw(T_q)w(R_q)^{-1/2}\le\int_{w_e}^1u^{-1/2}du=2-2\sqrt{w_e}$. The final remainder, if not empty, costs at most \[F+\varphi(k)\frac{w_e}\lambda+K\sqrt{s(S)}\sqrt{\frac{w_e}{1-\lambda}}.\] The total is at most
-\[F+\frac{2}{\lambda}\varphi(k)+\frac{2}{\sqrt{1-\lambda}}K\sqrt{s(S)}\le\frac2\lambda\tilde c(S)=(1+\sqrt5)\,\tilde c(S).\qedhere\]\end{proof}
+\begin{theorem}\label{golden} For firms with arbitrary demands and transport costs at one site, $\mathrm{PoS}\le2$.\end{theorem}
+\begin{proof} It is enough to split one group $S$ of a cheapest partition into stable groups. Use the cost $\tilde c$, that is, put $d_i=0$. As long as the remainder $R$ is not empty and $\varphi(|R|)>F$, we have $\tilde c(R)=F+\varphi(|R|)+V(R)\le2\varphi(|R|)+V(R)$. So Lemma \ref{peel} with $\gamma=\delta=2$ gives a stable group $T\subseteq R$ that costs at most $\Phi(R)-\Phi(R\setminus T)$, where $\Phi(R)=2\varphi(|R|)+2V(R)$. Remove it. If $\varphi(|R|)\le F$ and $R\ne\emptyset$, keep $R$ as one group; it is stable by Proposition \ref{free} and costs at most $F+\Phi(R)$. The total cost is at most $F+\Phi(S)=F+2\varphi(|S|)+2V(S)\le2\tilde c(S)$.\end{proof}
 
 \section*{4. Many sites without site cost}
-\begin{theorem}\label{nosite} If $f_j=0$ for all $j$, then $\mathrm{PoS}\le1+\sqrt5$ for arbitrary $d_{ij}$, demands and $g$.\end{theorem}
-\begin{proof} It is enough to split one group $S$, $|S|=k\ge2$, of a cheapest partition. Let $S$ use site $j$, $D=\sum_{i\in S}d_{ij}$, $\theta=1+\sqrt5$, so $2/\theta+4/\theta^2=1$. Split greedily to the end with cost $c$ and $w_i=\frac1\theta\frac{d_{ij}}D+\frac1\theta\frac1k+\frac4{\theta^2}\frac{s_i}{s(S)}$ (if $D=0$, drop the first term and set $\delta=0$; the total weight is then below 1, which only helps). For a remainder $R$ let $\delta=\sum_{i\in R}d_{ij}/D$, $\rho=|R|/k$, $\sigma=s(R)/s(S)$ and let $w$ be its weight. Then $c(R)\le\delta D+\rho^2\varphi(k)+K\sqrt{\sigma s(S)}$, hence $c(R)/w\le\theta D+\theta\varphi(k)+\frac\theta2K\sqrt{s(S)}\,w^{-1/2}$. Summing as before gives at most $\theta D+\theta\varphi(k)+\theta K\sqrt{s(S)}=\theta c(S)$.\end{proof}
+\begin{theorem}\label{nosite} If $f_j=0$ for all $j$, then $\mathrm{PoS}\le2$ for arbitrary $d_{ij}$, demands and $g$.\end{theorem}
+\begin{proof} Let $S$ be a group of a cheapest partition and $j$ a site it uses. For every nonempty $R\subseteq S$, $c(R)\le D_j(R)+\varphi(|R|)+V(R)$. So Lemma \ref{peel} with $\beta=\gamma=1$ and $\delta=2$ applies until all firms are removed. The groups cost at most $\Phi(S)=D_j(S)+\varphi(|S|)+2V(S)\le2c(S)$.\end{proof}
 
 \section*{5. Many sites with site costs and metric distances}
-Now let firms and sites be points of a metric space and $d$ the distance in it, so distances between sites are defined too. For a group $S$ and a site $j$ write $D_j(S)=\sum_{i\in S}d_{ij}$ and $V(S)=K\sqrt{s(S)}$.
-\begin{lemma}\label{metric} Let $|S|=n\ge2$ and let $j$ be a site. Suppose that every site $l$ (including $l=j$) satisfies at least one of
+Now let firms and sites be points of a metric space and $d$ the distance in it, so distances between sites are defined too.
+\begin{lemma}\label{metric} Let $|S|=n\ge2$ and let $j$ be a site with $f_j\ge\varphi(n)$. Suppose that for every site $l\ne j$ and every nonempty $T\subsetneq S$ at least one of the following holds:
 \begin{align*}
-&\text{(a)}\quad f_l\ge2D_j(S)+\varphi(n);\\
-&\text{(b)}\quad d_{jl}\ge2d_{ij}+\tfrac1n\big(f_j+\varphi(n)\big)\ \text{ for all } i\in S .
+&\text{(a)}\quad f_l\ge2D_j(T)+\varphi(n);\\
+&\text{(b)}\quad f_l+|T|\,d_{jl}\ge2D_j(T)+\tfrac{|T|}n\big(f_j+\varphi(n)\big).
 \end{align*}
 Then $S$ is stable.\end{lemma}
 \begin{proof} By the Bondareva--Shapley theorem \cite{sh} it is enough to show $\sum_T\lambda_Tc(T)\ge c(S)$ for all $\lambda_T\ge0$ on nonempty proper subsets $T$ of $S$ with $\sum_{T\ni i}\lambda_T=1$ for each $i\in S$. (Core payments are nonnegative because $c$ is nondecreasing.) Write $t=|T|$, let $l(T)$ be a site used by $T$ in $c(T)$, $f_T=f_{l(T)}$, $C_T=\sum_{i\in T}d_{i,l(T)}$, $D=D_j(S)$. For numbers $a_i$ we have $\sum_T\lambda_T\sum_{i\in T}a_i=\sum_{i\in S}a_i$; in particular $\sum_T\lambda_Tt=n$, so $p_T=\lambda_Tt/n$ are probabilities.
@@ -69,42 +71,48 @@ Then $S$ is stable.\end{lemma}
 \begin{equation}\label{phis}\varphi(n)-\sum_T\lambda_T\varphi(T)=\sum_T\lambda_T\tfrac g2t(n-t)=\sum_T\lambda_T\frac{t(n-t)}{n(n-1)}\varphi(n),\end{equation}
 where $\varphi(T)=\varphi(t)$.
 
-\emph{Site and distance costs.} Let $c^\circ(S)=\min_l[f_l+D_l(S)]$. If $l(T)$ satisfies (a), serve all of $S$ from $l(T)$. For $i\in S\setminus T$ and every $i'\in T$, $d_{i,l(T)}\le d_{ij}+d_{i'j}+d_{i',l(T)}$. Averaging over $i'\in T$,
+\emph{Site and distance costs.} Let $c^\circ(S)=\min_l[f_l+D_l(S)]$. If $l(T)\ne j$ and (a) holds for $T$ and $l(T)$, serve all of $S$ from $l(T)$. For $i\in S\setminus T$ and every $i'\in T$, $d_{i,l(T)}\le d_{ij}+d_{i'j}+d_{i',l(T)}$. Averaging over $i'\in T$,
 \[c^\circ(S)\le B_T:=f_T+C_T+D-D_j(T)+\tfrac{n-t}t\big(C_T+D_j(T)\big).\]
-If $l(T)$ does not satisfy (a), use $c^\circ(S)\le B_T:=f_j+D$. Hence $c^\circ(S)\le\sum_Tp_TB_T$, and by \eqref{phis} it is enough that for every $T$
+Otherwise use $c^\circ(S)\le B_T:=f_j+D$. Hence $c^\circ(S)\le\sum_Tp_TB_T$, and by \eqref{phis} it is enough that for every $T$
 \begin{equation}\label{each}\tfrac tnB_T+\tfrac{t(n-t)}{n(n-1)}\varphi(n)\le f_T+C_T+e_T,\qquad e_T:=\tfrac tnD-D_j(T),\end{equation}
 because $\sum_T\lambda_Te_T=D-D=0$.
 
-If $l(T)$ satisfies (a), then
+In the first case
 \[\tfrac tnB_T=\tfrac tnf_T+C_T+\tfrac tn\big(D-D_j(T)\big)+\big(1-\tfrac tn\big)D_j(T)=\tfrac tnf_T+C_T+e_T+2\big(1-\tfrac tn\big)D_j(T).\]
-As $D_j(T)\le D$ and $t\le n-1$, the left side of \eqref{each} is at most $\frac tnf_T+C_T+e_T+(1-\frac tn)(2D+\varphi(n))$, and $2D+\varphi(n)\le f_T$.
+As $t\le n-1$, the left side of \eqref{each} is at most $\frac tnf_T+C_T+e_T+(1-\frac tn)(2D_j(T)+\varphi(n))$, and $2D_j(T)+\varphi(n)\le f_T$ by (a).
 
-If $l(T)$ does not satisfy (a), then it satisfies (b), so $C_T\ge\sum_{i\in T}(d_{j,l(T)}-d_{ij})\ge\frac tn(f_j+\varphi(n))+D_j(T)$. The left side of \eqref{each} is at most $\frac tn(f_j+D+\varphi(n))$, as $n-t\le n-1$, and this is at most $C_T+e_T$.\end{proof}
-\begin{theorem}\label{const} If the distances are metric, then $\mathrm{PoS}\le62$, for all site costs, demands, $K$ and $g$.\end{theorem}
-\begin{proof} It is enough to split one group $S$, $|S|\ge2$, of a cheapest partition into stable groups of total cost at most $62\,c(S)$. The construction moves through sites $j_1,j_2,\dots$, where $j_1$ is a site used by $S$. At stage $q$ a set $M_q$ of firms is still to be served and $j=j_q$; $M_1=S$. Put $F_q=f_{j_q}$ and, for $R\subseteq M_q$, $D(R)=D_{j_q}(R)$.
+If $l(T)=j$, then $C_T=D_j(T)$ and $C_T+e_T=\frac tnD$. The left side of \eqref{each} is at most $\frac tn(f_j+D)+(1-\frac tn)\varphi(n)\le f_j+\frac tnD$, as $\varphi(n)\le f_j$.
 
-\emph{Step 1: greedy.} As long as the remainder $R$ is not empty and
-\begin{equation}\label{stop}F_q<4D(R)+2\varphi(|R|)+2V(R),\end{equation}
-remove a group by Lemma \ref{greedy} with cost $c$ and weights $w_i=\frac7{10}\frac{d_{ij}}{D(M_q)}+\frac15\frac1{|M_q|}+\frac1{10}\frac{s_i}{s(M_q)}$ (drop the first term if $D(M_q)=0$). While \eqref{stop} holds, $c(R)\le F_q+D(R)+\varphi(|R|)+V(R)<5D(R)+3\varphi(|R|)+3V(R)$. Let $\delta=D(R)/D(M_q)$, $\rho=|R|/|M_q|$, $\sigma=s(R)/s(M_q)$ and $w=w(R)=\frac7{10}\delta+\frac15\rho+\frac1{10}\sigma$ (put $\delta=0$ if $D(M_q)=0$; the total weight is then below $1$, which only helps). As $\varphi(|R|)\le\rho^2\varphi(|M_q|)$, $V(R)=\sqrt\sigma\,V(M_q)$ and $\sqrt\sigma\le\sqrt{10w}$,
-\[\frac{c(R)}w\le\tfrac{50}7D(M_q)+15\,\varphi(|M_q|)+3\sqrt{10}\,V(M_q)\,w^{-1/2}.\]
-By Lemma \ref{greedy} the group $T$ removed from $R$ costs at most $w(T)c(R)/w$. Summing, and using $\int_0^1u^{-1/2}du=2$, the groups removed at stage $q$ cost at most
-\[G_q:=P\,D(M_q)+15\,\varphi(|M_q|)+Q\,V(M_q),\qquad P=\tfrac{50}7,\quad Q=\tfrac{2\cdot3}{\sqrt{1/10}}=6\sqrt{10}<19.\]
-Let $M$ be what remains, $m=|M|$. If $M=\emptyset$ we are done. Otherwise
-\begin{equation}\label{small}4D(M)+2\varphi(m)+2V(M)\le F_q .\end{equation}
+In the remaining case (b) holds. As $C_T\ge\sum_{i\in T}(d_{j,l(T)}-d_{ij})=t\,d_{j,l(T)}-D_j(T)$, it gives $f_T+C_T+D_j(T)\ge2D_j(T)+\frac tn(f_j+\varphi(n))$, hence $f_T+C_T+e_T\ge\frac tn(f_j+\varphi(n)+D)$. The left side of \eqref{each} is at most this.\end{proof}
+\begin{theorem}\label{const} If the distances are metric, then $\mathrm{PoS}\le14$, for all site costs, demands, $K$ and $g$.\end{theorem}
+\begin{proof} For a site $j$ and a set $M$ of firms put
+\[\Psi_j(M)=14f_j+\Phi_j(M),\qquad\Phi_j(M)=4D_j(M)+14\varphi(|M|)+14V(M).\]
+We show by induction on $|M|$ that for every nonempty $M$ and every $j$ the set $M$ has a partition into stable groups of total cost at most $\Psi_j(M)$. For a group $S$ of a cheapest partition and a site $j$ it uses, $\Psi_j(S)\le14c(S)$, and the theorem follows.
 
-\emph{Step 2: stop, move or split.} Call a site \emph{cheap} if it costs less than $F_q/2$. By \eqref{small} every site that is not cheap satisfies (a) of Lemma \ref{metric} for every nonempty $U\subseteq M$ and $j=j_q$. If there is no cheap site, keep $M$ as one group. It is stable by Lemma \ref{metric} (or because $m=1$) and costs at most $F_q+D(M)+\varphi(m)+V(M)\le\frac32F_q$; stop. Otherwise let $l$ be a cheap site nearest to $j_q$ and $h=d_{j_ql}$.
+A single firm is stable and costs at most $\Psi_j(M)$. Let $m=|M|\ge2$. We may assume that $j$ minimises $\Psi_j(M)$. Write $f=f_j$.
 
-If $mh\le3F_q$, move everybody: $j_{q+1}=l$, $M_{q+1}=M$. Then $D_l(M)\le D(M)+3F_q$.
+\emph{Greedy step.} Suppose $f\le3D_j(M)+13\varphi(m)+6V(M)$. Then $c(M)\le f+D_j(M)+\varphi(m)+V(M)\le4D_j(M)+14\varphi(m)+7V(M)$. Lemma \ref{peel} gives a stable group $T\subseteq M$ that costs at most $\Phi_j(M)-\Phi_j(M\setminus T)$. If $T=M$ we are done. Otherwise the induction hypothesis for $M\setminus T$ and $j$ gives a total of at most $\Psi_j(M)$.
 
-If $mh>3F_q$, let $A=\{i\in M:d_{ij}\ge h/5\}$ and $U=M\setminus A$. Then $|A|h\le5D(M)$, so $|U|h\ge3F_q-5D(M)>0$ by \eqref{small}. Keep $U$ as one group. If $|U|\ge2$ it is stable by Lemma \ref{metric}: a cheap site $l'$ has $d_{jl'}\ge h$ and $d_{ij}<h/5$ for $i\in U$, so (b) follows from
-\[\tfrac35|U|h\ge\tfrac95F_q-3D(M)\ge\tfrac32F_q-2D(M)\ge F_q+\varphi(|U|),\]
-where the second inequality is $D(M)\le\frac3{10}F_q$ and the last is $2D(M)+\varphi(m)\le\frac12F_q$, both from \eqref{small}. $U$ costs at most $\frac32F_q$. If $A=\emptyset$ stop. Otherwise $j_{q+1}=l$, $M_{q+1}=A$, and $D_l(A)\le D(M)+|A|h\le6D(M)$.
+\emph{The site cost dominates.} Now suppose $f>3D_j(M)+13\varphi(m)+6V(M)$. Then $f>0$, and we scale all costs so that $f=1$. Put $a=D_j(M)$, $b=\varphi(m)$, $v=V(M)$, so
+\begin{equation}\label{small}3a+13b+6v<1 .\end{equation}
+In particular $a<\frac13$, $b<\frac1{13}$, $v<\frac16$ and $2a+b<\frac23$. For a site $l\ne j$ put $y_l=m\,d_{jl}$. As $j$ is minimal and $D_l(M)\le a+y_l$, $14+4a\le14f_l+4a+4y_l$, that is
+\begin{equation}\label{far}y_l\ge\tfrac72(1-f_l).\end{equation}
+Call $l$ \emph{cheap} if $f_l<2a+b$. If there is no cheap site, keep $M$ as one group. It is stable by Lemma \ref{metric}, because (a) holds for all $l$ and $T$, and costs at most $1+a+b+v\le\Psi_j(M)$.
 
-\emph{Total.} Each move leads to a site costing less than half as much, so the construction ends and $\sum_qF_q\le2F_1$. (If $F_q=0$ there is no cheap site.) Let $X_q$ be the cost of the group kept in step 2 of stage $q$ plus $G_{q+1}$, the bound for the greedy groups of the next stage. We claim $X_q\le31F_q$. If the construction stops at stage $q$, $X_q\le\frac32F_q$. If everybody moves, by \eqref{small}
-\[X_q\le3PF_q+PD(M)+15\varphi(m)+QV(M)\le\Big(3P+\max\big\{\tfrac P4,\tfrac{15}2,\tfrac Q2\big\}\Big)F_q\le(21.43+9.5)F_q .\]
-If the group is split, $X_q\le\frac32F_q+6PD(M)+15\varphi(m)+QV(M)\le\big(\frac32+\frac{6P}4\big)F_q<13F_q$. The total cost is at most
-\[G_1+\sum_qX_q\le P\,D(S)+15\varphi(|S|)+QV(S)+62F_1\le62\,c(S).\qedhere\]\end{proof}
-\begin{remark} The number $62$ is not claimed to be good. The best lower bound we have for metric distances is $\frac54$, from one site (Theorem \ref{same}). Together with Theorem \ref{log}: with site costs, stability costs at most a constant factor if distances obey the triangle inequality, and can cost a logarithmic factor if they do not. The proofs of Proposition \ref{free} and Theorems \ref{golden}, \ref{nosite} and \ref{const} use of the cost $V(S)=K\sqrt{s(S)}$ only that it is nonnegative and satisfies $V(T)\ge V(S)\,s(T)/s(S)$ for $T\subseteq S$, that it is nondecreasing, and that $V(T)\le V(S)\sqrt{s(T)/s(S)}$. Theorem \ref{same} uses more: with other costs that have these properties its ratio can exceed $\frac54$. For example, let $21$ equal firms have $F=3$, $g=0.01432$ and $V=\sqrt k$ for groups of size $k\le4$, $V=\frac{\sqrt5}2\sqrt k$ for $5\le k\le20$ and $V=5.25$ for $k=21$. All firms together are cheapest, exactly the sizes up to $20$ are stable, and $\mathrm{PoS}\approx1.3008$.\end{remark}
+Otherwise let $\kappa$ be the minimum of $y_l/(1-f_l)$ over the cheap sites and let it be attained at $l^*$. By \eqref{far}, $\kappa\ge\frac72$. Put
+\[\rho=\tfrac3{14}\kappa\ge\tfrac34,\qquad A=\{i\in M:m\,d_{ij}>\rho\},\qquad U=M\setminus A,\qquad\mu=|A|/m .\]
+Then $\mu\rho\le D_j(A)\le a$, so $\mu\le\frac43a<\frac49$, $\mu\kappa\le\frac{14}3a<\frac{14}9$, and $U\ne\emptyset$. Put $k=(1+b)/(1-\mu)$. By \eqref{small}, $1-\frac43a\ge\frac{5+52b}9$, so $k\le\frac{9(1+b)}{5+52b}\le\frac95$.
+
+\emph{$U$ is stable.} Let $u=|U|\ge2$. Clearly $f_j=1\ge\varphi(u)$. Take a site $l\ne j$ and a nonempty $T\subsetneq U$; put $p=|T|/m$ and $q=D_j(T)$. Then $q\le p\rho$ and $q\le D_j(U)\le a-\mu\rho$. If $f_l\ge2q+b$, (a) holds. Otherwise $l$ is cheap, so $y_l\ge\kappa(1-f_l)$. As $\frac{|T|}u(1+\varphi(u))\le pk$, (b) follows if $h(f_l)\ge0$, where
+\[h(x)=x+p\kappa(1-x)-pk-2q .\]
+As $h$ is affine and $0\le f_l\le2q+b$, it is enough to look at the two ends. First, $h(0)\ge p(\kappa-k-2\rho)=p(\frac47\kappa-k)\ge p(2-\frac95)>0$. Second, $h(2q+b)=b+p\big(\kappa(1-2q-b)-k\big)$, and this is nonnegative if
+\[H:=(1-\mu)\,\kappa\,(1-2a+2\mu\rho-b)\ge1+b .\]
+As $\kappa\ge\frac72$, $\rho\ge\frac34$ and, by \eqref{small}, $1-2a-b\ge\frac13+\frac{23}3b$, we have $H\ge\frac72(1-\mu)(\frac13+\frac{23}3b+\frac32\mu)$. This is concave in $\mu$, and on $[0,\frac49]$ it is at least the smaller of its end values $\frac72(\frac13+\frac{23}3b)$ and $\frac{35}{18}(1+\frac{23}3b)$. Both are at least $1+b$. So $U$ is stable by Lemma \ref{metric}.
+
+\emph{Cost.} Keep $U$ as one group; it costs at most $1+D_j(U)+\varphi(|U|)+V(U)$. If $A=\emptyset$ we are done. Otherwise the induction hypothesis for $A$ and $l^*$ gives a partition of $A$ into stable groups that cost at most $\Psi_{l^*}(A)$. With $x=f_{l^*}$ we have $y_{l^*}=\kappa(1-x)$ and $D_{l^*}(A)\le D_j(A)+\mu y_{l^*}$. As $\varphi(|U|)+\varphi(|A|)\le b$ and $V(U),V(A)\le v$, the total is at most
+\[1+14x+4\mu\kappa(1-x)+4a+14b+15v .\]
+This is at most $\Psi_j(M)=14+4a+14b+14v$ if $(1-x)(14-4\mu\kappa)\ge1+v$. As $x<2a+b<\frac23$ and $\mu\kappa<\frac{14}9$, the left side is at least $\frac13(14-\frac{56}9)>2.5$, and $1+v<\frac76$.\end{proof}
+\begin{remark} The number $14$ is not claimed to be good. The best lower bound we have for metric distances is $\frac54$, from one site (Theorem \ref{same}). Together with Theorem \ref{log}: with site costs, stability costs at most a constant factor if distances obey the triangle inequality, and can cost a logarithmic factor if they do not. The proofs of Proposition \ref{free} and Theorems \ref{golden}, \ref{nosite} and \ref{const} use of the cost $V(S)=K\sqrt{s(S)}$ only that it is nonnegative and satisfies $V(T)\ge V(S)\,s(T)/s(S)$ for $T\subseteq S$, that it is nondecreasing, and that $V(T)\le V(S)\sqrt{s(T)/s(S)}$. Theorem \ref{same} uses more: with other costs that have these properties its ratio can exceed $\frac54$. For example, let $21$ equal firms have $F=3$, $g=0.01432$ and $V=\sqrt k$ for groups of size $k\le4$, $V=\frac{\sqrt5}2\sqrt k$ for $5\le k\le20$ and $V=5.25$ for $k=21$. All firms together are cheapest, exactly the sizes up to $20$ are stable, and $\mathrm{PoS}\approx1.3008$.\end{remark}
 \begin{remark} For metric facility location there are well-known cost shares for one group of all firms that are group-strategyproof or in the core but recover only a constant fraction of the cost (P\'al and Tardos \cite{pt}), and the core is nonempty exactly if a linear relaxation has no gap (Goemans and Skutella \cite{gs}). Here the payments of each group cover its cost exactly, and the constant is paid by splitting into more groups.\end{remark}
 \begin{thebibliography}{9}
 \bibitem{price} E. Anshelevich, A. Dasgupta, J. Kleinberg, \'E. Tardos, T. Wexler, T. Roughgarden. The price of stability for network design with fair cost allocation. \emph{SIAM Journal on Computing} 38(4), 1602--1623, 2008. doi:10.1137/070680096.
